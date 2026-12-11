@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Secrets & local environment
+.env
+.env.local
+
+# Large model weights & raw feature caches
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+data/raw_cache/
+data/model_weights/
+figures_out/
+out/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

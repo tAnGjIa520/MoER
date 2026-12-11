@@ -1,0 +1,836 @@
+{
+  "part_c_openspec_obs2": {
+    "Resp Emb-4B (64-tok, 2560d)": {
+      "Q": 128,
+      "c11": 0.96,
+      "c10": 0.9565,
+      "c00": 0.9564,
+      "d_11_10": 0.0035,
+      "d_00_10": -0.0002,
+      "p_11_vs_10": 0.07567230603078104,
+      "double_blind_15nn_auroc": 72.03
+    },
+    "Resp Emb-8B (64-tok, 4096d)": {
+      "Q": 128,
+      "c11": 0.9438,
+      "c10": 0.9381,
+      "c00": 0.9401,
+      "d_11_10": 0.0057,
+      "d_00_10": 0.002,
+      "p_11_vs_10": 0.04064534096510089,
+      "double_blind_15nn_auroc": 71.28
+    },
+    "Resp Emb-8B (512-tok, 4096d)": {
+      "Q": 128,
+      "c11": 0.9456,
+      "c10": 0.9309,
+      "c00": 0.9304,
+      "d_11_10": 0.0147,
+      "d_00_10": -0.0005,
+      "p_11_vs_10": 1.4315470598108166e-07,
+      "double_blind_15nn_auroc": 72.88
+    },
+    "Qwen3-30B Last-Layer Dense (L47, 2048d)": {
+      "Q": 128,
+      "c11": 0.8271,
+      "c10": 0.7934,
+      "c00": 0.7731,
+      "d_11_10": 0.0336,
+      "d_00_10": -0.0203,
+      "p_11_vs_10": 0.0005916553445213724,
+      "double_blind_15nn_auroc": 79.65
+    },
+    "Qwen3.6-35B Last-Layer Dense (L39, 2048d)": {
+      "Q": 128,
+      "c11": 0.8196,
+      "c10": 0.791,
+      "c00": 0.8,
+      "d_11_10": 0.0286,
+      "d_00_10": 0.009,
+      "p_11_vs_10": 0.00012337760496669995,
+      "double_blind_15nn_auroc": 76.83
+    },
+    "Qwen3.6-35B Deep-Band Dense (70-84%)": {
+      "Q": 128,
+      "c11": 0.8523,
+      "c10": 0.8014,
+      "c00": 0.79,
+      "d_11_10": 0.0509,
+      "d_00_10": -0.0113,
+      "p_11_vs_10": 3.898134522365766e-14,
+      "double_blind_15nn_auroc": 79.67
+    },
+    "Gemma-4-26B Last-Layer Dense (L29, 2816d)": {
+      "Q": 128,
+      "c11": 0.7765,
+      "c10": 0.6982,
+      "c00": 0.6893,
+      "d_11_10": 0.0783,
+      "d_00_10": -0.009,
+      "p_11_vs_10": 4.5237626468439604e-07,
+      "double_blind_15nn_auroc": 81.65
+    },
+    "Gemma-4-26B Deep-Band Dense (70-84%)": {
+      "Q": 128,
+      "c11": 0.8947,
+      "c10": 0.8492,
+      "c00": 0.834,
+      "d_11_10": 0.0455,
+      "d_00_10": -0.0151,
+      "p_11_vs_10": 3.3990217156995657e-16,
+      "double_blind_15nn_auroc": 80.8
+    },
+    "Qwen3-30B mlp.gate (70-84%, 128E)": {
+      "Q": 128,
+      "c11": 0.8904,
+      "c10": 0.8516,
+      "c00": 0.8265,
+      "d_11_10": 0.0387,
+      "d_00_10": -0.0252,
+      "p_11_vs_10": 3.310135171259305e-08,
+      "double_blind_15nn_auroc": 81.34
+    },
+    "Gemma-4-26B mlp.gate (70-84%, 128E)": {
+      "Q": 128,
+      "c11": 0.924,
+      "c10": 0.8907,
+      "c00": 0.8766,
+      "d_11_10": 0.0332,
+      "d_00_10": -0.0141,
+      "p_11_vs_10": 1.93735742838186e-11,
+      "double_blind_15nn_auroc": 75.94
+    }
+  },
+  "part_d_style_openspec": {
+    "Resp Emb-4B (64-tok, 2560d)": {
+      "raw_id_acc": 39.96,
+      "zscore_id_acc": 36.34,
+      "centered_id_acc": 19.91,
+      "cos_wraw_vstyle": 0.653
+    },
+    "Resp Emb-8B (64-tok, 4096d)": {
+      "raw_id_acc": 42.17,
+      "zscore_id_acc": 32.81,
+      "centered_id_acc": 19.85,
+      "cos_wraw_vstyle": 0.522
+    },
+    "Resp Emb-8B (512-tok, 4096d)": {
+      "raw_id_acc": 47.74,
+      "zscore_id_acc": 35.13,
+      "centered_id_acc": 19.6,
+      "cos_wraw_vstyle": 0.362
+    },
+    "Qwen3-30B Last-Layer Dense (L47, 2048d)": {
+      "raw_id_acc": 62.3,
+      "zscore_id_acc": 52.13,
+      "centered_id_acc": 19.55,
+      "cos_wraw_vstyle": 0.515
+    },
+    "Qwen3.6-35B Last-Layer Dense (L39, 2048d)": {
+      "raw_id_acc": 64.04,
+      "zscore_id_acc": 53.32,
+      "centered_id_acc": 20.04,
+      "cos_wraw_vstyle": 0.457
+    },
+    "Qwen3.6-35B Deep-Band Dense (70-84%)": {
+      "raw_id_acc": 65.28,
+      "zscore_id_acc": 53.79,
+      "centered_id_acc": 19.66,
+      "cos_wraw_vstyle": 0.276
+    },
+    "Gemma-4-26B Last-Layer Dense (L29, 2816d)": {
+      "raw_id_acc": 45.77,
+      "zscore_id_acc": 47.32,
+      "centered_id_acc": 19.66,
+      "cos_wraw_vstyle": 0.827
+    },
+    "Gemma-4-26B Deep-Band Dense (70-84%)": {
+      "raw_id_acc": 60.83,
+      "zscore_id_acc": 44.53,
+      "centered_id_acc": 21.83,
+      "cos_wraw_vstyle": 0.755
+    },
+    "Qwen3-30B mlp.gate (70-84%, 128E)": {
+      "raw_id_acc": 37.53,
+      "zscore_id_acc": 51.6,
+      "centered_id_acc": 20.23,
+      "cos_wraw_vstyle": 0.462
+    },
+    "Gemma-4-26B mlp.gate (70-84%, 128E)": {
+      "raw_id_acc": 37.87,
+      "zscore_id_acc": 51.11,
+      "centered_id_acc": 20.36,
+      "cos_wraw_vstyle": 0.819
+    }
+  },
+  "part_d_style_rb2k": {
+    "Resp Emb-4B (64-tok, 2560d)": {
+      "raw_id_acc": 32.88,
+      "zscore_id_acc": 33.88,
+      "centered_id_acc": 16.53,
+      "cos_wraw_vstyle": 0.769
+    },
+    "Resp Emb-8B (64-tok, 4096d)": {
+      "raw_id_acc": 39.58,
+      "zscore_id_acc": 30.39,
+      "centered_id_acc": 16.57,
+      "cos_wraw_vstyle": 0.832
+    },
+    "Resp Emb-8B (512-tok, 4096d)": {
+      "raw_id_acc": 43.13,
+      "zscore_id_acc": 33.2,
+      "centered_id_acc": 16.66,
+      "cos_wraw_vstyle": 0.783
+    },
+    "Qwen3-30B Last-Layer Dense (L47, 2048d)": {
+      "raw_id_acc": 58.46,
+      "zscore_id_acc": 58.11,
+      "centered_id_acc": 17.3,
+      "cos_wraw_vstyle": 0.962
+    },
+    "Qwen3.6-35B Last-Layer Dense (L39, 2048d)": {
+      "raw_id_acc": 61.3,
+      "zscore_id_acc": 59.5,
+      "centered_id_acc": 16.68,
+      "cos_wraw_vstyle": 0.921
+    },
+    "Gemma-4-26B Last-Layer Dense (L29, 2816d)": {
+      "raw_id_acc": 47.53,
+      "zscore_id_acc": 54.52,
+      "centered_id_acc": 15.88,
+      "cos_wraw_vstyle": 0.983
+    },
+    "Qwen3-30B mlp.gate (70-84%, 128E)": {
+      "raw_id_acc": 40.42,
+      "zscore_id_acc": 47.56,
+      "centered_id_acc": 15.57,
+      "cos_wraw_vstyle": 0.956
+    },
+    "Gemma-4-26B mlp.gate (70-84%, 128E)": {
+      "raw_id_acc": 38.81,
+      "zscore_id_acc": 45.21,
+      "centered_id_acc": 17.23,
+      "cos_wraw_vstyle": 0.989
+    }
+  },
+  "part_f1_lomo": {
+    "openspec": {
+      "best_m": 2,
+      "splits": {
+        "ID": {
+          "no_new": 65.96,
+          "alw_new": 70.53,
+          "sup": 70.96,
+          "methods": {
+            "Emb-4B (64-tok) Blend": {
+              "acc": 66.49,
+              "cal_au": 84.61
+            },
+            "Emb-4B (64-tok) Peer": {
+              "acc": 66.28,
+              "cal_au": 84.72
+            },
+            "Emb-8B (64-tok) Blend": {
+              "acc": 66.49,
+              "cal_au": 85.38
+            },
+            "Emb-8B (64-tok) Peer": {
+              "acc": 66.28,
+              "cal_au": 85.13
+            },
+            "Emb-8B (512-tok) Blend": {
+              "acc": 66.28,
+              "cal_au": 87.05
+            },
+            "Emb-8B (512-tok) Peer": {
+              "acc": 66.28,
+              "cal_au": 86.51
+            },
+            "Qwen3-30B Last-Dense Blend": {
+              "acc": 69.04,
+              "cal_au": 91.01
+            },
+            "Qwen3-30B Last-Dense Peer": {
+              "acc": 68.72,
+              "cal_au": 89.91
+            },
+            "Qwen3.6-35B Last-Dense Blend": {
+              "acc": 68.83,
+              "cal_au": 91.51
+            },
+            "Qwen3.6-35B Last-Dense Peer": {
+              "acc": 69.79,
+              "cal_au": 90.49
+            },
+            "Gemma-4-26B Last-Dense Blend": {
+              "acc": 68.3,
+              "cal_au": 91.46
+            },
+            "Gemma-4-26B Last-Dense Peer": {
+              "acc": 69.36,
+              "cal_au": 90.7
+            },
+            "2-Fam Last-Dense Blend": {
+              "acc": 69.04,
+              "cal_au": 92.35
+            },
+            "2-Fam Last-Dense Peer": {
+              "acc": 69.68,
+              "cal_au": 91.42
+            },
+            "Full-Dense 2-Fam Blend": {
+              "acc": 70.74,
+              "cal_au": 96.1
+            },
+            "Full-Dense 2-Fam Peer": {
+              "acc": 71.38,
+              "cal_au": 95.27
+            },
+            "MoER 1-Scout (Q30) Blend": {
+              "acc": 70.0,
+              "cal_au": 93.51
+            },
+            "MoER 1-Scout (Q30) Peer": {
+              "acc": 70.43,
+              "cal_au": 93.39
+            },
+            "MoER 2-Fam (Q36+G4) Blend": {
+              "acc": 70.43,
+              "cal_au": 94.77
+            },
+            "MoER 2-Fam (Q36+G4) Peer": {
+              "acc": 71.28,
+              "cal_au": 94.01
+            }
+          }
+        },
+        "OOD": {
+          "no_new": 62.66,
+          "alw_new": 70.53,
+          "sup": 68.19,
+          "methods": {
+            "Emb-4B (64-tok) Blend": {
+              "acc": 62.55,
+              "cal_au": 84.93
+            },
+            "Emb-4B (64-tok) Peer": {
+              "acc": 62.66,
+              "cal_au": 84.72
+            },
+            "Emb-8B (64-tok) Blend": {
+              "acc": 62.98,
+              "cal_au": 85.59
+            },
+            "Emb-8B (64-tok) Peer": {
+              "acc": 62.66,
+              "cal_au": 85.06
+            },
+            "Emb-8B (512-tok) Blend": {
+              "acc": 62.77,
+              "cal_au": 87.44
+            },
+            "Emb-8B (512-tok) Peer": {
+              "acc": 62.87,
+              "cal_au": 86.68
+            },
+            "Qwen3-30B Last-Dense Blend": {
+              "acc": 63.94,
+              "cal_au": 90.82
+            },
+            "Qwen3-30B Last-Dense Peer": {
+              "acc": 63.72,
+              "cal_au": 89.72
+            },
+            "Qwen3.6-35B Last-Dense Blend": {
+              "acc": 64.57,
+              "cal_au": 91.57
+            },
+            "Qwen3.6-35B Last-Dense Peer": {
+              "acc": 64.68,
+              "cal_au": 90.55
+            },
+            "Gemma-4-26B Last-Dense Blend": {
+              "acc": 64.79,
+              "cal_au": 91.5
+            },
+            "Gemma-4-26B Last-Dense Peer": {
+              "acc": 65.96,
+              "cal_au": 90.7
+            },
+            "2-Fam Last-Dense Blend": {
+              "acc": 65.11,
+              "cal_au": 92.48
+            },
+            "2-Fam Last-Dense Peer": {
+              "acc": 67.55,
+              "cal_au": 91.55
+            },
+            "Full-Dense 2-Fam Blend": {
+              "acc": 68.19,
+              "cal_au": 96.08
+            },
+            "Full-Dense 2-Fam Peer": {
+              "acc": 68.3,
+              "cal_au": 95.35
+            },
+            "MoER 1-Scout (Q30) Blend": {
+              "acc": 67.45,
+              "cal_au": 93.48
+            },
+            "MoER 1-Scout (Q30) Peer": {
+              "acc": 68.62,
+              "cal_au": 93.26
+            },
+            "MoER 2-Fam (Q36+G4) Blend": {
+              "acc": 69.15,
+              "cal_au": 94.9
+            },
+            "MoER 2-Fam (Q36+G4) Peer": {
+              "acc": 68.4,
+              "cal_au": 94.12
+            }
+          }
+        }
+      }
+    },
+    "rb2k_full6": {
+      "best_m": 5,
+      "splits": {
+        "ID": {
+          "no_new": 65.07,
+          "alw_new": 74.16,
+          "sup": 75.11,
+          "methods": {
+            "Emb-4B (64-tok) Blend": {
+              "acc": 65.15,
+              "cal_au": 82.93
+            },
+            "Emb-4B (64-tok) Peer": {
+              "acc": 65.19,
+              "cal_au": 82.49
+            },
+            "Emb-8B (64-tok) Blend": {
+              "acc": 65.59,
+              "cal_au": 84.06
+            },
+            "Emb-8B (64-tok) Peer": {
+              "acc": 66.72,
+              "cal_au": 83.61
+            },
+            "Emb-8B (512-tok) Blend": {
+              "acc": 65.39,
+              "cal_au": 83.59
+            },
+            "Emb-8B (512-tok) Peer": {
+              "acc": 66.65,
+              "cal_au": 83.19
+            },
+            "Qwen3-30B Last-Dense Blend": {
+              "acc": 70.6,
+              "cal_au": 87.52
+            },
+            "Qwen3-30B Last-Dense Peer": {
+              "acc": 71.52,
+              "cal_au": 87.95
+            },
+            "Qwen3.6-35B Last-Dense Blend": {
+              "acc": 70.74,
+              "cal_au": 90.06
+            },
+            "Qwen3.6-35B Last-Dense Peer": {
+              "acc": 72.47,
+              "cal_au": 90.01
+            },
+            "Gemma-4-26B Last-Dense Blend": {
+              "acc": 72.53,
+              "cal_au": 88.29
+            },
+            "Gemma-4-26B Last-Dense Peer": {
+              "acc": 72.79,
+              "cal_au": 88.38
+            },
+            "2-Fam Last-Dense Blend": {
+              "acc": 72.8,
+              "cal_au": 89.75
+            },
+            "2-Fam Last-Dense Peer": {
+              "acc": 73.54,
+              "cal_au": 89.7
+            },
+            "Full-Dense 2-Fam Blend": {
+              "acc": 72.2,
+              "cal_au": 90.05
+            },
+            "Full-Dense 2-Fam Peer": {
+              "acc": 73.23,
+              "cal_au": 89.67
+            },
+            "MoER 1-Scout (Q30) Blend": {
+              "acc": 68.97,
+              "cal_au": 84.97
+            },
+            "MoER 1-Scout (Q30) Peer": {
+              "acc": 70.04,
+              "cal_au": 85.39
+            },
+            "MoER 2-Fam (Q36+G4) Blend": {
+              "acc": 70.98,
+              "cal_au": 88.75
+            },
+            "MoER 2-Fam (Q36+G4) Peer": {
+              "acc": 72.75,
+              "cal_au": 88.68
+            }
+          }
+        },
+        "OOD": {
+          "no_new": 59.62,
+          "alw_new": 74.16,
+          "sup": 71.98,
+          "methods": {
+            "Emb-4B (64-tok) Blend": {
+              "acc": 60.04,
+              "cal_au": 82.78
+            },
+            "Emb-4B (64-tok) Peer": {
+              "acc": 59.73,
+              "cal_au": 82.39
+            },
+            "Emb-8B (64-tok) Blend": {
+              "acc": 59.95,
+              "cal_au": 83.94
+            },
+            "Emb-8B (64-tok) Peer": {
+              "acc": 60.84,
+              "cal_au": 83.49
+            },
+            "Emb-8B (512-tok) Blend": {
+              "acc": 60.5,
+              "cal_au": 83.5
+            },
+            "Emb-8B (512-tok) Peer": {
+              "acc": 61.29,
+              "cal_au": 83.11
+            },
+            "Qwen3-30B Last-Dense Blend": {
+              "acc": 66.9,
+              "cal_au": 87.48
+            },
+            "Qwen3-30B Last-Dense Peer": {
+              "acc": 67.74,
+              "cal_au": 87.91
+            },
+            "Qwen3.6-35B Last-Dense Blend": {
+              "acc": 66.91,
+              "cal_au": 89.97
+            },
+            "Qwen3.6-35B Last-Dense Peer": {
+              "acc": 68.63,
+              "cal_au": 89.95
+            },
+            "Gemma-4-26B Last-Dense Blend": {
+              "acc": 69.43,
+              "cal_au": 88.28
+            },
+            "Gemma-4-26B Last-Dense Peer": {
+              "acc": 70.84,
+              "cal_au": 88.38
+            },
+            "2-Fam Last-Dense Blend": {
+              "acc": 69.25,
+              "cal_au": 89.66
+            },
+            "2-Fam Last-Dense Peer": {
+              "acc": 71.1,
+              "cal_au": 89.72
+            },
+            "Full-Dense 2-Fam Blend": {
+              "acc": 68.77,
+              "cal_au": 90.0
+            },
+            "Full-Dense 2-Fam Peer": {
+              "acc": 69.87,
+              "cal_au": 89.59
+            },
+            "MoER 1-Scout (Q30) Blend": {
+              "acc": 66.09,
+              "cal_au": 85.1
+            },
+            "MoER 1-Scout (Q30) Peer": {
+              "acc": 67.0,
+              "cal_au": 85.44
+            },
+            "MoER 2-Fam (Q36+G4) Blend": {
+              "acc": 67.97,
+              "cal_au": 88.75
+            },
+            "MoER 2-Fam (Q36+G4) Peer": {
+              "acc": 69.61,
+              "cal_au": 88.69
+            }
+          }
+        }
+      }
+    },
+    "summary_4split": {
+      "Emb-4B (64-tok) Blend": {
+        "4sp_acc": 63.56,
+        "pooled_rec_pct": 2.8,
+        "4sp_cal_au": 83.81,
+        "splits": [
+          66.49,
+          62.55,
+          65.15,
+          60.04
+        ]
+      },
+      "Emb-4B (64-tok) Peer": {
+        "4sp_acc": 63.46,
+        "pooled_rec_pct": 1.7,
+        "4sp_cal_au": 83.58,
+        "splits": [
+          66.28,
+          62.66,
+          65.19,
+          59.73
+        ]
+      },
+      "Emb-8B (64-tok) Blend": {
+        "4sp_acc": 63.75,
+        "pooled_rec_pct": 5.2,
+        "4sp_cal_au": 84.74,
+        "splits": [
+          66.49,
+          62.98,
+          65.59,
+          59.95
+        ]
+      },
+      "Emb-8B (64-tok) Peer": {
+        "4sp_acc": 64.12,
+        "pooled_rec_pct": 9.7,
+        "4sp_cal_au": 84.32,
+        "splits": [
+          66.28,
+          62.66,
+          66.72,
+          60.84
+        ]
+      },
+      "Emb-8B (512-tok) Blend": {
+        "4sp_acc": 63.73,
+        "pooled_rec_pct": 4.9,
+        "4sp_cal_au": 85.4,
+        "splits": [
+          66.28,
+          62.77,
+          65.39,
+          60.5
+        ]
+      },
+      "Emb-8B (512-tok) Peer": {
+        "4sp_acc": 64.27,
+        "pooled_rec_pct": 11.5,
+        "4sp_cal_au": 84.87,
+        "splits": [
+          66.28,
+          62.87,
+          66.65,
+          61.29
+        ]
+      },
+      "Qwen3-30B Last-Dense Blend": {
+        "4sp_acc": 67.62,
+        "pooled_rec_pct": 52.1,
+        "4sp_cal_au": 89.21,
+        "splits": [
+          69.04,
+          63.94,
+          70.6,
+          66.9
+        ]
+      },
+      "Qwen3-30B Last-Dense Peer": {
+        "4sp_acc": 67.92,
+        "pooled_rec_pct": 55.8,
+        "4sp_cal_au": 88.87,
+        "splits": [
+          68.72,
+          63.72,
+          71.52,
+          67.74
+        ]
+      },
+      "Qwen3.6-35B Last-Dense Blend": {
+        "4sp_acc": 67.76,
+        "pooled_rec_pct": 53.9,
+        "4sp_cal_au": 90.78,
+        "splits": [
+          68.83,
+          64.57,
+          70.74,
+          66.91
+        ]
+      },
+      "Qwen3.6-35B Last-Dense Peer": {
+        "4sp_acc": 68.89,
+        "pooled_rec_pct": 67.6,
+        "4sp_cal_au": 90.25,
+        "splits": [
+          69.79,
+          64.68,
+          72.47,
+          68.63
+        ]
+      },
+      "Gemma-4-26B Last-Dense Blend": {
+        "4sp_acc": 68.76,
+        "pooled_rec_pct": 66.0,
+        "4sp_cal_au": 89.88,
+        "splits": [
+          68.3,
+          64.79,
+          72.53,
+          69.43
+        ]
+      },
+      "Gemma-4-26B Last-Dense Peer": {
+        "4sp_acc": 69.74,
+        "pooled_rec_pct": 77.9,
+        "4sp_cal_au": 89.54,
+        "splits": [
+          69.36,
+          65.96,
+          72.79,
+          70.84
+        ]
+      },
+      "2-Fam Last-Dense Blend": {
+        "4sp_acc": 69.05,
+        "pooled_rec_pct": 69.5,
+        "4sp_cal_au": 91.06,
+        "splits": [
+          69.04,
+          65.11,
+          72.8,
+          69.25
+        ]
+      },
+      "2-Fam Last-Dense Peer": {
+        "4sp_acc": 70.47,
+        "pooled_rec_pct": 86.7,
+        "4sp_cal_au": 90.6,
+        "splits": [
+          69.68,
+          67.55,
+          73.54,
+          71.1
+        ]
+      },
+      "Full-Dense 2-Fam Blend": {
+        "4sp_acc": 69.97,
+        "pooled_rec_pct": 80.7,
+        "4sp_cal_au": 93.06,
+        "splits": [
+          70.74,
+          68.19,
+          72.2,
+          68.77
+        ]
+      },
+      "Full-Dense 2-Fam Peer": {
+        "4sp_acc": 70.7,
+        "pooled_rec_pct": 89.5,
+        "4sp_cal_au": 92.47,
+        "splits": [
+          71.38,
+          68.3,
+          73.23,
+          69.87
+        ]
+      },
+      "MoER 1-Scout (Q30) Blend": {
+        "4sp_acc": 68.13,
+        "pooled_rec_pct": 58.3,
+        "4sp_cal_au": 89.27,
+        "splits": [
+          70.0,
+          67.45,
+          68.97,
+          66.09
+        ]
+      },
+      "MoER 1-Scout (Q30) Peer": {
+        "4sp_acc": 69.02,
+        "pooled_rec_pct": 69.2,
+        "4sp_cal_au": 89.37,
+        "splits": [
+          70.43,
+          68.62,
+          70.04,
+          67.0
+        ]
+      },
+      "MoER 2-Fam (Q36+G4) Blend": {
+        "4sp_acc": 69.63,
+        "pooled_rec_pct": 76.6,
+        "4sp_cal_au": 91.79,
+        "splits": [
+          70.43,
+          69.15,
+          70.98,
+          67.97
+        ]
+      },
+      "MoER 2-Fam (Q36+G4) Peer": {
+        "4sp_acc": 70.51,
+        "pooled_rec_pct": 87.2,
+        "4sp_cal_au": 91.38,
+        "splits": [
+          71.28,
+          68.4,
+          72.75,
+          69.61
+        ]
+      }
+    }
+  },
+  "part_f2_pairwise": {
+    "ID": {
+      "qwen36_35b_a3b": {
+        "mlp_gate": 80.43,
+        "full_8L_dense": 80.43,
+        "last_layer_dense": 80.43,
+        "peak_deep_1L_dense": 80.43,
+        "last_layer_idx": 39,
+        "peak_layer_idx": 33
+      },
+      "gemma4_26b_a4b": {
+        "mlp_gate": 80.0,
+        "full_8L_dense": 79.68,
+        "last_layer_dense": 80.0,
+        "peak_deep_1L_dense": 79.68,
+        "last_layer_idx": 29,
+        "peak_layer_idx": 23
+      }
+    },
+    "OOD": {
+      "qwen36_35b_a3b": {
+        "mlp_gate": 78.72,
+        "full_8L_dense": 78.19,
+        "last_layer_dense": 77.77,
+        "peak_deep_1L_dense": 78.09,
+        "last_layer_idx": 39,
+        "peak_layer_idx": 33
+      },
+      "gemma4_26b_a4b": {
+        "mlp_gate": 77.98,
+        "full_8L_dense": 78.4,
+        "last_layer_dense": 78.09,
+        "peak_deep_1L_dense": 78.3,
+        "last_layer_idx": 29,
+        "peak_layer_idx": 23
+      }
+    }
+  }
+}

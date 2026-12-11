@@ -1,0 +1,1253 @@
+{
+  "openspec": {
+    "name": "OpenSpec-940",
+    "N": 940,
+    "M": 5,
+    "grades_eq_05": 0,
+    "grades_fractional": 0,
+    "splits": {
+      "ID": {
+        "n_ev": 940,
+        "bs_acc": 70.53,
+        "c_bs": 5940.969414893617,
+        "c_lo": 405.086170212766,
+        "endpoint_ext_needed": {
+          "1s_left_ext": false,
+          "1s_right_ext": false,
+          "ms_left_ext": false,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "cq_moer_unit": 144.0,
+          "cq_emb_unit": 160.0,
+          "sav95_1s_cend": 88.4,
+          "sav95_emb_cend": 90.5,
+          "breakeven_vs_bs": 5398.6
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 70.53,
+              "cost": 5940.969414893617,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 67.02,
+              "cost": 566.8803191489362,
+              "cost_pct_bs": 9.5,
+              "sav_pct": 90.5,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 67.87,
+              "cost": 716.8946808510639,
+              "cost_pct_bs": 12.1,
+              "sav_pct": 87.9,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 67.34,
+              "cost": 550.2090425531915,
+              "cost_pct_bs": 9.3,
+              "sav_pct": 90.7,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 35.1,
+              "escalate_rate": 8.4
+            },
+            "MoER_MultiScout": {
+              "score": 66.38,
+              "cost": 601.1292553191489,
+              "cost_pct_bs": 10.1,
+              "sav_pct": 89.9,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 22.4,
+              "escalate_rate": 3.6
+            },
+            "ci_1s_vs_bs": [
+              -3.19,
+              -6.17,
+              -0.11
+            ],
+            "ci_ms_vs_bs": [
+              -4.15,
+              -7.02,
+              -1.17
+            ],
+            "ci_ms_vs_emb": [
+              -0.64,
+              -2.23,
+              0.96
+            ],
+            "ci_1s_vs_emb": [
+              0.32,
+              -1.28,
+              1.91
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 70.53,
+              "cost": 5940.969414893617,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 72.98,
+              "cost": 4288.238031914893,
+              "cost_pct_bs": 72.2,
+              "sav_pct": 27.8,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 71.06,
+              "cost": 4049.769414893617,
+              "cost_pct_bs": 68.2,
+              "sav_pct": 31.8,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 75.64,
+              "cost": 5077.939095744681,
+              "cost_pct_bs": 85.5,
+              "sav_pct": 14.5,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 92.3,
+              "escalate_rate": 84.1
+            },
+            "MoER_MultiScout": {
+              "score": 75.43,
+              "cost": 5135.5404255319145,
+              "cost_pct_bs": 86.4,
+              "sav_pct": 13.6,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 91.7,
+              "escalate_rate": 86.5
+            },
+            "ci_1s_vs_bs": [
+              5.11,
+              2.98,
+              7.13
+            ],
+            "ci_ms_vs_bs": [
+              4.89,
+              2.87,
+              7.02
+            ],
+            "ci_ms_vs_emb": [
+              2.45,
+              0.53,
+              4.36
+            ],
+            "ci_1s_vs_emb": [
+              2.66,
+              0.85,
+              4.47
+            ]
+          }
+        }
+      },
+      "OOD": {
+        "n_ev": 940,
+        "bs_acc": 70.53,
+        "c_bs": 5940.969414893617,
+        "c_lo": 405.086170212766,
+        "endpoint_ext_needed": {
+          "1s_left_ext": true,
+          "1s_right_ext": false,
+          "ms_left_ext": true,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "cq_moer_unit": 144.0,
+          "cq_emb_unit": 160.0,
+          "sav95_1s_cend": 80.8,
+          "sav95_emb_cend": 59.5,
+          "breakeven_vs_bs": 4945.3
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 70.53,
+              "cost": 5940.969414893617,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 64.26,
+              "cost": 449.1563829787234,
+              "cost_pct_bs": 7.6,
+              "sav_pct": 92.4,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 65.74,
+              "cost": 1718.2351063829788,
+              "cost_pct_bs": 28.9,
+              "sav_pct": 71.1,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 66.91,
+              "cost": 1008.9002659574468,
+              "cost_pct_bs": 17.0,
+              "sav_pct": 83.0,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 38.0,
+              "escalate_rate": 24.3
+            },
+            "MoER_MultiScout": {
+              "score": 67.02,
+              "cost": 1695.341489361702,
+              "cost_pct_bs": 28.5,
+              "sav_pct": 71.5,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 20.2,
+              "escalate_rate": 1.9
+            },
+            "ci_1s_vs_bs": [
+              -3.62,
+              -6.7,
+              -0.74
+            ],
+            "ci_ms_vs_bs": [
+              -3.51,
+              -6.39,
+              -0.74
+            ],
+            "ci_ms_vs_emb": [
+              2.77,
+              0.85,
+              4.57
+            ],
+            "ci_1s_vs_emb": [
+              2.66,
+              0.85,
+              4.47
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 70.53,
+              "cost": 5940.969414893617,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 70.11,
+              "cost": 5116.402925531915,
+              "cost_pct_bs": 86.1,
+              "sav_pct": 13.9,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 69.68,
+              "cost": 5066.549468085106,
+              "cost_pct_bs": 85.3,
+              "sav_pct": 14.7,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 70.64,
+              "cost": 6365.958510638298,
+              "cost_pct_bs": 107.2,
+              "sav_pct": -7.2,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 100.0,
+              "escalate_rate": 100.0
+            },
+            "MoER_MultiScout": {
+              "score": 72.55,
+              "cost": 6850.616489361702,
+              "cost_pct_bs": 115.3,
+              "sav_pct": -15.3,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 100.0,
+              "escalate_rate": 100.0
+            },
+            "ci_1s_vs_bs": [
+              0.11,
+              -2.45,
+              2.66
+            ],
+            "ci_ms_vs_bs": [
+              2.02,
+              -0.21,
+              4.26
+            ],
+            "ci_ms_vs_emb": [
+              2.45,
+              0.32,
+              4.57
+            ],
+            "ci_1s_vs_emb": [
+              0.53,
+              -1.91,
+              2.87
+            ]
+          }
+        }
+      }
+    }
+  },
+  "rb2k_full6": {
+    "name": "RB-2000 Full-6 (w/ GPT-4)",
+    "N": 2000,
+    "M": 6,
+    "grades_eq_05": 310,
+    "grades_fractional": 2041,
+    "splits": {
+      "ID": {
+        "n_ev": 2000,
+        "bs_acc": 74.16,
+        "c_bs": 0.004605235000000002,
+        "c_lo": 0.0001315335000000002,
+        "endpoint_ext_needed": {
+          "1s_left_ext": false,
+          "1s_right_ext": false,
+          "ms_left_ext": false,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "1x_batched_20ms": {
+            "cq_moer_usd": 1.9444444444444445e-05,
+            "sav95_1s_cend": 89.6,
+            "sav95_emb_cend": 89.5
+          },
+          "2x_40ms": {
+            "cq_moer_usd": 3.888888888888889e-05,
+            "sav95_1s_cend": 89.2,
+            "sav95_emb_cend": 89.5
+          },
+          "5x_100ms": {
+            "cq_moer_usd": 9.722222222222223e-05,
+            "sav95_1s_cend": 87.9,
+            "sav95_emb_cend": 89.2
+          },
+          "breakeven_vs_bs_usd": 0.004147474641000002,
+          "breakeven_vs_bs_h200_ms": 4266.0
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 74.16,
+              "cost": 0.004605235,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 71.63,
+              "cost": 0.000602532,
+              "cost_pct_bs": 13.1,
+              "sav_pct": 86.9,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 71.25,
+              "cost": 0.0004916477960000001,
+              "cost_pct_bs": 10.7,
+              "sav_pct": 89.3,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 69.97,
+              "cost": 0.0004254597828333334,
+              "cost_pct_bs": 9.2,
+              "sav_pct": 90.8,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 73.6,
+              "escalate_rate": 40.0
+            },
+            "MoER_MultiScout": {
+              "score": 69.91,
+              "cost": 0.0003937391895,
+              "cost_pct_bs": 8.5,
+              "sav_pct": 91.5,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 73.7,
+              "escalate_rate": 21.3
+            },
+            "ci_1s_vs_bs": [
+              -4.2,
+              -5.62,
+              -2.76
+            ],
+            "ci_ms_vs_bs": [
+              -4.25,
+              -5.79,
+              -2.73
+            ],
+            "ci_ms_vs_emb": [
+              -1.72,
+              -2.94,
+              -0.62
+            ],
+            "ci_1s_vs_emb": [
+              -1.67,
+              -2.89,
+              -0.46
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 74.16,
+              "cost": 0.004605235,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 74.56,
+              "cost": 0.003952444896,
+              "cost_pct_bs": 85.8,
+              "sav_pct": 14.2,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 74.55,
+              "cost": 0.003015267096,
+              "cost_pct_bs": 65.5,
+              "sav_pct": 34.5,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 74.92,
+              "cost": 0.004176723841,
+              "cost_pct_bs": 90.7,
+              "sav_pct": 9.3,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 90.5,
+              "escalate_rate": 90.5
+            },
+            "MoER_MultiScout": {
+              "score": 75.29,
+              "cost": 0.003835479222666667,
+              "cost_pct_bs": 83.3,
+              "sav_pct": 16.7,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 99.2,
+              "escalate_rate": 89.1
+            },
+            "ci_1s_vs_bs": [
+              0.75,
+              -0.16,
+              1.61
+            ],
+            "ci_ms_vs_bs": [
+              1.13,
+              0.19,
+              2.02
+            ],
+            "ci_ms_vs_emb": [
+              0.73,
+              -0.23,
+              1.66
+            ],
+            "ci_1s_vs_emb": [
+              0.36,
+              -0.64,
+              1.32
+            ]
+          }
+        }
+      },
+      "OOD": {
+        "n_ev": 2000,
+        "bs_acc": 74.16,
+        "c_bs": 0.004605235000000014,
+        "c_lo": 0.0001315334999999996,
+        "endpoint_ext_needed": {
+          "1s_left_ext": true,
+          "1s_right_ext": false,
+          "ms_left_ext": true,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "1x_batched_20ms": {
+            "cq_moer_usd": 1.9444444444444445e-05,
+            "sav95_1s_cend": 79.3,
+            "sav95_emb_cend": 43.5
+          },
+          "2x_40ms": {
+            "cq_moer_usd": 3.888888888888889e-05,
+            "sav95_1s_cend": 78.8,
+            "sav95_emb_cend": 43.4
+          },
+          "5x_100ms": {
+            "cq_moer_usd": 9.722222222222223e-05,
+            "sav95_1s_cend": 77.6,
+            "sav95_emb_cend": 43.2
+          },
+          "breakeven_vs_bs_usd": 0.0036694512480000114,
+          "breakeven_vs_bs_h200_ms": 3774.3
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 74.16,
+              "cost": 0.004605235,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 67.29,
+              "cost": 0.0014573015,
+              "cost_pct_bs": 31.6,
+              "sav_pct": 68.4,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 65.08,
+              "cost": 0.0004612271,
+              "cost_pct_bs": 10.0,
+              "sav_pct": 90.0,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 65.09,
+              "cost": 0.0004951991206111111,
+              "cost_pct_bs": 10.8,
+              "sav_pct": 89.2,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 67.3,
+              "escalate_rate": 37.4
+            },
+            "MoER_MultiScout": {
+              "score": 65.93,
+              "cost": 0.0004006881133888889,
+              "cost_pct_bs": 8.7,
+              "sav_pct": 91.3,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 76.4,
+              "escalate_rate": 34.8
+            },
+            "ci_1s_vs_bs": [
+              -9.07,
+              -10.67,
+              -7.47
+            ],
+            "ci_ms_vs_bs": [
+              -8.23,
+              -9.81,
+              -6.64
+            ],
+            "ci_ms_vs_emb": [
+              -1.36,
+              -2.83,
+              0.05
+            ],
+            "ci_1s_vs_emb": [
+              -2.19,
+              -3.61,
+              -0.87
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 74.16,
+              "cost": 0.004605235,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 74.11,
+              "cost": 0.0046035982000000005,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 73.55,
+              "cost": 0.0040161526199999995,
+              "cost_pct_bs": 87.2,
+              "sav_pct": 12.8,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 73.08,
+              "cost": 0.004298854507722222,
+              "cost_pct_bs": 93.3,
+              "sav_pct": 6.7,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 91.9,
+              "escalate_rate": 74.9
+            },
+            "MoER_MultiScout": {
+              "score": 73.62,
+              "cost": 0.004570287194277777,
+              "cost_pct_bs": 99.2,
+              "sav_pct": 0.8,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 91.5,
+              "escalate_rate": 91.0
+            },
+            "ci_1s_vs_bs": [
+              -1.08,
+              -1.73,
+              -0.48
+            ],
+            "ci_ms_vs_bs": [
+              -0.54,
+              -1.2,
+              0.15
+            ],
+            "ci_ms_vs_emb": [
+              -0.49,
+              -1.17,
+              0.19
+            ],
+            "ci_1s_vs_emb": [
+              -1.03,
+              -1.68,
+              -0.41
+            ]
+          }
+        }
+      }
+    }
+  },
+  "xrb": {
+    "name": "xRouteBench-8.2K",
+    "N": 8217,
+    "M": 6,
+    "grades_eq_05": 52,
+    "grades_fractional": 2512,
+    "splits": {
+      "ID": {
+        "n_ev": 3729,
+        "bs_acc": 80.54,
+        "c_bs": 0.00045768034325556424,
+        "c_lo": 1.704513274336287e-05,
+        "endpoint_ext_needed": {
+          "1s_left_ext": true,
+          "1s_right_ext": false,
+          "ms_left_ext": true,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "1x_batched_20ms": {
+            "cq_moer_usd": 1.9444444444444445e-05,
+            "sav95_1s_cend": 44.1,
+            "sav95_emb_cend": 33.7
+          },
+          "2x_40ms": {
+            "cq_moer_usd": 3.888888888888889e-05,
+            "sav95_1s_cend": 39.9,
+            "sav95_emb_cend": 32.8
+          },
+          "5x_100ms": {
+            "cq_moer_usd": 9.722222222222223e-05,
+            "sav95_1s_cend": 27.1,
+            "sav95_emb_cend": 30.3
+          },
+          "breakeven_vs_bs_usd": 0.00022128844596406533,
+          "breakeven_vs_bs_h200_ms": 227.6
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 80.54,
+              "cost": 0.0004576803432555645,
+              "cost_pct_bs": 100.0,
+              "sav_pct": -0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 67.91,
+              "cost": 8.019775006704209e-05,
+              "cost_pct_bs": 17.5,
+              "sav_pct": 82.5,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 68.2,
+              "cost": 7.559760793778493e-05,
+              "cost_pct_bs": 16.5,
+              "sav_pct": 83.5,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 67.48,
+              "cost": 6.725634218289086e-05,
+              "cost_pct_bs": 14.7,
+              "sav_pct": 85.3,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_MultiScout": {
+              "score": 67.48,
+              "cost": 6.725634218289086e-05,
+              "cost_pct_bs": 14.7,
+              "sav_pct": 85.3,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "ci_1s_vs_bs": [
+              -13.06,
+              -14.51,
+              -11.7
+            ],
+            "ci_ms_vs_bs": [
+              -13.06,
+              -14.51,
+              -11.7
+            ],
+            "ci_ms_vs_emb": [
+              -0.44,
+              -1.33,
+              0.5
+            ],
+            "ci_1s_vs_emb": [
+              -0.44,
+              -1.33,
+              0.5
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 80.54,
+              "cost": 0.0004576803432555645,
+              "cost_pct_bs": 100.0,
+              "sav_pct": -0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 77.98,
+              "cost": 0.0003673841110217216,
+              "cost_pct_bs": 80.3,
+              "sav_pct": 19.7,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 78.76,
+              "cost": 0.00034702924644676854,
+              "cost_pct_bs": 75.8,
+              "sav_pct": 24.2,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 81.32,
+              "cost": 0.0005545034361312237,
+              "cost_pct_bs": 121.2,
+              "sav_pct": -21.2,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 100.0,
+              "escalate_rate": 100.0
+            },
+            "MoER_MultiScout": {
+              "score": 81.74,
+              "cost": 0.0005787718995262358,
+              "cost_pct_bs": 126.5,
+              "sav_pct": -26.5,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 100.0,
+              "escalate_rate": 100.0
+            },
+            "ci_1s_vs_bs": [
+              0.78,
+              -0.03,
+              1.59
+            ],
+            "ci_ms_vs_bs": [
+              1.2,
+              0.45,
+              1.94
+            ],
+            "ci_ms_vs_emb": [
+              3.75,
+              2.84,
+              4.68
+            ],
+            "ci_1s_vs_emb": [
+              3.34,
+              2.43,
+              4.25
+            ]
+          }
+        }
+      },
+      "OOD": {
+        "n_ev": 8217,
+        "bs_acc": 77.35,
+        "c_bs": 0.0004555865887793611,
+        "c_lo": 1.8340890836071536e-05,
+        "endpoint_ext_needed": {
+          "1s_left_ext": false,
+          "1s_right_ext": false,
+          "ms_left_ext": false,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "1x_batched_20ms": {
+            "cq_moer_usd": 1.9444444444444445e-05,
+            "sav95_1s_cend": 53.4,
+            "sav95_emb_cend": 19.9
+          },
+          "2x_40ms": {
+            "cq_moer_usd": 3.888888888888889e-05,
+            "sav95_1s_cend": 49.1,
+            "sav95_emb_cend": 19.0
+          },
+          "5x_100ms": {
+            "cq_moer_usd": 9.722222222222223e-05,
+            "sav95_1s_cend": 36.3,
+            "sav95_emb_cend": 16.5
+          },
+          "breakeven_vs_bs_usd": 0.0002625089924546679,
+          "breakeven_vs_bs_h200_ms": 270.0
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 77.35,
+              "cost": 0.0004555865887793598,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 67.46,
+              "cost": 0.00011075627601314347,
+              "cost_pct_bs": 24.3,
+              "sav_pct": 75.7,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 67.54,
+              "cost": 8.893046123889498e-05,
+              "cost_pct_bs": 19.5,
+              "sav_pct": 80.5,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 67.69,
+              "cost": 8.636441584519899e-05,
+              "cost_pct_bs": 19.0,
+              "sav_pct": 81.0,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 17.4,
+              "escalate_rate": 0.9
+            },
+            "MoER_MultiScout": {
+              "score": 68.32,
+              "cost": 9.585737448108935e-05,
+              "cost_pct_bs": 21.0,
+              "sav_pct": 79.0,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 39.3,
+              "escalate_rate": 20.1
+            },
+            "ci_1s_vs_bs": [
+              -9.66,
+              -10.56,
+              -8.74
+            ],
+            "ci_ms_vs_bs": [
+              -9.03,
+              -9.94,
+              -8.16
+            ],
+            "ci_ms_vs_emb": [
+              0.86,
+              0.18,
+              1.49
+            ],
+            "ci_1s_vs_emb": [
+              0.23,
+              -0.41,
+              0.86
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 77.35,
+              "cost": 0.0004555865887793598,
+              "cost_pct_bs": 100.0,
+              "sav_pct": 0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 73.55,
+              "cost": 0.00036469429597176586,
+              "cost_pct_bs": 80.0,
+              "sav_pct": 20.0,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 74.36,
+              "cost": 0.00034049625410733844,
+              "cost_pct_bs": 74.7,
+              "sav_pct": 25.3,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 77.23,
+              "cost": 0.0004540924351953268,
+              "cost_pct_bs": 99.7,
+              "sav_pct": 0.3,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 99.5,
+              "escalate_rate": 99.5
+            },
+            "MoER_MultiScout": {
+              "score": 77.26,
+              "cost": 0.00044919813949400293,
+              "cost_pct_bs": 98.6,
+              "sav_pct": 1.4,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 97.5,
+              "escalate_rate": 97.4
+            },
+            "ci_1s_vs_bs": [
+              -0.12,
+              -0.67,
+              0.45
+            ],
+            "ci_ms_vs_bs": [
+              -0.09,
+              -0.69,
+              0.49
+            ],
+            "ci_ms_vs_emb": [
+              3.7,
+              3.08,
+              4.3
+            ],
+            "ci_1s_vs_emb": [
+              3.68,
+              3.08,
+              4.24
+            ]
+          }
+        }
+      }
+    }
+  },
+  "sprout_hard": {
+    "name": "SPROUT-Hard",
+    "N": 3451,
+    "M": 6,
+    "grades_eq_05": 6,
+    "grades_fractional": 697,
+    "splits": {
+      "ID": {
+        "n_ev": 3451,
+        "bs_acc": 79.37,
+        "c_bs": 0.005039999999999997,
+        "c_lo": 0.00014036841495218772,
+        "endpoint_ext_needed": {
+          "1s_left_ext": false,
+          "1s_right_ext": false,
+          "ms_left_ext": false,
+          "ms_right_ext": false
+        },
+        "cend_sensitivity": {
+          "1x_batched_20ms": {
+            "cq_moer_usd": 1.9444444444444445e-05,
+            "sav95_1s_cend": 92.3,
+            "sav95_emb_cend": 92.0
+          },
+          "2x_40ms": {
+            "cq_moer_usd": 3.888888888888889e-05,
+            "sav95_1s_cend": 91.9,
+            "sav95_emb_cend": 92.0
+          },
+          "5x_100ms": {
+            "cq_moer_usd": 9.722222222222223e-05,
+            "sav95_1s_cend": 90.7,
+            "sav95_emb_cend": 91.7
+          },
+          "breakeven_vs_bs_usd": 0.004669055999999997,
+          "breakeven_vs_bs_h200_ms": 4802.5
+        },
+        "prospective": {
+          "t95": {
+            "BestSingle_tr": {
+              "score": 79.37,
+              "cost": 0.005039999999999999,
+              "cost_pct_bs": 100.0,
+              "sav_pct": -0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 75.52,
+              "cost": 0.00040353557229788465,
+              "cost_pct_bs": 8.0,
+              "sav_pct": 92.0,
+              "attains_95bs": true,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 75.3,
+              "cost": 0.00037012651115618663,
+              "cost_pct_bs": 7.3,
+              "sav_pct": 92.7,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 75.3,
+              "cost": 0.00037012651115618663,
+              "cost_pct_bs": 7.3,
+              "sav_pct": 92.7,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_MultiScout": {
+              "score": 75.3,
+              "cost": 0.00037012651115618663,
+              "cost_pct_bs": 7.3,
+              "sav_pct": 92.7,
+              "attains_95bs": false,
+              "attains_bs": false,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "ci_1s_vs_bs": [
+              -4.07,
+              -5.53,
+              -2.62
+            ],
+            "ci_ms_vs_bs": [
+              -4.07,
+              -5.53,
+              -2.62
+            ],
+            "ci_ms_vs_emb": [
+              -0.23,
+              -1.15,
+              0.72
+            ],
+            "ci_1s_vs_emb": [
+              -0.23,
+              -1.15,
+              0.72
+            ]
+          },
+          "mbs": {
+            "BestSingle_tr": {
+              "score": 79.37,
+              "cost": 0.005039999999999999,
+              "cost_pct_bs": 100.0,
+              "sav_pct": -0.0,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "Emb4B_QueryOnly": {
+              "score": 81.63,
+              "cost": 0.002392277438423645,
+              "cost_pct_bs": 47.5,
+              "sav_pct": 52.5,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_Step1": {
+              "score": 82.05,
+              "cost": 0.002631149611706752,
+              "cost_pct_bs": 52.2,
+              "sav_pct": 47.8,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 0.0,
+              "escalate_rate": 0.0
+            },
+            "MoER_1Scout": {
+              "score": 83.94,
+              "cost": 0.003826849030232783,
+              "cost_pct_bs": 75.9,
+              "sav_pct": 24.1,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 95.0,
+              "escalate_rate": 95.0
+            },
+            "MoER_MultiScout": {
+              "score": 83.87,
+              "cost": 0.004137439282333622,
+              "cost_pct_bs": 82.1,
+              "sav_pct": 17.9,
+              "attains_95bs": true,
+              "attains_bs": true,
+              "verify_rate": 95.0,
+              "escalate_rate": 95.0
+            },
+            "ci_1s_vs_bs": [
+              4.58,
+              3.4,
+              5.66
+            ],
+            "ci_ms_vs_bs": [
+              4.5,
+              3.35,
+              5.62
+            ],
+            "ci_ms_vs_emb": [
+              2.24,
+              1.36,
+              3.09
+            ],
+            "ci_1s_vs_emb": [
+              2.31,
+              1.43,
+              3.17
+            ]
+          }
+        }
+      }
+    }
+  }
+}

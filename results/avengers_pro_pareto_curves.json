@@ -1,0 +1,528 @@
+{
+  "openspec": {
+    "OOD": {
+      "aiq_bs": 64.44,
+      "acc_at_bs_cost": 70.21,
+      "max_acc": 70.21,
+      "max_calls": 1.0,
+      "sav95": 26.14,
+      "sav98": 10.77,
+      "sav99": 8.5,
+      "sav100": null,
+      "curve": [
+        {
+          "cost_pct_bs": 6.82,
+          "acc": 58.94,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 10.12,
+          "acc": 59.89,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 21.69,
+          "acc": 60.53,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 28.32,
+          "acc": 60.74,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 46.38,
+          "acc": 63.19,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 72.25,
+          "acc": 66.7,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 81.86,
+          "acc": 68.51,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 87.82,
+          "acc": 68.94,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 90.26,
+          "acc": 69.26,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 92.11,
+          "acc": 70.11,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 93.77,
+          "acc": 70.21,
+          "avg_calls": 1.0
+        }
+      ]
+    }
+  },
+  "rb2k_full6": {
+    "ID": {
+      "aiq_bs": 70.05,
+      "acc_at_bs_cost": 74.38,
+      "max_acc": 74.38,
+      "max_calls": 1.0,
+      "sav95": 47.67,
+      "sav98": 31.57,
+      "sav99": 19.89,
+      "sav100": 14.48,
+      "curve": [
+        {
+          "cost_pct_bs": 2.85,
+          "acc": 54.62,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.86,
+          "acc": 54.92,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.87,
+          "acc": 55.56,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.91,
+          "acc": 56.77,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.94,
+          "acc": 57.52,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.97,
+          "acc": 57.95,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 3.01,
+          "acc": 58.3,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 3.04,
+          "acc": 58.39,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 3.14,
+          "acc": 58.57,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 3.5,
+          "acc": 59.83,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 3.78,
+          "acc": 60.28,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.18,
+          "acc": 61.55,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.31,
+          "acc": 61.8,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.5,
+          "acc": 62.13,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.63,
+          "acc": 62.17,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 5.01,
+          "acc": 62.18,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 8.43,
+          "acc": 63.01,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 18.11,
+          "acc": 66.85,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 44.69,
+          "acc": 69.82,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 55.83,
+          "acc": 70.75,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 63.7,
+          "acc": 72.14,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 70.79,
+          "acc": 72.95,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 77.94,
+          "acc": 73.15,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 82.15,
+          "acc": 73.67,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 85.56,
+          "acc": 74.17,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 91.5,
+          "acc": 74.33,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 93.43,
+          "acc": 74.38,
+          "avg_calls": 1.0
+        }
+      ]
+    }
+  },
+  "xrb": {
+    "OOD": {
+      "aiq_bs": 71.49,
+      "acc_at_bs_cost": 76.38,
+      "max_acc": 76.38,
+      "max_calls": 1.0,
+      "sav95": 31.68,
+      "sav98": 4.65,
+      "sav99": null,
+      "sav100": null,
+      "curve": [
+        {
+          "cost_pct_bs": 4.03,
+          "acc": 52.75,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.71,
+          "acc": 53.68,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 5.9,
+          "acc": 56.61,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 7.52,
+          "acc": 60.96,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 11.07,
+          "acc": 63.7,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 11.91,
+          "acc": 64.65,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 12.52,
+          "acc": 65.14,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 13.14,
+          "acc": 65.7,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 17.29,
+          "acc": 69.26,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 18.25,
+          "acc": 69.92,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 18.83,
+          "acc": 69.97,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 20.29,
+          "acc": 70.06,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 20.86,
+          "acc": 70.14,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 22.39,
+          "acc": 70.38,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 23.97,
+          "acc": 70.56,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 27.29,
+          "acc": 70.75,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 38.37,
+          "acc": 71.22,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 53.46,
+          "acc": 72.63,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 75.11,
+          "acc": 73.87,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 85.17,
+          "acc": 74.67,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 90.64,
+          "acc": 75.32,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 92.65,
+          "acc": 75.5,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 94.02,
+          "acc": 75.56,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 94.72,
+          "acc": 75.63,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 96.66,
+          "acc": 76.16,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 96.98,
+          "acc": 76.19,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 97.04,
+          "acc": 76.21,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 97.28,
+          "acc": 76.34,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 97.43,
+          "acc": 76.38,
+          "avg_calls": 1.0
+        }
+      ]
+    }
+  },
+  "sprout_hard": {
+    "ID": {
+      "aiq_bs": 80.54,
+      "acc_at_bs_cost": 82.06,
+      "max_acc": 82.06,
+      "max_calls": 1.0,
+      "sav95": 91.8,
+      "sav98": 90.17,
+      "sav99": 87.08,
+      "sav100": 84.66,
+      "curve": [
+        {
+          "cost_pct_bs": 2.79,
+          "acc": 52.52,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 2.91,
+          "acc": 53.07,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 4.03,
+          "acc": 59.03,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 5.63,
+          "acc": 66.67,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 6.72,
+          "acc": 70.98,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 7.22,
+          "acc": 72.91,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 7.63,
+          "acc": 74.27,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 8.02,
+          "acc": 74.97,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 8.36,
+          "acc": 75.82,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 8.72,
+          "acc": 76.24,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 9.15,
+          "acc": 76.81,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 9.49,
+          "acc": 77.11,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 9.75,
+          "acc": 77.63,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 10.01,
+          "acc": 78.08,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 11.38,
+          "acc": 78.25,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 13.97,
+          "acc": 78.79,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 15.41,
+          "acc": 79.4,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 16.56,
+          "acc": 79.72,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 20.7,
+          "acc": 80.06,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 25.92,
+          "acc": 81.01,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 31.09,
+          "acc": 81.34,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 37.14,
+          "acc": 81.73,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 39.86,
+          "acc": 81.91,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 41.1,
+          "acc": 82.0,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 47.14,
+          "acc": 82.0,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 50.08,
+          "acc": 82.01,
+          "avg_calls": 1.0
+        },
+        {
+          "cost_pct_bs": 50.93,
+          "acc": 82.06,
+          "avg_calls": 1.0
+        }
+      ]
+    }
+  }
+}

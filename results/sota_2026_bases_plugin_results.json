@@ -1,0 +1,1101 @@
+{
+  "openspec": {
+    "name": "OpenSpec-940",
+    "N": 940,
+    "M": 5,
+    "splits": {
+      "ID": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 79.67,
+          "list_map": 81.21,
+          "ml_f1": 77.94,
+          "top2_recall": 92.11,
+          "max_acc": 71.28,
+          "aiq_bs": 70.46,
+          "aiq_full": 70.46,
+          "acc_at_bs_cost": 71.28,
+          "save_95bs": 90.46,
+          "save_98bs": 79.84,
+          "save_100bs": 69.91
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 72.43,
+              "list_map": 79.13,
+              "ml_f1": 73.13,
+              "top2_recall": 92.11,
+              "max_acc": 69.89,
+              "aiq_bs": 68.76,
+              "aiq_full": 68.76,
+              "acc_at_bs_cost": 70.43,
+              "save_95bs": 83.56,
+              "save_98bs": 46.07,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 72.43,
+              "list_map": 79.13,
+              "ml_f1": 73.13,
+              "top2_recall": 92.11,
+              "max_acc": 69.89,
+              "aiq_bs": 69.18,
+              "aiq_full": 69.18,
+              "acc_at_bs_cost": 70.21,
+              "save_95bs": 87.54,
+              "save_98bs": 51.13,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 76.51,
+              "list_map": 80.98,
+              "ml_f1": 76.08,
+              "top2_recall": 92.11,
+              "max_acc": 71.17,
+              "aiq_bs": 70.35,
+              "aiq_full": 70.35,
+              "acc_at_bs_cost": 71.28,
+              "save_95bs": 89.01,
+              "save_98bs": 78.56,
+              "save_100bs": 63.05
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 79.47,
+              "list_map": 81.76,
+              "ml_f1": 77.72,
+              "top2_recall": 92.11,
+              "max_acc": 72.13,
+              "aiq_bs": 70.95,
+              "aiq_full": 70.95,
+              "acc_at_bs_cost": 72.13,
+              "save_95bs": 90.49,
+              "save_98bs": 82.22,
+              "save_100bs": 74.61
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 79.39,
+              "list_map": 81.78,
+              "ml_f1": 77.74,
+              "top2_recall": 92.36,
+              "max_acc": 71.91,
+              "aiq_bs": 71.05,
+              "aiq_full": 71.05,
+              "acc_at_bs_cost": 71.91,
+              "save_95bs": 91.53,
+              "save_98bs": 84.5,
+              "save_100bs": 78.83
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 74.17,
+              "list_map": 80.97,
+              "ml_f1": 74.7,
+              "top2_recall": 91.99,
+              "max_acc": 71.38,
+              "aiq_bs": 70.73,
+              "aiq_full": 70.73,
+              "acc_at_bs_cost": 71.49,
+              "save_95bs": 90.38,
+              "save_98bs": 84.5,
+              "save_100bs": 81.78
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 74.17,
+              "list_map": 80.97,
+              "ml_f1": 74.7,
+              "top2_recall": 91.99,
+              "max_acc": 71.38,
+              "aiq_bs": 70.81,
+              "aiq_full": 70.81,
+              "acc_at_bs_cost": 71.49,
+              "save_95bs": 92.08,
+              "save_98bs": 85.51,
+              "save_100bs": 74.93
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 77.97,
+              "list_map": 80.55,
+              "ml_f1": 76.42,
+              "top2_recall": 92.36,
+              "max_acc": 70.11,
+              "aiq_bs": 69.54,
+              "aiq_full": 69.54,
+              "acc_at_bs_cost": 70.11,
+              "save_95bs": 89.6,
+              "save_98bs": 80.92,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 79.5,
+              "list_map": 81.53,
+              "ml_f1": 77.75,
+              "top2_recall": 91.86,
+              "max_acc": 71.7,
+              "aiq_bs": 70.63,
+              "aiq_full": 70.63,
+              "acc_at_bs_cost": 71.7,
+              "save_95bs": 89.85,
+              "save_98bs": 81.16,
+              "save_100bs": 68.59
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 79.44,
+              "list_map": 81.5,
+              "ml_f1": 77.78,
+              "top2_recall": 91.99,
+              "max_acc": 71.6,
+              "aiq_bs": 70.84,
+              "aiq_full": 70.84,
+              "acc_at_bs_cost": 71.7,
+              "save_95bs": 90.57,
+              "save_98bs": 82.86,
+              "save_100bs": 75.38
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      },
+      "OOD": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 57.55,
+          "list_map": 76.66,
+          "ml_f1": 59.68,
+          "top2_recall": 89.89,
+          "max_acc": 69.89,
+          "aiq_bs": 66.83,
+          "aiq_full": 66.83,
+          "acc_at_bs_cost": 69.89,
+          "save_95bs": 29.99,
+          "save_98bs": 15.38,
+          "save_100bs": null
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 41.87,
+              "list_map": 78.11,
+              "ml_f1": 55.67,
+              "top2_recall": 92.23,
+              "max_acc": 71.06,
+              "aiq_bs": 66.41,
+              "aiq_full": 66.41,
+              "acc_at_bs_cost": 71.17,
+              "save_95bs": 38.49,
+              "save_98bs": 33.32,
+              "save_100bs": 27.87
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 41.87,
+              "list_map": 78.11,
+              "ml_f1": 55.67,
+              "top2_recall": 92.23,
+              "max_acc": 71.06,
+              "aiq_bs": 66.66,
+              "aiq_full": 66.66,
+              "acc_at_bs_cost": 71.17,
+              "save_95bs": 43.01,
+              "save_98bs": 39.15,
+              "save_100bs": 23.06
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 56.13,
+              "list_map": 77.67,
+              "ml_f1": 59.88,
+              "top2_recall": 90.75,
+              "max_acc": 69.15,
+              "aiq_bs": 66.33,
+              "aiq_full": 66.33,
+              "acc_at_bs_cost": 69.26,
+              "save_95bs": 19.99,
+              "save_98bs": 14.77,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 56.22,
+              "list_map": 76.78,
+              "ml_f1": 58.94,
+              "top2_recall": 90.51,
+              "max_acc": 70.21,
+              "aiq_bs": 67.21,
+              "aiq_full": 67.21,
+              "acc_at_bs_cost": 70.21,
+              "save_95bs": 29.99,
+              "save_98bs": 15.95,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 51.34,
+              "list_map": 76.71,
+              "ml_f1": 56.24,
+              "top2_recall": 90.88,
+              "max_acc": 69.79,
+              "aiq_bs": 67.37,
+              "aiq_full": 67.37,
+              "acc_at_bs_cost": 69.89,
+              "save_95bs": 31.74,
+              "save_98bs": 21.23,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 46.75,
+              "list_map": 78.61,
+              "ml_f1": 53.83,
+              "top2_recall": 91.62,
+              "max_acc": 71.06,
+              "aiq_bs": 68.13,
+              "aiq_full": 68.13,
+              "acc_at_bs_cost": 71.7,
+              "save_95bs": 45.85,
+              "save_98bs": 36.04,
+              "save_100bs": 30.09
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 46.75,
+              "list_map": 78.61,
+              "ml_f1": 53.83,
+              "top2_recall": 91.62,
+              "max_acc": 71.06,
+              "aiq_bs": 68.37,
+              "aiq_full": 68.37,
+              "acc_at_bs_cost": 71.7,
+              "save_95bs": 64.51,
+              "save_98bs": 35.86,
+              "save_100bs": 30.35
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 61.38,
+              "list_map": 76.72,
+              "ml_f1": 60.9,
+              "top2_recall": 89.52,
+              "max_acc": 69.89,
+              "aiq_bs": 67.38,
+              "aiq_full": 67.38,
+              "acc_at_bs_cost": 70.21,
+              "save_95bs": 33.28,
+              "save_98bs": 23.54,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 56.47,
+              "list_map": 76.6,
+              "ml_f1": 58.72,
+              "top2_recall": 91.25,
+              "max_acc": 69.57,
+              "aiq_bs": 67.2,
+              "aiq_full": 67.2,
+              "acc_at_bs_cost": 69.57,
+              "save_95bs": 51.18,
+              "save_98bs": 14.72,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 51.96,
+              "list_map": 76.68,
+              "ml_f1": 56.31,
+              "top2_recall": 91.49,
+              "max_acc": 69.47,
+              "aiq_bs": 67.34,
+              "aiq_full": 67.34,
+              "acc_at_bs_cost": 69.79,
+              "save_95bs": 30.66,
+              "save_98bs": 23.96,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      }
+    }
+  },
+  "rb2k_full6": {
+    "name": "RB-2000 Full-6 (w/ GPT-4)",
+    "N": 2000,
+    "M": 6,
+    "splits": {
+      "ID": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 79.93,
+          "list_map": 86.75,
+          "ml_f1": 80.06,
+          "top2_recall": 93.45,
+          "max_acc": 75.02,
+          "aiq_bs": 73.67,
+          "aiq_full": 73.67,
+          "acc_at_bs_cost": 75.02,
+          "save_95bs": 90.45,
+          "save_98bs": 85.03,
+          "save_100bs": 60.19
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 70.66,
+              "list_map": 85.6,
+              "ml_f1": 76.99,
+              "top2_recall": 93.06,
+              "max_acc": 74.21,
+              "aiq_bs": 69.31,
+              "aiq_full": 69.31,
+              "acc_at_bs_cost": 74.28,
+              "save_95bs": 42.8,
+              "save_98bs": 19.33,
+              "save_100bs": 4.27
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 70.66,
+              "list_map": 85.6,
+              "ml_f1": 76.99,
+              "top2_recall": 93.06,
+              "max_acc": 74.21,
+              "aiq_bs": 72.68,
+              "aiq_full": 72.68,
+              "acc_at_bs_cost": 74.25,
+              "save_95bs": 88.37,
+              "save_98bs": 79.92,
+              "save_100bs": 6.71
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 78.61,
+              "list_map": 85.79,
+              "ml_f1": 80.03,
+              "top2_recall": 92.73,
+              "max_acc": 74.02,
+              "aiq_bs": 72.47,
+              "aiq_full": 72.47,
+              "acc_at_bs_cost": 74.02,
+              "save_95bs": 88.54,
+              "save_98bs": 67.01,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 79.69,
+              "list_map": 86.58,
+              "ml_f1": 79.82,
+              "top2_recall": 93.51,
+              "max_acc": 74.48,
+              "aiq_bs": 73.54,
+              "aiq_full": 73.54,
+              "acc_at_bs_cost": 74.62,
+              "save_95bs": 90.58,
+              "save_98bs": 85.04,
+              "save_100bs": 59.38
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 79.24,
+              "list_map": 86.44,
+              "ml_f1": 79.84,
+              "top2_recall": 93.68,
+              "max_acc": 74.38,
+              "aiq_bs": 73.45,
+              "aiq_full": 73.45,
+              "acc_at_bs_cost": 74.48,
+              "save_95bs": 90.25,
+              "save_98bs": 85.59,
+              "save_100bs": 53.79
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 73.08,
+              "list_map": 85.8,
+              "ml_f1": 77.62,
+              "top2_recall": 92.78,
+              "max_acc": 73.95,
+              "aiq_bs": 71.28,
+              "aiq_full": 71.28,
+              "acc_at_bs_cost": 74.06,
+              "save_95bs": 65.16,
+              "save_98bs": 38.27,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 73.08,
+              "list_map": 85.8,
+              "ml_f1": 77.62,
+              "top2_recall": 92.78,
+              "max_acc": 73.95,
+              "aiq_bs": 72.92,
+              "aiq_full": 72.92,
+              "acc_at_bs_cost": 74.14,
+              "save_95bs": 88.58,
+              "save_98bs": 76.82,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 79.26,
+              "list_map": 86.18,
+              "ml_f1": 79.73,
+              "top2_recall": 92.33,
+              "max_acc": 74.45,
+              "aiq_bs": 73.05,
+              "aiq_full": 73.05,
+              "acc_at_bs_cost": 74.45,
+              "save_95bs": 89.09,
+              "save_98bs": 82.55,
+              "save_100bs": 32.41
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 79.75,
+              "list_map": 86.73,
+              "ml_f1": 79.88,
+              "top2_recall": 93.51,
+              "max_acc": 74.72,
+              "aiq_bs": 73.56,
+              "aiq_full": 73.56,
+              "acc_at_bs_cost": 74.73,
+              "save_95bs": 90.53,
+              "save_98bs": 85.54,
+              "save_100bs": 60.8
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 79.27,
+              "list_map": 86.67,
+              "ml_f1": 79.85,
+              "top2_recall": 93.45,
+              "max_acc": 74.82,
+              "aiq_bs": 73.53,
+              "aiq_full": 73.53,
+              "acc_at_bs_cost": 74.94,
+              "save_95bs": 90.57,
+              "save_98bs": 85.71,
+              "save_100bs": 53.97
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      },
+      "OOD": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 59.79,
+          "list_map": 84.32,
+          "ml_f1": 71.02,
+          "top2_recall": 92.73,
+          "max_acc": 73.49,
+          "aiq_bs": 71.02,
+          "aiq_full": 71.02,
+          "acc_at_bs_cost": 73.49,
+          "save_95bs": 74.62,
+          "save_98bs": 31.56,
+          "save_100bs": null
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 50.46,
+              "list_map": 84.41,
+              "ml_f1": 66.64,
+              "top2_recall": 93.01,
+              "max_acc": 74.16,
+              "aiq_bs": 63.35,
+              "aiq_full": 63.35,
+              "acc_at_bs_cost": 74.16,
+              "save_95bs": 6.38,
+              "save_98bs": 2.2,
+              "save_100bs": 0.01
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 50.46,
+              "list_map": 84.41,
+              "ml_f1": 66.64,
+              "top2_recall": 93.01,
+              "max_acc": 74.16,
+              "aiq_bs": 71.2,
+              "aiq_full": 71.2,
+              "acc_at_bs_cost": 74.16,
+              "save_95bs": 71.64,
+              "save_98bs": 56.62,
+              "save_100bs": 0.28
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 54.81,
+              "list_map": 84.2,
+              "ml_f1": 67.41,
+              "top2_recall": 93.68,
+              "max_acc": 74.16,
+              "aiq_bs": 71.42,
+              "aiq_full": 71.42,
+              "acc_at_bs_cost": 74.17,
+              "save_95bs": 77.35,
+              "save_98bs": 53.8,
+              "save_100bs": 0.96
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 58.91,
+              "list_map": 84.76,
+              "ml_f1": 70.87,
+              "top2_recall": 92.73,
+              "max_acc": 73.99,
+              "aiq_bs": 71.31,
+              "aiq_full": 71.31,
+              "acc_at_bs_cost": 73.99,
+              "save_95bs": 77.23,
+              "save_98bs": 45.45,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 58.37,
+              "list_map": 84.85,
+              "ml_f1": 70.68,
+              "top2_recall": 92.89,
+              "max_acc": 74.15,
+              "aiq_bs": 71.44,
+              "aiq_full": 71.44,
+              "acc_at_bs_cost": 74.15,
+              "save_95bs": 78.85,
+              "save_98bs": 46.07,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 51.55,
+              "list_map": 84.28,
+              "ml_f1": 67.82,
+              "top2_recall": 92.84,
+              "max_acc": 73.92,
+              "aiq_bs": 64.21,
+              "aiq_full": 64.21,
+              "acc_at_bs_cost": 73.92,
+              "save_95bs": 14.78,
+              "save_98bs": 5.02,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 51.55,
+              "list_map": 84.28,
+              "ml_f1": 67.82,
+              "top2_recall": 92.84,
+              "max_acc": 73.92,
+              "aiq_bs": 70.16,
+              "aiq_full": 70.16,
+              "acc_at_bs_cost": 73.92,
+              "save_95bs": 55.96,
+              "save_98bs": 11.79,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 60.47,
+              "list_map": 84.13,
+              "ml_f1": 70.03,
+              "top2_recall": 92.95,
+              "max_acc": 73.58,
+              "aiq_bs": 70.88,
+              "aiq_full": 70.88,
+              "acc_at_bs_cost": 73.78,
+              "save_95bs": 76.23,
+              "save_98bs": 21.55,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 58.92,
+              "list_map": 84.64,
+              "ml_f1": 70.88,
+              "top2_recall": 92.78,
+              "max_acc": 73.74,
+              "aiq_bs": 71.36,
+              "aiq_full": 71.36,
+              "acc_at_bs_cost": 73.79,
+              "save_95bs": 80.33,
+              "save_98bs": 45.48,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 58.4,
+              "list_map": 84.84,
+              "ml_f1": 70.61,
+              "top2_recall": 92.84,
+              "max_acc": 74.14,
+              "aiq_bs": 71.33,
+              "aiq_full": 71.33,
+              "acc_at_bs_cost": 74.14,
+              "save_95bs": 78.58,
+              "save_98bs": 41.83,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      }
+    }
+  },
+  "xrb": {
+    "name": "xRouteBench-8.2K",
+    "N": 8217,
+    "M": 6,
+    "splits": {
+      "ID": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 80.74,
+          "list_map": 84.39,
+          "ml_f1": 84.66,
+          "top2_recall": 95.36,
+          "max_acc": 78.9,
+          "aiq_bs": 74.29,
+          "aiq_full": 74.29,
+          "acc_at_bs_cost": 78.9,
+          "save_95bs": 44.7,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 72.45,
+              "list_map": 84.55,
+              "ml_f1": 79.05,
+              "top2_recall": 95.06,
+              "max_acc": 80.19,
+              "aiq_bs": 72.53,
+              "aiq_full": 72.53,
+              "acc_at_bs_cost": 80.19,
+              "save_95bs": 26.49,
+              "save_98bs": 11.27,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 72.45,
+              "list_map": 84.55,
+              "ml_f1": 79.05,
+              "top2_recall": 95.06,
+              "max_acc": 80.19,
+              "aiq_bs": 72.72,
+              "aiq_full": 72.72,
+              "acc_at_bs_cost": 80.19,
+              "save_95bs": 30.12,
+              "save_98bs": 12.84,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 78.74,
+              "list_map": 83.58,
+              "ml_f1": 83.3,
+              "top2_recall": 93.98,
+              "max_acc": 78.96,
+              "aiq_bs": 74.2,
+              "aiq_full": 74.2,
+              "acc_at_bs_cost": 78.98,
+              "save_95bs": 44.4,
+              "save_98bs": 9.76,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 80.56,
+              "list_map": 84.32,
+              "ml_f1": 84.73,
+              "top2_recall": 95.24,
+              "max_acc": 78.79,
+              "aiq_bs": 74.3,
+              "aiq_full": 74.3,
+              "acc_at_bs_cost": 78.79,
+              "save_95bs": 44.96,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 80.42,
+              "list_map": 84.66,
+              "ml_f1": 84.69,
+              "top2_recall": 95.72,
+              "max_acc": 79.5,
+              "aiq_bs": 74.63,
+              "aiq_full": 74.63,
+              "acc_at_bs_cost": 79.5,
+              "save_95bs": 48.47,
+              "save_98bs": 23.0,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 70.83,
+              "list_map": 83.55,
+              "ml_f1": 80.57,
+              "top2_recall": 94.58,
+              "max_acc": 78.29,
+              "aiq_bs": 72.64,
+              "aiq_full": 72.64,
+              "acc_at_bs_cost": 78.29,
+              "save_95bs": 25.53,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 70.83,
+              "list_map": 83.55,
+              "ml_f1": 80.57,
+              "top2_recall": 94.58,
+              "max_acc": 78.29,
+              "aiq_bs": 72.87,
+              "aiq_full": 72.87,
+              "acc_at_bs_cost": 78.29,
+              "save_95bs": 30.86,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 78.9,
+              "list_map": 83.71,
+              "ml_f1": 82.75,
+              "top2_recall": 94.73,
+              "max_acc": 78.45,
+              "aiq_bs": 74.12,
+              "aiq_full": 74.12,
+              "acc_at_bs_cost": 78.51,
+              "save_95bs": 37.84,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 80.53,
+              "list_map": 84.35,
+              "ml_f1": 84.7,
+              "top2_recall": 95.3,
+              "max_acc": 78.78,
+              "aiq_bs": 74.27,
+              "aiq_full": 74.27,
+              "acc_at_bs_cost": 78.78,
+              "save_95bs": 44.47,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 80.41,
+              "list_map": 84.63,
+              "ml_f1": 84.63,
+              "top2_recall": 95.66,
+              "max_acc": 79.28,
+              "aiq_bs": 74.6,
+              "aiq_full": 74.6,
+              "acc_at_bs_cost": 79.31,
+              "save_95bs": 48.27,
+              "save_98bs": 23.14,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      },
+      "OOD": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 68.04,
+          "list_map": 78.95,
+          "ml_f1": 76.68,
+          "top2_recall": 92.51,
+          "max_acc": 74.41,
+          "aiq_bs": 71.37,
+          "aiq_full": 71.37,
+          "acc_at_bs_cost": 74.42,
+          "save_95bs": 41.35,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 60.59,
+              "list_map": 80.57,
+              "ml_f1": 73.93,
+              "top2_recall": 92.95,
+              "max_acc": 74.74,
+              "aiq_bs": 71.5,
+              "aiq_full": 71.5,
+              "acc_at_bs_cost": 74.77,
+              "save_95bs": 32.3,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 60.59,
+              "list_map": 80.57,
+              "ml_f1": 73.93,
+              "top2_recall": 92.95,
+              "max_acc": 74.74,
+              "aiq_bs": 71.12,
+              "aiq_full": 71.12,
+              "acc_at_bs_cost": 74.74,
+              "save_95bs": 30.93,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 65.11,
+              "list_map": 79.44,
+              "ml_f1": 77.05,
+              "top2_recall": 92.97,
+              "max_acc": 73.98,
+              "aiq_bs": 70.45,
+              "aiq_full": 70.45,
+              "acc_at_bs_cost": 74.01,
+              "save_95bs": 22.75,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 67.44,
+              "list_map": 79.37,
+              "ml_f1": 76.59,
+              "top2_recall": 92.72,
+              "max_acc": 74.71,
+              "aiq_bs": 71.51,
+              "aiq_full": 71.51,
+              "acc_at_bs_cost": 74.76,
+              "save_95bs": 43.97,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 68.04,
+              "list_map": 79.46,
+              "ml_f1": 76.88,
+              "top2_recall": 92.5,
+              "max_acc": 75.04,
+              "aiq_bs": 71.33,
+              "aiq_full": 71.33,
+              "acc_at_bs_cost": 75.05,
+              "save_95bs": 39.25,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 59.06,
+              "list_map": 80.28,
+              "ml_f1": 75.29,
+              "top2_recall": 93.23,
+              "max_acc": 76.21,
+              "aiq_bs": 71.96,
+              "aiq_full": 71.96,
+              "acc_at_bs_cost": 76.21,
+              "save_95bs": 47.46,
+              "save_98bs": 13.44,
+              "save_100bs": null
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 59.06,
+              "list_map": 80.28,
+              "ml_f1": 75.29,
+              "top2_recall": 93.23,
+              "max_acc": 76.21,
+              "aiq_bs": 71.64,
+              "aiq_full": 71.64,
+              "acc_at_bs_cost": 76.21,
+              "save_95bs": 41.99,
+              "save_98bs": 13.33,
+              "save_100bs": null
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 65.89,
+              "list_map": 78.36,
+              "ml_f1": 75.03,
+              "top2_recall": 92.67,
+              "max_acc": 75.13,
+              "aiq_bs": 71.0,
+              "aiq_full": 71.0,
+              "acc_at_bs_cost": 75.13,
+              "save_95bs": 32.93,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 67.43,
+              "list_map": 79.38,
+              "ml_f1": 76.6,
+              "top2_recall": 92.67,
+              "max_acc": 74.84,
+              "aiq_bs": 71.64,
+              "aiq_full": 71.64,
+              "acc_at_bs_cost": 74.85,
+              "save_95bs": 45.45,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 68.02,
+              "list_map": 79.5,
+              "ml_f1": 76.89,
+              "top2_recall": 92.54,
+              "max_acc": 75.25,
+              "aiq_bs": 71.57,
+              "aiq_full": 71.57,
+              "acc_at_bs_cost": 75.31,
+              "save_95bs": 42.08,
+              "save_98bs": null,
+              "save_100bs": null
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      }
+    }
+  },
+  "sprout_hard": {
+    "name": "SPROUT-Hard",
+    "N": 3451,
+    "M": 6,
+    "splits": {
+      "ID": {
+        "parity_capmap_1moe": {
+          "macro_auroc": 77.7,
+          "list_map": 85.23,
+          "ml_f1": 83.26,
+          "top2_recall": 93.95,
+          "max_acc": 82.03,
+          "aiq_bs": 80.99,
+          "aiq_full": 81.1,
+          "acc_at_bs_cost": 82.09,
+          "save_95bs": 92.52,
+          "save_98bs": 91.53,
+          "save_100bs": 89.15
+        },
+        "routers": {
+          "UniRoute (ICLR'26)": {
+            "base": {
+              "macro_auroc": 67.35,
+              "list_map": 85.11,
+              "ml_f1": 81.08,
+              "top2_recall": 93.47,
+              "max_acc": 81.99,
+              "aiq_bs": 80.37,
+              "aiq_full": 80.53,
+              "acc_at_bs_cost": 81.99,
+              "save_95bs": 91.18,
+              "save_98bs": 89.76,
+              "save_100bs": 84.81
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 67.35,
+              "list_map": 85.11,
+              "ml_f1": 81.08,
+              "top2_recall": 93.47,
+              "max_acc": 81.99,
+              "aiq_bs": 80.68,
+              "aiq_full": 80.81,
+              "acc_at_bs_cost": 81.99,
+              "save_95bs": 91.31,
+              "save_98bs": 89.72,
+              "save_100bs": 87.36
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 76.78,
+              "list_map": 85.53,
+              "ml_f1": 82.38,
+              "top2_recall": 93.53,
+              "max_acc": 82.55,
+              "aiq_bs": 81.5,
+              "aiq_full": 81.64,
+              "acc_at_bs_cost": 82.89,
+              "save_95bs": 92.53,
+              "save_98bs": 91.41,
+              "save_100bs": 89.29
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 77.57,
+              "list_map": 85.41,
+              "ml_f1": 83.22,
+              "top2_recall": 93.86,
+              "max_acc": 82.2,
+              "aiq_bs": 81.11,
+              "aiq_full": 81.22,
+              "acc_at_bs_cost": 82.25,
+              "save_95bs": 92.67,
+              "save_98bs": 91.5,
+              "save_100bs": 88.77
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 77.49,
+              "list_map": 85.53,
+              "ml_f1": 83.19,
+              "top2_recall": 94.16,
+              "max_acc": 82.44,
+              "aiq_bs": 81.46,
+              "aiq_full": 81.58,
+              "acc_at_bs_cost": 82.71,
+              "save_95bs": 92.56,
+              "save_98bs": 91.51,
+              "save_100bs": 89.48
+            },
+            "m2_alpha_mean": 0.15
+          },
+          "EquiRouter (NeurIPS'26)": {
+            "base": {
+              "macro_auroc": 68.36,
+              "list_map": 85.47,
+              "ml_f1": 81.05,
+              "top2_recall": 93.95,
+              "max_acc": 82.28,
+              "aiq_bs": 80.7,
+              "aiq_full": 80.87,
+              "acc_at_bs_cost": 82.39,
+              "save_95bs": 91.37,
+              "save_98bs": 90.53,
+              "save_100bs": 85.38
+            },
+            "ctrl_emb_jenc": {
+              "macro_auroc": 68.36,
+              "list_map": 85.47,
+              "ml_f1": 81.05,
+              "top2_recall": 93.95,
+              "max_acc": 82.28,
+              "aiq_bs": 81.1,
+              "aiq_full": 81.23,
+              "acc_at_bs_cost": 82.42,
+              "save_95bs": 91.87,
+              "save_98bs": 90.51,
+              "save_100bs": 87.84
+            },
+            "plugin_m1_v3_0emb": {
+              "macro_auroc": 77.64,
+              "list_map": 85.75,
+              "ml_f1": 82.78,
+              "top2_recall": 94.19,
+              "max_acc": 83.01,
+              "aiq_bs": 81.57,
+              "aiq_full": 81.71,
+              "acc_at_bs_cost": 83.01,
+              "save_95bs": 92.68,
+              "save_98bs": 91.42,
+              "save_100bs": 87.41
+            },
+            "plugin_m2_v3_1moe": {
+              "macro_auroc": 77.53,
+              "list_map": 85.43,
+              "ml_f1": 83.2,
+              "top2_recall": 93.83,
+              "max_acc": 82.3,
+              "aiq_bs": 81.14,
+              "aiq_full": 81.26,
+              "acc_at_bs_cost": 82.37,
+              "save_95bs": 92.61,
+              "save_98bs": 91.64,
+              "save_100bs": 88.73
+            },
+            "plugin_m2_v3_dualmoe": {
+              "macro_auroc": 77.45,
+              "list_map": 85.63,
+              "ml_f1": 83.28,
+              "top2_recall": 94.19,
+              "max_acc": 82.56,
+              "aiq_bs": 81.45,
+              "aiq_full": 81.57,
+              "acc_at_bs_cost": 82.72,
+              "save_95bs": 92.67,
+              "save_98bs": 91.64,
+              "save_100bs": 89.17
+            },
+            "m2_alpha_mean": 0.15
+          }
+        }
+      }
+    }
+  }
+}

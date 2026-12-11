@@ -1,0 +1,11 @@
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8.0
+# Optional: for live frozen-MoE mlp.gate feature extraction on GPU
+# torch>=2.3
+# transformers>=4.48
+# accelerate>=0.34
+# Optional: for SVG vector diagrams (Figs. 1-2)
+# cairosvg>=2.7

@@ -1,0 +1,826 @@
+{
+  "openspec": {
+    "name": "OpenSpec-940",
+    "N": 940,
+    "M": 5,
+    "best_m": 2,
+    "splits": {
+      "ID": {
+        "strongest": {
+          "model_acc": 70.53,
+          "no_moe": 65.74,
+          "or_moe": 70.74,
+          "no_emb": 66.06,
+          "or_emb": 70.96,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 71.17,
+              "q_au": 74.67,
+              "cal_au": 93.85,
+              "pred_mean": 69.2,
+              "true_mean": 70.5
+            },
+            "moe_g4_4tok": {
+              "acc": 68.51,
+              "q_au": 68.29,
+              "cal_au": 84.49,
+              "pred_mean": 64.8,
+              "true_mean": 70.5
+            },
+            "moe_q36_full": {
+              "acc": 71.7,
+              "q_au": 75.33,
+              "cal_au": 92.75,
+              "pred_mean": 70.4,
+              "true_mean": 70.5
+            },
+            "emb4b_64tok": {
+              "acc": 66.81,
+              "q_au": 70.53,
+              "cal_au": 83.34,
+              "pred_mean": 55.2,
+              "true_mean": 70.5
+            },
+            "emb4b_4tok": {
+              "acc": 70.32,
+              "q_au": 73.05,
+              "cal_au": 83.01,
+              "pred_mean": 64.2,
+              "true_mean": 70.5
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 70.96,
+              "q_au": 75.33,
+              "cal_au": 94.51,
+              "pred_mean": 69.8,
+              "true_mean": 70.5
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 71.91,
+              "q_au": 78.87,
+              "cal_au": 94.51,
+              "pred_mean": 69.8,
+              "true_mean": 70.5
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 70.79,
+            "q_au": 73.09,
+            "cal_au": 89.36
+          },
+          "moe_g4_4tok": {
+            "acc": 70.36,
+            "q_au": 71.23,
+            "cal_au": 85.33
+          },
+          "moe_q36_full": {
+            "acc": 70.55,
+            "q_au": 72.23,
+            "cal_au": 87.89
+          },
+          "emb4b_64tok": {
+            "acc": 68.0,
+            "q_au": 70.39,
+            "cal_au": 79.55
+          },
+          "emb4b_4tok": {
+            "acc": 69.09,
+            "q_au": 71.41,
+            "cal_au": 81.36
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 70.6,
+            "q_au": 73.07,
+            "cal_au": 90.43
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 70.93,
+            "q_au": 74.46,
+            "cal_au": 90.43
+          }
+        },
+        "no_m_mac": 69.62,
+        "or_m_mac": 70.74,
+        "no_e_mac": 69.66,
+        "or_e_mac": 70.96
+      },
+      "OOD": {
+        "strongest": {
+          "model_acc": 70.53,
+          "no_moe": 64.26,
+          "or_moe": 69.26,
+          "no_emb": 62.66,
+          "or_emb": 68.19,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 69.79,
+              "q_au": 42.46,
+              "cal_au": 94.05,
+              "pred_mean": 69.7,
+              "true_mean": 70.5
+            },
+            "moe_g4_4tok": {
+              "acc": 68.19,
+              "q_au": 51.29,
+              "cal_au": 85.0,
+              "pred_mean": 64.8,
+              "true_mean": 70.5
+            },
+            "moe_q36_full": {
+              "acc": 69.89,
+              "q_au": 40.88,
+              "cal_au": 93.02,
+              "pred_mean": 70.1,
+              "true_mean": 70.5
+            },
+            "emb4b_64tok": {
+              "acc": 62.98,
+              "q_au": 54.69,
+              "cal_au": 83.87,
+              "pred_mean": 55.8,
+              "true_mean": 70.5
+            },
+            "emb4b_4tok": {
+              "acc": 65.43,
+              "q_au": 55.14,
+              "cal_au": 83.02,
+              "pred_mean": 64.3,
+              "true_mean": 70.5
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 69.47,
+              "q_au": 41.48,
+              "cal_au": 94.6,
+              "pred_mean": 69.9,
+              "true_mean": 70.5
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 69.15,
+              "q_au": 56.43,
+              "cal_au": 94.6,
+              "pred_mean": 69.9,
+              "true_mean": 70.5
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 68.94,
+            "q_au": 50.94,
+            "cal_au": 89.5
+          },
+          "moe_g4_4tok": {
+            "acc": 68.79,
+            "q_au": 51.3,
+            "cal_au": 85.83
+          },
+          "moe_q36_full": {
+            "acc": 68.44,
+            "q_au": 50.8,
+            "cal_au": 88.27
+          },
+          "emb4b_64tok": {
+            "acc": 65.47,
+            "q_au": 52.86,
+            "cal_au": 79.5
+          },
+          "emb4b_4tok": {
+            "acc": 66.11,
+            "q_au": 53.87,
+            "cal_au": 81.28
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 68.87,
+            "q_au": 50.73,
+            "cal_au": 90.57
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 67.81,
+            "q_au": 55.03,
+            "cal_au": 90.57
+          }
+        },
+        "no_m_mac": 68.0,
+        "or_m_mac": 69.26,
+        "no_e_mac": 66.98,
+        "or_e_mac": 68.19
+      }
+    }
+  },
+  "rb2k_comp5": {
+    "name": "RB-2000 Comp-5",
+    "N": 2000,
+    "M": 5,
+    "best_m": 0,
+    "splits": {
+      "ID": {
+        "strongest": {
+          "model_acc": 62.76,
+          "no_moe": 62.88,
+          "or_moe": 65.97,
+          "no_emb": 62.77,
+          "or_emb": 65.07,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 65.07,
+              "q_au": 70.68,
+              "cal_au": 87.85,
+              "pred_mean": 61.3,
+              "true_mean": 62.8
+            },
+            "moe_g4_4tok": {
+              "acc": 65.07,
+              "q_au": 70.0,
+              "cal_au": 86.77,
+              "pred_mean": 59.1,
+              "true_mean": 62.8
+            },
+            "moe_q36_full": {
+              "acc": 64.12,
+              "q_au": 71.56,
+              "cal_au": 87.01,
+              "pred_mean": 61.0,
+              "true_mean": 62.8
+            },
+            "emb4b_64tok": {
+              "acc": 63.2,
+              "q_au": 69.38,
+              "cal_au": 78.59,
+              "pred_mean": 58.3,
+              "true_mean": 62.8
+            },
+            "emb4b_4tok": {
+              "acc": 63.72,
+              "q_au": 69.83,
+              "cal_au": 79.81,
+              "pred_mean": 62.0,
+              "true_mean": 62.8
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 64.56,
+              "q_au": 71.58,
+              "cal_au": 89.9,
+              "pred_mean": 61.2,
+              "true_mean": 62.8
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 64.4,
+              "q_au": 71.32,
+              "cal_au": 89.9,
+              "pred_mean": 61.2,
+              "true_mean": 62.8
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 65.52,
+            "q_au": 70.72,
+            "cal_au": 87.8
+          },
+          "moe_g4_4tok": {
+            "acc": 65.51,
+            "q_au": 70.76,
+            "cal_au": 85.94
+          },
+          "moe_q36_full": {
+            "acc": 64.88,
+            "q_au": 71.44,
+            "cal_au": 86.99
+          },
+          "emb4b_64tok": {
+            "acc": 62.53,
+            "q_au": 69.99,
+            "cal_au": 78.24
+          },
+          "emb4b_4tok": {
+            "acc": 63.11,
+            "q_au": 68.98,
+            "cal_au": 78.28
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 65.47,
+            "q_au": 71.61,
+            "cal_au": 89.37
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 64.56,
+            "q_au": 71.66,
+            "cal_au": 89.37
+          }
+        },
+        "no_m_mac": 64.73,
+        "or_m_mac": 65.97,
+        "no_e_mac": 64.19,
+        "or_e_mac": 65.07
+      },
+      "OOD": {
+        "strongest": {
+          "model_acc": 62.76,
+          "no_moe": 58.05,
+          "or_moe": 62.04,
+          "no_emb": 58.57,
+          "or_emb": 60.28,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 58.47,
+              "q_au": 58.24,
+              "cal_au": 87.96,
+              "pred_mean": 61.3,
+              "true_mean": 62.8
+            },
+            "moe_g4_4tok": {
+              "acc": 58.67,
+              "q_au": 57.64,
+              "cal_au": 87.29,
+              "pred_mean": 59.1,
+              "true_mean": 62.8
+            },
+            "moe_q36_full": {
+              "acc": 59.91,
+              "q_au": 59.24,
+              "cal_au": 87.07,
+              "pred_mean": 61.0,
+              "true_mean": 62.8
+            },
+            "emb4b_64tok": {
+              "acc": 60.58,
+              "q_au": 54.01,
+              "cal_au": 78.69,
+              "pred_mean": 58.0,
+              "true_mean": 62.8
+            },
+            "emb4b_4tok": {
+              "acc": 60.74,
+              "q_au": 53.71,
+              "cal_au": 79.78,
+              "pred_mean": 61.7,
+              "true_mean": 62.8
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 59.15,
+              "q_au": 58.99,
+              "cal_au": 89.92,
+              "pred_mean": 61.1,
+              "true_mean": 62.8
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 59.68,
+              "q_au": 57.16,
+              "cal_au": 89.92,
+              "pred_mean": 61.1,
+              "true_mean": 62.8
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 61.34,
+            "q_au": 55.33,
+            "cal_au": 88.21
+          },
+          "moe_g4_4tok": {
+            "acc": 61.36,
+            "q_au": 55.09,
+            "cal_au": 86.26
+          },
+          "moe_q36_full": {
+            "acc": 60.93,
+            "q_au": 55.06,
+            "cal_au": 87.14
+          },
+          "emb4b_64tok": {
+            "acc": 59.24,
+            "q_au": 55.94,
+            "cal_au": 78.39
+          },
+          "emb4b_4tok": {
+            "acc": 59.45,
+            "q_au": 56.0,
+            "cal_au": 78.36
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 61.14,
+            "q_au": 55.19,
+            "cal_au": 89.6
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 60.41,
+            "q_au": 58.16,
+            "cal_au": 89.6
+          }
+        },
+        "no_m_mac": 61.56,
+        "or_m_mac": 62.04,
+        "no_e_mac": 60.37,
+        "or_e_mac": 60.28
+      }
+    }
+  },
+  "rb2k_full6": {
+    "name": "RB-2000 Full-6 (w/ GPT-4)",
+    "N": 2000,
+    "M": 6,
+    "best_m": 5,
+    "splits": {
+      "ID": {
+        "strongest": {
+          "model_acc": 74.16,
+          "no_moe": 65.97,
+          "or_moe": 74.14,
+          "no_emb": 65.07,
+          "or_emb": 75.11,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 69.96,
+              "q_au": 74.09,
+              "cal_au": 84.81,
+              "pred_mean": 66.3,
+              "true_mean": 74.2
+            },
+            "moe_g4_4tok": {
+              "acc": 69.87,
+              "q_au": 74.9,
+              "cal_au": 83.3,
+              "pred_mean": 64.3,
+              "true_mean": 74.2
+            },
+            "moe_q36_full": {
+              "acc": 69.73,
+              "q_au": 73.59,
+              "cal_au": 86.46,
+              "pred_mean": 66.5,
+              "true_mean": 74.2
+            },
+            "emb4b_64tok": {
+              "acc": 67.89,
+              "q_au": 74.77,
+              "cal_au": 82.98,
+              "pred_mean": 57.1,
+              "true_mean": 74.2
+            },
+            "emb4b_4tok": {
+              "acc": 68.12,
+              "q_au": 73.64,
+              "cal_au": 81.8,
+              "pred_mean": 59.4,
+              "true_mean": 74.2
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 69.74,
+              "q_au": 74.37,
+              "cal_au": 87.61,
+              "pred_mean": 66.4,
+              "true_mean": 74.2
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 70.39,
+              "q_au": 74.37,
+              "cal_au": 87.61,
+              "pred_mean": 66.4,
+              "true_mean": 74.2
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 73.25,
+            "q_au": 71.21,
+            "cal_au": 87.41
+          },
+          "moe_g4_4tok": {
+            "acc": 73.21,
+            "q_au": 71.32,
+            "cal_au": 85.79
+          },
+          "moe_q36_full": {
+            "acc": 73.18,
+            "q_au": 71.9,
+            "cal_au": 87.14
+          },
+          "emb4b_64tok": {
+            "acc": 72.33,
+            "q_au": 70.55,
+            "cal_au": 79.34
+          },
+          "emb4b_4tok": {
+            "acc": 72.83,
+            "q_au": 69.5,
+            "cal_au": 79.23
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 73.22,
+            "q_au": 72.13,
+            "cal_au": 89.11
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 73.95,
+            "q_au": 71.89,
+            "cal_au": 89.11
+          }
+        },
+        "no_m_mac": 72.74,
+        "or_m_mac": 74.14,
+        "no_e_mac": 73.24,
+        "or_e_mac": 75.11
+      },
+      "OOD": {
+        "strongest": {
+          "model_acc": 74.16,
+          "no_moe": 62.04,
+          "or_moe": 72.24,
+          "no_emb": 60.28,
+          "or_emb": 72.33,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 66.82,
+              "q_au": 54.94,
+              "cal_au": 84.64,
+              "pred_mean": 66.3,
+              "true_mean": 74.2
+            },
+            "moe_g4_4tok": {
+              "acc": 67.2,
+              "q_au": 55.87,
+              "cal_au": 83.38,
+              "pred_mean": 64.3,
+              "true_mean": 74.2
+            },
+            "moe_q36_full": {
+              "acc": 66.78,
+              "q_au": 55.23,
+              "cal_au": 86.77,
+              "pred_mean": 66.3,
+              "true_mean": 74.2
+            },
+            "emb4b_64tok": {
+              "acc": 64.97,
+              "q_au": 54.02,
+              "cal_au": 82.81,
+              "pred_mean": 57.0,
+              "true_mean": 74.2
+            },
+            "emb4b_4tok": {
+              "acc": 65.9,
+              "q_au": 54.18,
+              "cal_au": 81.66,
+              "pred_mean": 59.6,
+              "true_mean": 74.2
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 66.87,
+              "q_au": 55.35,
+              "cal_au": 87.65,
+              "pred_mean": 66.3,
+              "true_mean": 74.2
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 67.83,
+              "q_au": 55.4,
+              "cal_au": 87.65,
+              "pred_mean": 66.3,
+              "true_mean": 74.2
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 71.42,
+            "q_au": 55.04,
+            "cal_au": 87.63
+          },
+          "moe_g4_4tok": {
+            "acc": 71.36,
+            "q_au": 54.85,
+            "cal_au": 86.06
+          },
+          "moe_q36_full": {
+            "acc": 71.18,
+            "q_au": 54.57,
+            "cal_au": 87.34
+          },
+          "emb4b_64tok": {
+            "acc": 70.36,
+            "q_au": 56.03,
+            "cal_au": 79.42
+          },
+          "emb4b_4tok": {
+            "acc": 70.58,
+            "q_au": 56.03,
+            "cal_au": 79.16
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 71.46,
+            "q_au": 54.84,
+            "cal_au": 89.31
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 71.56,
+            "q_au": 57.54,
+            "cal_au": 89.31
+          }
+        },
+        "no_m_mac": 70.82,
+        "or_m_mac": 72.24,
+        "no_e_mac": 70.48,
+        "or_e_mac": 72.33
+      }
+    }
+  },
+  "xrb": {
+    "name": "xRouteBench-8.2K",
+    "N": 8217,
+    "M": 6,
+    "best_m": 0,
+    "splits": {
+      "ID": {
+        "strongest": {
+          "model_acc": 77.35,
+          "no_moe": 72.42,
+          "or_moe": 79.36,
+          "no_emb": 71.95,
+          "or_emb": 77.05,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 73.25,
+              "q_au": 76.18,
+              "cal_au": 94.83,
+              "pred_mean": 67.3,
+              "true_mean": 74.7
+            },
+            "moe_g4_4tok": {
+              "acc": 72.98,
+              "q_au": 74.47,
+              "cal_au": 92.43,
+              "pred_mean": 67.1,
+              "true_mean": 74.7
+            },
+            "moe_q36_full": {
+              "acc": 72.55,
+              "q_au": 75.48,
+              "cal_au": 94.1,
+              "pred_mean": 63.2,
+              "true_mean": 74.7
+            },
+            "emb4b_4tok": {
+              "acc": 72.22,
+              "q_au": 77.16,
+              "cal_au": 91.9,
+              "pred_mean": 65.2,
+              "true_mean": 74.7
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 72.47,
+              "q_au": 76.14,
+              "cal_au": 95.17,
+              "pred_mean": 65.2,
+              "true_mean": 74.7
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 72.62,
+              "q_au": 77.44,
+              "cal_au": 95.17,
+              "pred_mean": 65.2,
+              "true_mean": 74.7
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 71.94,
+            "q_au": 74.78,
+            "cal_au": 94.1
+          },
+          "moe_g4_4tok": {
+            "acc": 71.93,
+            "q_au": 74.05,
+            "cal_au": 92.04
+          },
+          "moe_q36_full": {
+            "acc": 71.78,
+            "q_au": 74.96,
+            "cal_au": 93.68
+          },
+          "emb4b_4tok": {
+            "acc": 74.61,
+            "q_au": 75.45,
+            "cal_au": 88.54
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 71.86,
+            "q_au": 71.92,
+            "cal_au": 87.36
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 73.28,
+            "q_au": 72.97,
+            "cal_au": 87.36
+          }
+        },
+        "no_m_mac": 78.38,
+        "or_m_mac": 79.36,
+        "no_e_mac": 76.91,
+        "or_e_mac": 76.76
+      }
+    }
+  },
+  "sprout_hard": {
+    "name": "SPROUT-Hard (MMLU-Pro/MATH/GPQA/MuSR)",
+    "N": 3451,
+    "M": 6,
+    "best_m": 0,
+    "splits": {
+      "ID": {
+        "strongest": {
+          "model_acc": 79.37,
+          "no_moe": 81.74,
+          "or_moe": 82.73,
+          "no_emb": 81.2,
+          "or_emb": 81.63,
+          "methods": {
+            "moe_g4_full": {
+              "acc": 82.77,
+              "q_au": 77.5,
+              "cal_au": 90.92,
+              "pred_mean": 76.4,
+              "true_mean": 79.4
+            },
+            "moe_g4_4tok": {
+              "acc": 81.76,
+              "q_au": 76.31,
+              "cal_au": 84.96,
+              "pred_mean": 66.3,
+              "true_mean": 79.4
+            },
+            "moe_q36_full": {
+              "acc": 82.79,
+              "q_au": 76.48,
+              "cal_au": 89.92,
+              "pred_mean": 75.8,
+              "true_mean": 79.4
+            },
+            "emb4b_4tok": {
+              "acc": 81.45,
+              "q_au": 76.1,
+              "cal_au": 85.2,
+              "pred_mean": 68.1,
+              "true_mean": 79.4
+            },
+            "moe_2fam_pureMoE": {
+              "acc": 83.05,
+              "q_au": 77.12,
+              "cal_au": 91.5,
+              "pred_mean": 76.1,
+              "true_mean": 79.4
+            },
+            "moe_2fam_to_embQ": {
+              "acc": 82.13,
+              "q_au": 77.49,
+              "cal_au": 91.5,
+              "pred_mean": 76.1,
+              "true_mean": 79.4
+            }
+          }
+        },
+        "macro": {
+          "moe_g4_full": {
+            "acc": 81.83,
+            "q_au": 71.53,
+            "cal_au": 84.75
+          },
+          "moe_g4_4tok": {
+            "acc": 81.65,
+            "q_au": 70.48,
+            "cal_au": 78.73
+          },
+          "moe_q36_full": {
+            "acc": 81.39,
+            "q_au": 70.63,
+            "cal_au": 83.25
+          },
+          "emb4b_4tok": {
+            "acc": 80.06,
+            "q_au": 70.54,
+            "cal_au": 77.65
+          },
+          "moe_2fam_pureMoE": {
+            "acc": 81.79,
+            "q_au": 71.26,
+            "cal_au": 85.23
+          },
+          "moe_2fam_to_embQ": {
+            "acc": 80.8,
+            "q_au": 72.17,
+            "cal_au": 85.23
+          }
+        },
+        "no_m_mac": 81.99,
+        "or_m_mac": 82.73,
+        "no_e_mac": 80.99,
+        "or_e_mac": 81.63
+      }
+    }
+  }
+}
