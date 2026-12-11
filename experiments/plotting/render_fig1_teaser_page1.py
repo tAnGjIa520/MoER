@@ -425,12 +425,6 @@ def main():
 
   <!-- HERO EXTRACTION ARROW PART 2: Smooth conduit from Gate Signal pill (x=250, y=148) -> External LLM Router [MoER] (x=90, y=181) -->
   <path d="M 250 148 L 250 155 Q 250 161, 244 161 L 96 161 Q 90 161, 90 167 L 90 181" stroke="#D97706" stroke-width="2.5" fill="none" marker-end="url(#arrAmber)"/>
-
-  <!-- FEEDBACK LOOP: Returned external answer -> decode-free check in Frozen MoE -->
-  <path d="M 476 213 L 486 213 Q 491 213, 491 207 L 491 124 Q 491 118, 485 118 L 414 118 Q 408 118, 408 115 L 408 114" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3.5 2.2" fill="none" marker-end="url(#arrTealSm)"/>
-  <rect x="399" y="130" width="88" height="27" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/>
-  <text x="443" y="142" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.2" font-weight="820" fill="#0F766E" text-anchor="middle">Returned Answer</text>
-  <text x="443" y="153" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.4" font-weight="750" fill="#134E4A" text-anchor="middle">(1 prefill check)</text>
 </svg>
 
 <div class="frame">

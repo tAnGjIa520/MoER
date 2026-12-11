@@ -34,8 +34,8 @@ def b64_svg(path: Path, color: str | None = None) -> str:
 
 
 def build_panel_a_svg() -> str:
-    """Step 1: Concrete Query Retrieval & Dispatch (322 x 244)."""
-    W, H = 322, 244
+    """Step 1: Concrete Query Retrieval & Dispatch (322 x 232)."""
+    W, H = 322, 232
 
     # Mini sparse gate bars inside Frozen mlp.gate (x: 204..294)
     gate_bars = []
@@ -99,9 +99,6 @@ def build_panel_a_svg() -> str:
       <rect x="8" y="196" width="170" height="26" rx="5.5" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.05"/>
       <text x="93" y="212.5" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.4" font-weight="780" fill="#991B1B" text-anchor="middle">y<tspan dy="1.8" font-size="6.2">m1</tspan><tspan dy="-1.8">: "...buy 1 pack &#x2192; </tspan><tspan font-weight="850">$3</tspan>" &#x2717;</text>
 
-      <!-- Upward dashed arrow directly from Offline Bank -->
-      <path d="M 93 243 L 93 231" stroke="#0F766E" stroke-width="1.55" stroke-dasharray="3 2" fill="none" marker-end="url(#arrTeal)"/>
-
       <!-- Connector: Retrieval -> Skip check -->
       <path d="M 185 162 L 195 162" stroke="#0F766E" stroke-width="1.65" fill="none" marker-end="url(#arrTeal)"/>
 
@@ -129,8 +126,8 @@ def build_panel_a_svg() -> str:
 
 
 def build_panel_b_svg(logo_zhipu: str) -> str:
-    """Steps 2 & 3: Concrete Verification & Escalation Trace (492 x 244)."""
-    W, H = 492, 244
+    """Steps 2 & 3: Concrete Verification & Escalation Trace (492 x 232)."""
+    W, H = 492, 232
 
     # Deep layer bars inside Block 1
     l_bars = []
@@ -255,9 +252,6 @@ def build_panel_b_svg(logo_zhipu: str) -> str:
       <text x="291" y="201" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.8" font-weight="760" fill="#CCFBF1" text-anchor="middle">Hop 2: GLM-4.7 ("$12")</text>
       <text x="291" y="213.5" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.8" font-weight="850" fill="#FFFFFF" text-anchor="middle">P<tspan dy="1.6" font-size="6.4">m2*</tspan><tspan dy="-1.6"> = 0.91  (&#x2265; &#x03B8;</tspan><tspan dy="1.6" font-size="6.4">2</tspan><tspan dy="-1.6">)</tspan></text>
 
-      <!-- Upward dashed arrow directly from Offline Bank -->
-      <path d="M 291 243 L 291 231" stroke="#0F766E" stroke-width="1.55" stroke-dasharray="3 2" fill="none" marker-end="url(#arrTeal)"/>
-
       <!-- Arrow 3 -> 4 -->
       <path d="M 357 126 L 367 126" stroke="#1D4E89" stroke-width="1.7" fill="none" marker-end="url(#arrNavy)"/>
 
@@ -306,10 +300,10 @@ def main() -> None:
 <head>
 <meta charset="utf-8"/>
 <style>
-  @page {{ size: 860px 342px; margin: 0; }}
+  @page {{ size: 860px 346px; margin: 0; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
   body {{
-    width: 860px; height: 342px; background: #FFFFFF;
+    width: 860px; height: 346px; background: #FFFFFF;
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", Arial, sans-serif;
     color: #0F172A; overflow: hidden; position: relative;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
@@ -317,15 +311,15 @@ def main() -> None:
   .math {{ font-family: "Times New Roman", "STIXGeneral", Georgia, serif; font-style: italic; }}
   .cal {{ font-family: "STIXGeneral", "Apple Chancery", "Times New Roman", serif; font-style: normal; font-weight: 700; }}
   .wrap {{
-    width: 860px; height: 342px; padding: 4px 5px;
-    display: flex; flex-direction: column; gap: 6px;
+    width: 860px; height: 346px; padding: 4px 5px;
+    display: flex; flex-direction: column; gap: 15px;
   }}
   .top-grid {{
     display: grid; grid-template-columns: 340px 1fr; gap: 8px;
     flex: 1; min-height: 0;
   }}
   .panel {{
-    border-radius: 10px; padding: 6px 8px 4px 8px;
+    border-radius: 10px; padding: 6px 8px 6px 8px;
     display: flex; flex-direction: column; justify-content: space-between;
   }}
   .panel-a {{
@@ -373,7 +367,7 @@ def main() -> None:
 </style>
 </head>
 <body>
-<svg style="position:absolute;width:0;height:0;" xmlns="http://www.w3.org/2000/svg">
+<svg style="position:absolute;inset:0;width:860px;height:346px;pointer-events:none;z-index:20;" viewBox="0 0 860 346" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="arrAmber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/></marker>
     <marker id="arrTeal"  viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0F766E"/></marker>
@@ -382,6 +376,9 @@ def main() -> None:
     <marker id="arrGreen" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16A34A"/></marker>
     <marker id="arrGreenLight" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4ADE80"/></marker>
   </defs>
+  <!-- External upward dashed arrows OUTSIDE both boxes in the gutter (y=305 -> y=292) -->
+  <path d="M 107 306 L 107 293" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3.2 2" fill="none" marker-end="url(#arrTeal)"/>
+  <path d="M 652 306 L 652 293" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3.2 2" fill="none" marker-end="url(#arrTeal)"/>
 </svg>
 
 <div class="wrap">
