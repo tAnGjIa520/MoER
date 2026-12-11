@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <strong>English</strong> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="#-highlights">Highlights</a> &bull;
   <a href="#-method-overview">Method</a> &bull;
   <a href="#-main-results">Results</a> &bull;
