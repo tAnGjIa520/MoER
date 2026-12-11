@@ -426,31 +426,31 @@ def main():
   <!-- HERO EXTRACTION ARROW PART 2: Smooth conduit from Gate Signal pill (x=250, y=148) -> External LLM Router [MoER] (x=90, y=181) -->
   <path d="M 250 148 L 250 155 Q 250 161, 244 161 L 96 161 Q 90 161, 90 167 L 90 181" stroke="#D97706" stroke-width="2.5" fill="none" marker-end="url(#arrAmber)"/>
 
-  <!-- STEP 2 FEEDBACK LOOP: Returned external answer y_m1 -> 0-decode verification prefill in Frozen MoE -->
+  <!-- FEEDBACK LOOP: Returned external answer -> decode-free check in Frozen MoE -->
   <path d="M 476 213 L 486 213 Q 491 213, 491 207 L 491 124 Q 491 118, 485 118 L 414 118 Q 408 118, 408 115 L 408 114" stroke="#0F766E" stroke-width="1.8" stroke-dasharray="3.5 2.2" fill="none" marker-end="url(#arrTealSm)"/>
   <rect x="399" y="130" width="88" height="27" rx="5" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.05"/>
-  <text x="443" y="142" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.4" font-weight="820" fill="#0F766E" text-anchor="middle">Step 2: y<tspan dy="1.6" font-size="6.2">m1</tspan><tspan dy="-1.6"> back</tspan></text>
-  <text x="443" y="153" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.6" font-weight="750" fill="#134E4A" text-anchor="middle">(0-dec. verify)</text>
+  <text x="443" y="142" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.2" font-weight="820" fill="#0F766E" text-anchor="middle">Returned Answer</text>
+  <text x="443" y="153" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.4" font-weight="750" fill="#134E4A" text-anchor="middle">(1 prefill check)</text>
 </svg>
 
 <div class="frame">
   <div class="outer-card">
 
-    <!-- TOP: ULTRA-SLIM HORIZONTAL FROZEN QWEN3.6-35B-A3B -->
+    <!-- TOP: ULTRA-SLIM HORIZONTAL FROZEN MOE -->
     <div class="qwen-horiz">
       <div class="qwen-top-bar">
         <div class="qwen-title">
           <img src="{logo_qwen}" style="width:14px;height:14px;display:block;" alt="Qwen"/>
-          <span>Frozen MoE Backbone: Qwen3-30B-A3B <span style="font-weight:500;font-size:9.0px;color:#64748B;">(3B active; Step 1/2)</span></span>
+          <span>Frozen Local MoE: Qwen3-30B-A3B <span style="font-weight:500;font-size:9.0px;color:#64748B;">(3B active)</span></span>
         </div>
         <span class="qwen-pill">Frozen MoE</span>
       </div>
 
       <div class="pipe-row">
         <div class="inp-node">
-          <div style="font-size:7.6px;font-weight:800;color:#B45309;text-transform:uppercase;">Step 1 Input</div>
-          <div style="font-size:9.3px;font-weight:750;color:#1E293B;margin-top:1px;">Prompt <span class="math">x</span></div>
-          <div style="font-size:7.1px;font-weight:650;color:#64748B;">(+ short draft)</div>
+          <div style="font-size:7.6px;font-weight:800;color:#B45309;text-transform:uppercase;">Input</div>
+          <div style="font-size:9.2px;font-weight:750;color:#1E293B;margin-top:1px;">Query / Answer</div>
+          <div style="font-size:7.0px;font-weight:650;color:#64748B;">(decode-free)</div>
         </div>
 
         <div class="dim-dots">
@@ -476,9 +476,9 @@ def main():
       </div>
 
       <div class="contrast-strip">
-        <span class="no-prior-pill">&#x2717; No Embeddings / Dense States</span>
+        <span class="no-prior-pill">&#x2717; No Text Embeddings / Dense States</span>
         <span></span>
-        <span class="no-prior-pill">&#x2717; No Judge Decoding (0-Dec. Verify)</span>
+        <span class="no-prior-pill">&#x2717; No Autoregressive Judge Decoding</span>
       </div>
     </div>
 
@@ -495,9 +495,9 @@ def main():
     <!-- BOTTOM: ULTRA-SLIM HORIZONTAL EXTERNAL ROUTER -> 4-WAY FAN -> OFFICIAL LOGOS POOL -->
     <div class="ext-horiz">
       <div class="moer-left">
-        <div style="font-size:7.6px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.88;font-weight:700;">1. Select &#x2192; 2. Verify</div>
+        <div style="font-size:7.3px;text-transform:uppercase;letter-spacing:0.04em;opacity:0.88;font-weight:750;">Internal &#x2192; External</div>
         <div style="font-size:14.0px;font-weight:850;background:rgba(255,255,255,0.16);padding:1.5px 11px;border-radius:6px;"><span style="font-variant:small-caps;">MoER</span></div>
-        <div style="font-size:7.5px;opacity:0.90;">Stop or escalate (<span class="math">m</span><sub>2</sub>* &#x2192; <span class="math">m</span><sub>3</sub>*)</div>
+        <div style="font-size:7.6px;opacity:0.92;">Select &amp; verify LLMs</div>
       </div>
 
       {horiz_fan}
@@ -516,7 +516,7 @@ def main():
             <img src="{logo_claude}" class="logo-svg" alt="Claude"/>
             <span class="llm-name" style="color:#1D4E89;">Claude</span>
           </div>
-          <span class="sel-pill">&#x2605; Call <span class="math">m</span><sub>1</sub></span>
+          <span class="sel-pill">&#x2605; Selected</span>
         </div>
 
         <div class="llm-row">
