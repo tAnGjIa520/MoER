@@ -49,27 +49,35 @@ def print_table1() -> None:
 def print_table2_and_table3() -> None:
     oc = json.loads((RES / "occam_final_paper_results.json").read_text())
     cm = oc["cascade_macro"]
+    extra_path = RES / "extra_cascading_baselines_results.json"
+    ex = json.loads(extra_path.read_text())["macro"] if extra_path.exists() else {}
     print("\n=== Table 2 (Standalone MoER & Key Baselines, 7-Split Mean, C_ext+ver) ===")
     print(f"{'Method':<38} {'VerAUC':>8} {'AIQ':>8} {'OOD AIQ':>8} {'Score@BS':>9} {'Sav95%':>8} {'>=BS':>6}")
     print("-" * 92)
     rows = [
-        ("Query-Only (Emb-4B)", "Emb4B_v2_QueryOnly", "T1"),
-        ("Cheap-First Cascade (T=3)", "CheapFirst_Occam_1MoE", "CheapFirst_T3"),
-        ("Cascade Routing (Emb-4B, T=2)", "Emb4B_v2_Cascade", "ProgConf_T2"),
-        ("Cascade Routing (Emb-4B, T=3)", "Emb4B_v2_Cascade", "ProgConf_T3"),
-        ("MoER Step 1 Only (0-Train, T=1)", "Step1_MoER_0Train", "T1"),
-        ("MoER (Single-MoE, 0-HP, T=2)", "MoER_SingleMoE_O2", "ProgConf_T2"),
-        ("MoER (Single-MoE, 0-HP, T=3)", "MoER_SingleMoE_O2", "ProgConf_T3"),
-        ("MoER (Multi-MoE, 0-HP, T=2)", "MoER_MultiMoE_O2", "ProgConf_T2"),
-        ("MoER (Multi-MoE, 0-HP, T=3)", "MoER_MultiMoE_O2", "ProgConf_T3"),
+        ("Query-Only (Emb-4B)", "oc", "Emb4B_v2_QueryOnly", "T1"),
+        ("FrugalGPT (Emb-4B, T=3)", "ex", "FrugalGPT_MLP_T3", None),
+        ("AutoMix (POMDP, Emb-4B, T=3)", "ex", "AutoMix_POMDP_MLP_T3_Envelope", None),
+        ("Cheap-First Cascade (T=3)", "oc", "CheapFirst_Occam_1MoE", "CheapFirst_T3"),
+        ("Cascade Routing (Emb-4B, T=2)", "oc", "Emb4B_v2_Cascade", "ProgConf_T2"),
+        ("Cascade Routing (Emb-4B, T=3)", "oc", "Emb4B_v2_Cascade", "ProgConf_T3"),
+        ("MoER Step 1 Only (0-Train, T=1)", "oc", "Step1_MoER_0Train", "T1"),
+        ("MoER (Single-MoE, 0-HP, T=2)", "oc", "MoER_SingleMoE_O2", "ProgConf_T2"),
+        ("MoER (Single-MoE, 0-HP, T=3)", "oc", "MoER_SingleMoE_O2", "ProgConf_T3"),
+        ("MoER (Multi-MoE, 0-HP, T=2)", "oc", "MoER_MultiMoE_O2", "ProgConf_T2"),
+        ("MoER (Multi-MoE, 0-HP, T=3)", "oc", "MoER_MultiMoE_O2", "ProgConf_T3"),
     ]
-    for label, key, pol in rows:
-        if key in cm and pol in cm[key]:
+    for label, src, key, pol in rows:
+        if src == "ex" and key in ex:
+            r = ex[key]
+        elif src == "oc" and key in cm and pol in cm[key]:
             r = cm[key][pol]
-            print(
-                f"{label:<38} {r['ver_auc']:8.2f} {r['aiq_bs']:8.2f} {r['ood_aiq_bs']:8.2f} "
-                f"{r['acc_at_bs_cost']:9.2f} {r['sav95_mean']:8.1f} {r['ge_bs_n']:>3d}/7"
-            )
+        else:
+            continue
+        print(
+            f"{label:<38} {r['ver_auc']:8.2f} {r['aiq_bs']:8.2f} {r['ood_aiq_bs']:8.2f} "
+            f"{r['acc_at_bs_cost']:9.2f} {r['sav95_mean']:8.1f} {r['ge_bs_n']:>3d}/7"
+        )
 
     print("\n=== Table 3 & Appendix Table 9 (Ablations & Verifier Families, Multi-MoE unless noted) ===")
     print(f"{'Variant':<40} {'VerAUC':>8} {'AIQ':>8} {'OOD AIQ':>8} {'Score@BS':>9} {'Sav95%':>8} {'>=BS':>6}")

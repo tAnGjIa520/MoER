@@ -1,0 +1,1622 @@
+{
+  "config": {
+    "seed": 42,
+    "pca_dim_q": 64,
+    "pca_dim_r": 64,
+    "pca_dim_d": 64,
+    "logreg_C": 1.0,
+    "mlp_hidden": 128,
+    "mlp_dropout": 0.1,
+    "mlp_lr": 0.003,
+    "mlp_wd": 0.01,
+    "mlp_epochs": 18,
+    "mlp_batch_size": 512,
+    "oof_folds": 5,
+    "automix_n_bins": 16,
+    "automix_isotonic_pava": true,
+    "automix_laplace_alpha": 1.0,
+    "automix_n_lambdas": 120,
+    "frugalgpt_n_th1": 21,
+    "frugalgpt_n_th2": 15,
+    "emb4b_verifier_billing": "fmc.compute_emb4b_cost (6.0ms/$0.58e-5 USD; 4.0*0.25*(160+min(ans_tok,64)) OpenSpec)"
+  },
+  "runtime_seconds": 51.0,
+  "splits_order": [
+    "openspec_ID",
+    "openspec_OOD",
+    "rb2k_full6_ID",
+    "rb2k_full6_OOD",
+    "xrb_ID",
+    "xrb_OOD",
+    "sprout_hard_ID"
+  ],
+  "sanity_check": {
+    "best_single_7split_mean": 75.23,
+    "query_only_emb4b": {
+      "ver_auc": 66.61,
+      "aiq_bs": 72.32,
+      "acc_at_bs_cost": 75.07,
+      "sav95_mean": 62.3,
+      "sav95_n": 7,
+      "ge_bs_n": 3
+    },
+    "ref_diff": {
+      "best_single_pp": 0.0,
+      "query_only_aiq_pp": 0.0,
+      "query_only_sbs_pp": 0.0,
+      "query_only_sav95_pp": 0.0,
+      "query_only_verauc_pp": 0.0
+    }
+  },
+  "macro": {
+    "FrugalGPT_LogReg_T3": {
+      "ver_auc": 68.37,
+      "id_ver_auc": 74.75,
+      "ood_ver_auc": 59.86,
+      "brier": 0.2109,
+      "aiq_bs": 69.78,
+      "id_aiq_bs": 71.17,
+      "ood_aiq_bs": 67.91,
+      "acc_at_bs_cost": 75.54,
+      "max_acc": 75.62,
+      "sav95_mean": 44.4,
+      "sav95_n": 7,
+      "sav98_mean": 27.6,
+      "sav100_mean": 15.0,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 1.55,
+      "calls_at_bs": 1.2,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          66.51,
+          70.53
+        ],
+        "openspec_OOD": [
+          66.73,
+          72.18
+        ],
+        "rb2k_full6_ID": [
+          68.38,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          65.17,
+          74.16
+        ],
+        "xrb_ID": [
+          71.21,
+          80.54
+        ],
+        "xrb_OOD": [
+          71.83,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          78.6,
+          79.87
+        ]
+      }
+    },
+    "FrugalGPT_LogReg_FullChain": {
+      "ver_auc": 68.37,
+      "id_ver_auc": 74.75,
+      "ood_ver_auc": 59.86,
+      "brier": 0.2109,
+      "aiq_bs": 67.54,
+      "id_aiq_bs": 69.05,
+      "ood_aiq_bs": 65.53,
+      "acc_at_bs_cost": 75.3,
+      "max_acc": 75.46,
+      "sav95_mean": 22.6,
+      "sav95_n": 7,
+      "sav98_mean": 15.8,
+      "sav100_mean": 0.3,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 2.13,
+      "calls_at_bs": 1.21,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          65.34,
+          70.53
+        ],
+        "openspec_OOD": [
+          63.82,
+          70.97
+        ],
+        "rb2k_full6_ID": [
+          64.57,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          62.37,
+          74.16
+        ],
+        "xrb_ID": [
+          68.41,
+          80.54
+        ],
+        "xrb_OOD": [
+          70.39,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          77.88,
+          79.37
+        ]
+      }
+    },
+    "FrugalGPT_MLP_T3": {
+      "ver_auc": 69.46,
+      "id_ver_auc": 74.61,
+      "ood_ver_auc": 62.6,
+      "brier": 0.2248,
+      "aiq_bs": 70.1,
+      "id_aiq_bs": 71.36,
+      "ood_aiq_bs": 68.42,
+      "acc_at_bs_cost": 75.41,
+      "max_acc": 75.51,
+      "sav95_mean": 44.5,
+      "sav95_n": 7,
+      "sav98_mean": 27.1,
+      "sav100_mean": 15.6,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 1.61,
+      "calls_at_bs": 1.3,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          67.55,
+          70.96
+        ],
+        "openspec_OOD": [
+          66.58,
+          70.84
+        ],
+        "rb2k_full6_ID": [
+          68.01,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          67.2,
+          74.16
+        ],
+        "xrb_ID": [
+          71.32,
+          80.54
+        ],
+        "xrb_OOD": [
+          71.47,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          78.54,
+          79.86
+        ]
+      }
+    },
+    "FrugalGPT_MLP_FullChain": {
+      "ver_auc": 69.46,
+      "id_ver_auc": 74.61,
+      "ood_ver_auc": 62.6,
+      "brier": 0.2248,
+      "aiq_bs": 67.96,
+      "id_aiq_bs": 69.48,
+      "ood_aiq_bs": 65.93,
+      "acc_at_bs_cost": 75.28,
+      "max_acc": 75.33,
+      "sav95_mean": 26.0,
+      "sav95_n": 7,
+      "sav98_mean": 20.2,
+      "sav100_mean": 2.6,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 1.77,
+      "calls_at_bs": 1.2,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          66.25,
+          70.85
+        ],
+        "openspec_OOD": [
+          64.6,
+          70.53
+        ],
+        "rb2k_full6_ID": [
+          64.68,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          62.49,
+          74.16
+        ],
+        "xrb_ID": [
+          69.19,
+          80.54
+        ],
+        "xrb_OOD": [
+          70.69,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          77.82,
+          79.37
+        ]
+      }
+    },
+    "AutoMix_POMDP_LogReg_T3_Strict": {
+      "ver_auc": 67.39,
+      "id_ver_auc": 74.09,
+      "ood_ver_auc": 58.46,
+      "brier": 0.2046,
+      "aiq_bs": 67.24,
+      "id_aiq_bs": 69.22,
+      "ood_aiq_bs": 64.61,
+      "acc_at_bs_cost": 72.95,
+      "max_acc": 74.19,
+      "sav95_mean": 32.4,
+      "sav95_n": 6,
+      "sav98_mean": 9.5,
+      "sav100_mean": -0.4,
+      "ge_bs_n": 0,
+      "calls_at_50bs": 1.83,
+      "calls_at_bs": 2.09,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          64.03,
+          69.06
+        ],
+        "openspec_OOD": [
+          62.43,
+          69.39
+        ],
+        "rb2k_full6_ID": [
+          67.36,
+          73.75
+        ],
+        "rb2k_full6_OOD": [
+          61.36,
+          71.85
+        ],
+        "xrb_ID": [
+          67.61,
+          72.87
+        ],
+        "xrb_OOD": [
+          70.03,
+          74.65
+        ],
+        "sprout_hard_ID": [
+          77.89,
+          79.06
+        ]
+      }
+    },
+    "AutoMix_POMDP_LogReg_T3_Envelope": {
+      "ver_auc": 67.39,
+      "id_ver_auc": 74.09,
+      "ood_ver_auc": 58.46,
+      "brier": 0.2046,
+      "aiq_bs": 69.48,
+      "id_aiq_bs": 70.8,
+      "ood_aiq_bs": 67.73,
+      "acc_at_bs_cost": 75.5,
+      "max_acc": 75.52,
+      "sav95_mean": 43.6,
+      "sav95_n": 7,
+      "sav98_mean": 25.5,
+      "sav100_mean": 16.0,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 1.61,
+      "calls_at_bs": 1.31,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          66.08,
+          70.53
+        ],
+        "openspec_OOD": [
+          67.27,
+          72.13
+        ],
+        "rb2k_full6_ID": [
+          67.82,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          64.09,
+          74.16
+        ],
+        "xrb_ID": [
+          70.89,
+          80.54
+        ],
+        "xrb_OOD": [
+          71.82,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          78.41,
+          79.61
+        ]
+      }
+    },
+    "AutoMix_POMDP_MLP_T3_Strict": {
+      "ver_auc": 68.69,
+      "id_ver_auc": 74.18,
+      "ood_ver_auc": 61.36,
+      "brier": 0.2014,
+      "aiq_bs": 68.01,
+      "id_aiq_bs": 69.95,
+      "ood_aiq_bs": 65.42,
+      "acc_at_bs_cost": 73.07,
+      "max_acc": 73.98,
+      "sav95_mean": 33.8,
+      "sav95_n": 6,
+      "sav98_mean": 28.9,
+      "sav100_mean": 6.5,
+      "ge_bs_n": 1,
+      "calls_at_50bs": 1.83,
+      "calls_at_bs": 2.08,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          66.01,
+          70.34
+        ],
+        "openspec_OOD": [
+          63.98,
+          69.09
+        ],
+        "rb2k_full6_ID": [
+          67.54,
+          73.23
+        ],
+        "rb2k_full6_OOD": [
+          62.58,
+          72.09
+        ],
+        "xrb_ID": [
+          68.04,
+          73.22
+        ],
+        "xrb_OOD": [
+          69.7,
+          73.95
+        ],
+        "sprout_hard_ID": [
+          78.22,
+          79.55
+        ]
+      }
+    },
+    "AutoMix_POMDP_MLP_T3_Envelope": {
+      "ver_auc": 68.69,
+      "id_ver_auc": 74.18,
+      "ood_ver_auc": 61.36,
+      "brier": 0.2014,
+      "aiq_bs": 69.81,
+      "id_aiq_bs": 71.12,
+      "ood_aiq_bs": 68.06,
+      "acc_at_bs_cost": 75.32,
+      "max_acc": 75.37,
+      "sav95_mean": 42.4,
+      "sav95_n": 7,
+      "sav98_mean": 26.1,
+      "sav100_mean": 14.4,
+      "ge_bs_n": 7,
+      "calls_at_50bs": 1.54,
+      "calls_at_bs": 1.29,
+      "per_split_aiq_sbs": {
+        "openspec_ID": [
+          67.25,
+          70.85
+        ],
+        "openspec_OOD": [
+          66.76,
+          70.53
+        ],
+        "rb2k_full6_ID": [
+          67.63,
+          74.16
+        ],
+        "rb2k_full6_OOD": [
+          66.12,
+          74.16
+        ],
+        "xrb_ID": [
+          71.14,
+          80.54
+        ],
+        "xrb_OOD": [
+          71.31,
+          77.35
+        ],
+        "sprout_hard_ID": [
+          78.45,
+          79.68
+        ]
+      }
+    }
+  },
+  "per_split": {
+    "openspec_ID": {
+      "split_meta": {
+        "n_ev": 940,
+        "M": 5,
+        "best_single_acc": 70.53,
+        "cheapest_acc": 58.94,
+        "c_bs": 5940.969414893617,
+        "c_lo": 405.086170212766,
+        "cost_order_tr": [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        "pareto_chain_tr": [
+          4,
+          3,
+          2
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 71.65,
+        "acc_at_bs_cost": 72.98,
+        "max_acc": 72.98,
+        "sav95": 93.2,
+        "sav98": 83.58,
+        "sav100": 78.52,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": true,
+        "min_c": 378.0821808510638,
+        "max_c": 4201.645212765958,
+        "ver_auc": 78.07
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 66.51,
+          "acc_at_bs_cost": 70.53,
+          "max_acc": 70.64,
+          "sav95": 49.53,
+          "sav98": 18.89,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.23,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.95,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6482.054521276596,
+          "ver_auc": 73.53,
+          "brier": 0.1987
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 65.34,
+          "acc_at_bs_cost": 70.53,
+          "max_acc": 70.53,
+          "sav95": 33.33,
+          "sav98": 8.61,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.68,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 5940.969414893617,
+          "ver_auc": 73.53,
+          "brier": 0.1987
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 67.55,
+          "acc_at_bs_cost": 70.96,
+          "max_acc": 70.96,
+          "sav95": 56.28,
+          "sav98": 38.23,
+          "sav100": 28.07,
+          "calls_at_50bs": 1.78,
+          "calls_at_bs": 1.64,
+          "max_calls": 1.64,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 4986.441223404256,
+          "ver_auc": 75.97,
+          "brier": 0.2099
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 66.25,
+          "acc_at_bs_cost": 70.85,
+          "max_acc": 70.85,
+          "sav95": 43.98,
+          "sav98": 36.52,
+          "sav100": 17.98,
+          "calls_at_50bs": 1.61,
+          "calls_at_bs": 2.41,
+          "max_calls": 2.41,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 5203.165159574468,
+          "ver_auc": 75.97,
+          "brier": 0.2099
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 64.03,
+          "acc_at_bs_cost": 69.06,
+          "max_acc": 69.15,
+          "sav95": 17.87,
+          "sav98": -2.37,
+          "sav100": null,
+          "calls_at_50bs": 1.76,
+          "calls_at_bs": 2.01,
+          "max_calls": 2.06,
+          "ge_bs": false,
+          "min_c": 405.086170212766,
+          "max_c": 6141.829787234043,
+          "ver_auc": 72.62,
+          "brier": 0.196
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 66.08,
+          "acc_at_bs_cost": 70.53,
+          "max_acc": 70.64,
+          "sav95": 41.88,
+          "sav98": 15.66,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.24,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.39,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6604.640159574468,
+          "ver_auc": 72.62,
+          "brier": 0.196
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 66.01,
+          "acc_at_bs_cost": 70.34,
+          "max_acc": 70.64,
+          "sav95": 42.88,
+          "sav98": 23.72,
+          "sav100": -2.38,
+          "calls_at_50bs": 1.72,
+          "calls_at_bs": 2.04,
+          "max_calls": 2.05,
+          "ge_bs": false,
+          "min_c": 405.086170212766,
+          "max_c": 6147.173138297872,
+          "ver_auc": 75.44,
+          "brier": 0.1894
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 67.25,
+          "acc_at_bs_cost": 70.85,
+          "max_acc": 70.85,
+          "sav95": 53.16,
+          "sav98": 37.24,
+          "sav100": 28.25,
+          "calls_at_50bs": 1.49,
+          "calls_at_bs": 1.5,
+          "max_calls": 1.5,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 4451.015425531915,
+          "ver_auc": 75.44,
+          "brier": 0.1894
+        }
+      }
+    },
+    "openspec_OOD": {
+      "split_meta": {
+        "n_ev": 940,
+        "M": 5,
+        "best_single_acc": 70.53,
+        "cheapest_acc": 58.94,
+        "c_bs": 5940.969414893617,
+        "c_lo": 405.086170212766,
+        "cost_order_tr": [
+          4,
+          3,
+          0,
+          1,
+          2
+        ],
+        "pareto_chain_tr": [
+          4,
+          3,
+          2
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 68.14,
+        "acc_at_bs_cost": 70.32,
+        "max_acc": 70.32,
+        "sav95": 62.16,
+        "sav98": 38.55,
+        "sav100": null,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": false,
+        "min_c": 430.73989361702127,
+        "max_c": 4662.067553191489,
+        "ver_auc": 48.59
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 66.73,
+          "acc_at_bs_cost": 72.18,
+          "max_acc": 72.45,
+          "sav95": 39.22,
+          "sav98": 30.85,
+          "sav100": 24.96,
+          "calls_at_50bs": 1.19,
+          "calls_at_bs": 1.7,
+          "max_calls": 2.75,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6672.4212765957445,
+          "ver_auc": 54.82,
+          "brier": 0.2844
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 63.82,
+          "acc_at_bs_cost": 70.97,
+          "max_acc": 72.13,
+          "sav95": 12.1,
+          "sav98": 5.65,
+          "sav100": 2.33,
+          "calls_at_50bs": 1.5,
+          "calls_at_bs": 2.45,
+          "max_calls": 2.68,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6479.0409574468085,
+          "ver_auc": 54.82,
+          "brier": 0.2844
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 66.58,
+          "acc_at_bs_cost": 70.84,
+          "max_acc": 71.49,
+          "sav95": 38.65,
+          "sav98": 24.61,
+          "sav100": 3.39,
+          "calls_at_50bs": 1.21,
+          "calls_at_bs": 1.7,
+          "max_calls": 2.8,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6915.816223404256,
+          "ver_auc": 54.79,
+          "brier": 0.2986
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 64.6,
+          "acc_at_bs_cost": 70.53,
+          "max_acc": 70.85,
+          "sav95": 24.96,
+          "sav98": 7.86,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.65,
+          "calls_at_bs": 1.0,
+          "max_calls": 2.73,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 6652.566223404256,
+          "ver_auc": 54.79,
+          "brier": 0.2986
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 62.43,
+          "acc_at_bs_cost": 69.39,
+          "max_acc": 71.91,
+          "sav95": 13.11,
+          "sav98": 0.5,
+          "sav100": -0.44,
+          "calls_at_50bs": 1.65,
+          "calls_at_bs": 2.25,
+          "max_calls": 2.24,
+          "ge_bs": false,
+          "min_c": 405.086170212766,
+          "max_c": 6699.873670212766,
+          "ver_auc": 53.25,
+          "brier": 0.2526
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 67.27,
+          "acc_at_bs_cost": 72.13,
+          "max_acc": 72.13,
+          "sav95": 42.51,
+          "sav98": 38.08,
+          "sav100": 35.13,
+          "calls_at_50bs": 1.19,
+          "calls_at_bs": 1.7,
+          "max_calls": 1.7,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 5809.452925531915,
+          "ver_auc": 53.25,
+          "brier": 0.2526
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 63.98,
+          "acc_at_bs_cost": 69.09,
+          "max_acc": 70.85,
+          "sav95": 27.03,
+          "sav98": -0.53,
+          "sav100": -20.5,
+          "calls_at_50bs": 1.83,
+          "calls_at_bs": 2.11,
+          "max_calls": 2.24,
+          "ge_bs": false,
+          "min_c": 405.086170212766,
+          "max_c": 7361.642021276596,
+          "ver_auc": 53.85,
+          "brier": 0.2497
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 66.76,
+          "acc_at_bs_cost": 70.53,
+          "max_acc": 70.85,
+          "sav95": 45.2,
+          "sav98": 23.71,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.23,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.74,
+          "ge_bs": true,
+          "min_c": 405.086170212766,
+          "max_c": 5980.479255319149,
+          "ver_auc": 53.85,
+          "brier": 0.2497
+        }
+      }
+    },
+    "rb2k_full6_ID": {
+      "split_meta": {
+        "n_ev": 2000,
+        "M": 6,
+        "best_single_acc": 74.16,
+        "cheapest_acc": 54.56,
+        "c_bs": 0.004605235000000002,
+        "c_lo": 0.0001315335000000002,
+        "cost_order_tr": [
+          3,
+          4,
+          2,
+          1,
+          0,
+          5
+        ],
+        "pareto_chain_tr": [
+          3,
+          2,
+          1,
+          0,
+          5
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 73.06,
+        "acc_at_bs_cost": 74.66,
+        "max_acc": 74.66,
+        "sav95": 89.62,
+        "sav98": 72.04,
+        "sav100": 39.19,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": true,
+        "min_c": 0.00012795283600000002,
+        "max_c": 0.0038106358719999997,
+        "ver_auc": 73.93
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 68.38,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.22,
+          "sav95": 45.06,
+          "sav98": 23.35,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.18,
+          "calls_at_bs": 1.0,
+          "max_calls": 2.98,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004794045942666667,
+          "ver_auc": 75.29,
+          "brier": 0.18
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 64.57,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 3.05,
+          "sav98": 1.22,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.98,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 75.29,
+          "brier": 0.18
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 68.01,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 29.31,
+          "sav98": 9.07,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.05,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 73.72,
+          "brier": 0.2033
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 64.68,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 2.4,
+          "sav98": 0.96,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.88,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 73.72,
+          "brier": 0.2033
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 67.36,
+          "acc_at_bs_cost": 73.75,
+          "max_acc": 73.75,
+          "sav95": 36.42,
+          "sav98": 13.75,
+          "sav100": null,
+          "calls_at_50bs": 2.17,
+          "calls_at_bs": 2.47,
+          "max_calls": 2.47,
+          "ge_bs": false,
+          "min_c": 0.0001315335,
+          "max_c": 0.004530412692000001,
+          "ver_auc": 74.32,
+          "brier": 0.1813
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 67.82,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.21,
+          "sav95": 42.12,
+          "sav98": 15.73,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.05,
+          "calls_at_bs": 1.0,
+          "max_calls": 2.62,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004880448526,
+          "ver_auc": 74.32,
+          "brier": 0.1813
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 67.54,
+          "acc_at_bs_cost": 73.23,
+          "max_acc": 73.45,
+          "sav95": 22.02,
+          "sav98": 5.6,
+          "sav100": null,
+          "calls_at_50bs": 2.02,
+          "calls_at_bs": 2.36,
+          "max_calls": 2.37,
+          "ge_bs": false,
+          "min_c": 0.0001315335,
+          "max_c": 0.00463914875,
+          "ver_auc": 73.32,
+          "brier": 0.1852
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 67.63,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 21.06,
+          "sav98": 9.86,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.02,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 73.32,
+          "brier": 0.1852
+        }
+      }
+    },
+    "rb2k_full6_OOD": {
+      "split_meta": {
+        "n_ev": 2000,
+        "M": 6,
+        "best_single_acc": 74.16,
+        "cheapest_acc": 54.56,
+        "c_bs": 0.004605235000000014,
+        "c_lo": 0.0001315334999999996,
+        "cost_order_tr": [
+          3,
+          4,
+          2,
+          1,
+          0,
+          5
+        ],
+        "pareto_chain_tr": [
+          3,
+          2,
+          1,
+          0,
+          5
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 69.23,
+        "acc_at_bs_cost": 74.11,
+        "max_acc": 74.11,
+        "sav95": 43.6,
+        "sav98": 16.93,
+        "sav100": null,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": false,
+        "min_c": 0.000133507096,
+        "max_c": 0.0045553302,
+        "ver_auc": 51.4
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 65.17,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 11.25,
+          "sav98": 3.4,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.85,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 57.24,
+          "brier": 0.245
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 62.37,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 6.69,
+          "sav98": 2.68,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.54,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 57.24,
+          "brier": 0.245
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 67.2,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 23.36,
+          "sav98": 6.4,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.93,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 65.52,
+          "brier": 0.2488
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 62.49,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 7.81,
+          "sav98": 3.12,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.14,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605235,
+          "ver_auc": 65.52,
+          "brier": 0.2488
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 61.36,
+          "acc_at_bs_cost": 71.85,
+          "max_acc": 73.44,
+          "sav95": 3.24,
+          "sav98": -2.16,
+          "sav100": null,
+          "calls_at_50bs": 2.06,
+          "calls_at_bs": 2.51,
+          "max_calls": 2.51,
+          "ge_bs": false,
+          "min_c": 0.0001315335,
+          "max_c": 0.004823449036666667,
+          "ver_auc": 55.1,
+          "brier": 0.2374
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 64.09,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 10.15,
+          "sav98": 3.55,
+          "sav100": 0.0,
+          "calls_at_50bs": 2.05,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605234999999999,
+          "ver_auc": 55.1,
+          "brier": 0.2374
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 62.58,
+          "acc_at_bs_cost": 72.09,
+          "max_acc": 72.35,
+          "sav95": 6.56,
+          "sav98": null,
+          "sav100": null,
+          "calls_at_50bs": 1.95,
+          "calls_at_bs": 2.4,
+          "max_calls": 2.41,
+          "ge_bs": false,
+          "min_c": 0.0001315335,
+          "max_c": 0.00465882435,
+          "ver_auc": 63.65,
+          "brier": 0.2194
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 66.12,
+          "acc_at_bs_cost": 74.16,
+          "max_acc": 74.16,
+          "sav95": 18.83,
+          "sav98": 4.44,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.86,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.0001315335,
+          "max_c": 0.004605234999999999,
+          "ver_auc": 63.65,
+          "brier": 0.2194
+        }
+      }
+    },
+    "xrb_ID": {
+      "split_meta": {
+        "n_ev": 3729,
+        "M": 6,
+        "best_single_acc": 80.54,
+        "cheapest_acc": 49.32,
+        "c_bs": 0.00045768034325556424,
+        "c_lo": 1.704513274336287e-05,
+        "cost_order_tr": [
+          5,
+          4,
+          3,
+          1,
+          2,
+          0
+        ],
+        "pareto_chain_tr": [
+          5,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 73.35,
+        "acc_at_bs_cost": 78.04,
+        "max_acc": 78.04,
+        "sav95": 34.5,
+        "sav98": null,
+        "sav100": null,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": false,
+        "min_c": 1.704827031375704e-05,
+        "max_c": 0.0003639285250737463,
+        "ver_auc": 75.2
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 71.21,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.62,
+          "sav95": 26.29,
+          "sav98": 10.27,
+          "sav100": -0.0,
+          "calls_at_50bs": 1.33,
+          "calls_at_bs": 1.0,
+          "max_calls": 2.96,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0007860625324036828,
+          "ver_auc": 75.57,
+          "brier": 0.1738
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 68.41,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.54,
+          "sav95": 3.16,
+          "sav98": 1.27,
+          "sav100": -0.0,
+          "calls_at_50bs": 2.44,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0004576803432555645,
+          "ver_auc": 75.57,
+          "brier": 0.1738
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 71.32,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.57,
+          "sav95": 28.67,
+          "sav98": 12.4,
+          "sav100": -0.0,
+          "calls_at_50bs": 1.33,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.95,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0005730310673102707,
+          "ver_auc": 75.52,
+          "brier": 0.1845
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 69.19,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.54,
+          "sav95": 3.84,
+          "sav98": 1.54,
+          "sav100": -0.0,
+          "calls_at_50bs": 1.0,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0004576803432555645,
+          "ver_auc": 75.52,
+          "brier": 0.1845
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 67.61,
+          "acc_at_bs_cost": 72.87,
+          "max_acc": 75.85,
+          "sav95": null,
+          "sav98": null,
+          "sav100": null,
+          "calls_at_50bs": 1.67,
+          "calls_at_bs": 1.64,
+          "max_calls": 1.61,
+          "ge_bs": false,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0005987642790739251,
+          "ver_auc": 75.21,
+          "brier": 0.176
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 70.89,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.54,
+          "sav95": 29.81,
+          "sav98": 0.21,
+          "sav100": -0.0,
+          "calls_at_50bs": 1.33,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0004576803432555645,
+          "ver_auc": 75.21,
+          "brier": 0.176
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 68.04,
+          "acc_at_bs_cost": 73.22,
+          "max_acc": 75.24,
+          "sav95": null,
+          "sav98": null,
+          "sav100": null,
+          "calls_at_50bs": 1.56,
+          "calls_at_bs": 1.51,
+          "max_calls": 1.57,
+          "ge_bs": false,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0005662602431393582,
+          "ver_auc": 75.22,
+          "brier": 0.175
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 71.14,
+          "acc_at_bs_cost": 80.54,
+          "max_acc": 80.54,
+          "sav95": 28.21,
+          "sav98": 4.87,
+          "sav100": -0.0,
+          "calls_at_50bs": 1.28,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.704513274336283e-05,
+          "max_c": 0.0004576803432555645,
+          "ver_auc": 75.22,
+          "brier": 0.175
+        }
+      }
+    },
+    "xrb_OOD": {
+      "split_meta": {
+        "n_ev": 8217,
+        "M": 6,
+        "best_single_acc": 77.35,
+        "cheapest_acc": 52.75,
+        "c_bs": 0.0004555865887793611,
+        "c_lo": 1.8340890836071536e-05,
+        "cost_order_tr": [
+          5,
+          4,
+          3,
+          1,
+          2,
+          0
+        ],
+        "pareto_chain_tr": [
+          5,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 70.19,
+        "acc_at_bs_cost": 73.6,
+        "max_acc": 73.6,
+        "sav95": 20.74,
+        "sav98": null,
+        "sav100": null,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": false,
+        "min_c": 1.8367895825727152e-05,
+        "max_c": 0.0003645403955214799,
+        "ver_auc": 64.52
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 71.83,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.41,
+          "sav95": 49.46,
+          "sav98": 17.65,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.35,
+          "calls_at_bs": 1.0,
+          "max_calls": 2.99,
+          "ge_bs": true,
+          "min_c": 1.834089083607156e-05,
+          "max_c": 0.0005263701695671576,
+          "ver_auc": 67.53,
+          "brier": 0.2237
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 70.39,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.36,
+          "sav95": 8.39,
+          "sav98": 1.84,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.0,
+          "calls_at_bs": 1.0,
+          "max_calls": 5.0,
+          "ge_bs": true,
+          "min_c": 1.834089083607156e-05,
+          "max_c": 0.0009141085603018134,
+          "ver_auc": 67.53,
+          "brier": 0.2237
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 71.47,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.35,
+          "sav95": 44.55,
+          "sav98": 10.07,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.57,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.834089083607156e-05,
+          "max_c": 0.0004555865887793598,
+          "ver_auc": 67.5,
+          "brier": 0.238
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 70.69,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.35,
+          "sav95": 8.13,
+          "sav98": 2.08,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.0,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.834089083607156e-05,
+          "max_c": 0.0004555865887793598,
+          "ver_auc": 67.5,
+          "brier": 0.238
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 70.03,
+          "acc_at_bs_cost": 74.65,
+          "max_acc": 76.17,
+          "sav95": 33.65,
+          "sav98": -39.51,
+          "sav100": null,
+          "calls_at_50bs": 1.66,
+          "calls_at_bs": 1.88,
+          "max_calls": 1.86,
+          "ge_bs": false,
+          "min_c": 1.8340890836071557e-05,
+          "max_c": 0.0006760895886576609,
+          "ver_auc": 67.02,
+          "brier": 0.2181
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 71.82,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.35,
+          "sav95": 48.63,
+          "sav98": 16.36,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.35,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.8340890836071557e-05,
+          "max_c": 0.00045558658877935975,
+          "ver_auc": 67.02,
+          "brier": 0.2181
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 69.7,
+          "acc_at_bs_cost": 73.95,
+          "max_acc": 75.77,
+          "sav95": 13.84,
+          "sav98": null,
+          "sav100": null,
+          "calls_at_50bs": 1.71,
+          "calls_at_bs": 1.9,
+          "max_calls": 1.87,
+          "ge_bs": false,
+          "min_c": 1.8340890836071557e-05,
+          "max_c": 0.0006615022230335485,
+          "ver_auc": 66.57,
+          "brier": 0.2169
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 71.31,
+          "acc_at_bs_cost": 77.35,
+          "max_acc": 77.35,
+          "sav95": 40.09,
+          "sav98": 13.6,
+          "sav100": 0.0,
+          "calls_at_50bs": 1.37,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 1.8340890836071557e-05,
+          "max_c": 0.00045558658877935975,
+          "ver_auc": 66.57,
+          "brier": 0.2169
+        }
+      }
+    },
+    "sprout_hard_ID": {
+      "split_meta": {
+        "n_ev": 3451,
+        "M": 6,
+        "best_single_acc": 79.37,
+        "cheapest_acc": 52.52,
+        "c_bs": 0.005039999999999997,
+        "c_lo": 0.00014036841495218772,
+        "cost_order_tr": [
+          4,
+          3,
+          5,
+          2,
+          0,
+          1
+        ],
+        "pareto_chain_tr": [
+          4,
+          3,
+          2,
+          0
+        ]
+      },
+      "sanity_query_only_emb4b": {
+        "aiq_bs": 80.65,
+        "acc_at_bs_cost": 81.76,
+        "max_acc": 81.76,
+        "sav95": 92.12,
+        "sav98": 90.88,
+        "sav100": 88.48,
+        "calls_at_50bs": 1.0,
+        "calls_at_bs": 1.0,
+        "max_calls": 1.0,
+        "ge_bs": true,
+        "min_c": 0.00013901892205157927,
+        "max_c": 0.0024891530368009278,
+        "ver_auc": 74.59
+      },
+      "methods": {
+        "FrugalGPT_LogReg_T3": {
+          "aiq_bs": 78.6,
+          "acc_at_bs_cost": 79.87,
+          "max_acc": 79.87,
+          "sav95": 90.13,
+          "sav98": 89.04,
+          "sav100": 80.32,
+          "calls_at_50bs": 1.69,
+          "calls_at_bs": 1.69,
+          "max_calls": 1.69,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.001400312373225152,
+          "ver_auc": 74.63,
+          "brier": 0.171
+        },
+        "FrugalGPT_LogReg_FullChain": {
+          "aiq_bs": 77.88,
+          "acc_at_bs_cost": 79.37,
+          "max_acc": 79.37,
+          "sav95": 91.15,
+          "sav98": 89.47,
+          "sav100": -0.0,
+          "calls_at_50bs": 2.8,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.005039999999999999,
+          "ver_auc": 74.63,
+          "brier": 0.171
+        },
+        "FrugalGPT_MLP_T3": {
+          "aiq_bs": 78.54,
+          "acc_at_bs_cost": 79.86,
+          "max_acc": 79.86,
+          "sav95": 90.56,
+          "sav98": 89.03,
+          "sav100": 77.67,
+          "calls_at_50bs": 1.39,
+          "calls_at_bs": 1.75,
+          "max_calls": 1.75,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.004721444298271032,
+          "ver_auc": 73.23,
+          "brier": 0.1902
+        },
+        "FrugalGPT_MLP_FullChain": {
+          "aiq_bs": 77.82,
+          "acc_at_bs_cost": 79.37,
+          "max_acc": 79.37,
+          "sav95": 91.15,
+          "sav98": 89.47,
+          "sav100": -0.0,
+          "calls_at_50bs": 2.12,
+          "calls_at_bs": 1.0,
+          "max_calls": 1.0,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.005039999999999999,
+          "ver_auc": 73.23,
+          "brier": 0.1902
+        },
+        "AutoMix_POMDP_LogReg_T3_Strict": {
+          "aiq_bs": 77.89,
+          "acc_at_bs_cost": 79.06,
+          "max_acc": 79.06,
+          "sav95": 90.05,
+          "sav98": 86.63,
+          "sav100": null,
+          "calls_at_50bs": 1.84,
+          "calls_at_bs": 1.84,
+          "max_calls": 1.84,
+          "ge_bs": false,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.0019800290756302524,
+          "ver_auc": 74.23,
+          "brier": 0.1711
+        },
+        "AutoMix_POMDP_LogReg_T3_Envelope": {
+          "aiq_bs": 78.41,
+          "acc_at_bs_cost": 79.61,
+          "max_acc": 79.61,
+          "sav95": 90.06,
+          "sav98": 89.12,
+          "sav100": 76.79,
+          "calls_at_50bs": 2.03,
+          "calls_at_bs": 2.5,
+          "max_calls": 2.5,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.004113419980681928,
+          "ver_auc": 74.23,
+          "brier": 0.1711
+        },
+        "AutoMix_POMDP_MLP_T3_Strict": {
+          "aiq_bs": 78.22,
+          "acc_at_bs_cost": 79.55,
+          "max_acc": 79.55,
+          "sav95": 90.54,
+          "sav98": 86.71,
+          "sav100": 42.35,
+          "calls_at_50bs": 2.04,
+          "calls_at_bs": 2.27,
+          "max_calls": 2.27,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.004131547988022795,
+          "ver_auc": 72.75,
+          "brier": 0.1745
+        },
+        "AutoMix_POMDP_MLP_T3_Envelope": {
+          "aiq_bs": 78.45,
+          "acc_at_bs_cost": 79.68,
+          "max_acc": 79.68,
+          "sav95": 90.56,
+          "sav98": 89.12,
+          "sav100": 72.5,
+          "calls_at_50bs": 1.51,
+          "calls_at_bs": 2.54,
+          "max_calls": 2.54,
+          "ge_bs": true,
+          "min_c": 0.00014036841495218777,
+          "max_c": 0.0043562989993238665,
+          "ver_auc": 72.75,
+          "brier": 0.1745
+        }
+      }
+    }
+  }
+}

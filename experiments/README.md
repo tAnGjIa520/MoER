@@ -10,7 +10,7 @@ This directory contains the sanitized experiment and plotting scripts correspond
 | **Table 1** (Zero-Param Cross-Query $K$NN) | `table1_crossquery_audit.json` | `analysis/run_audit_query_table1_step1_e2e_cascade.py` |
 | **Figure 4** (Obs. 2 Deep Specialization & Alignment) | `obs2_layer_curves.json` | `plotting/plot_obs2_resp_capability.py` |
 | **Figure 5** (Cost–Score Pareto Frontiers) | `occam_final_paper_results.json`, `avengers_pro_pareto_curves.json` | `plotting/plot_sec5_experiments.py` |
-| **Table 2** (Main 7-Split Cost–Score Frontiers) | `occam_final_paper_results.json`, `moer_capmap_v3_10router_plugin_results.json`, `sota_2026_bases_plugin_results.json` | `cascade/run_occam_final_paper_suite.py`, `plugin/run_moer_capmap_v3_10router_plugin.py`, `plugin/run_2026_sota_bases_plugin.py` |
+| **Table 2** (Main 7-Split Cost–Score Frontiers) | `occam_final_paper_results.json`, `extra_cascading_baselines_results.json`, `moer_capmap_v3_10router_plugin_results.json`, `sota_2026_bases_plugin_results.json` | `cascade/run_occam_final_paper_suite.py`, `cascade/run_extra_cascading_baselines.py`, `plugin/run_moer_capmap_v3_10router_plugin.py`, `plugin/run_2026_sota_bases_plugin.py` |
 | **Table 3 & Appendix Table 9** (Ablations & Verifiers) | `occam_final_paper_results.json` | `cascade/run_occam_final_paper_suite.py` |
 | **Figure 6** (LOMO, Readout Controls, H200 Latency) | `moer_lomo_v2_results.json`, `qwen3_30b_standalone_internals_eval.json`, `sprint11a_latency.json` | `plotting/plot_sec5_experiments.py` |
 | **Appendix Figure 7** (Multi-Hop Scaling $T=1{\to}4$) | `occam_final_paper_results.json` | `plotting/plot_fig_app_occam_multihop.py` |
