@@ -14,7 +14,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FIG_DIR = ROOT / "figures_out"
+FIG_DIR = ROOT / "paper/figures"
 ICON_DIR = FIG_DIR / "icons"
 LOGO_DIR = ICON_DIR / "logos"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -244,36 +244,38 @@ def main():
   }}
 
   .gate-hl {{
-    width: 194px;
+    width: 196px;
     height: 50px;
     background: linear-gradient(135deg, #FFFFFF 0%, #CCFBF1 100%);
     border: 2.0px solid #0F766E;
     border-radius: 8px;
-    padding: 4.5px 8px;
+    padding: 4px 7px 3.5px 7px;
     box-shadow: 0 0 0 2.5px rgba(15, 118, 110, 0.14), 0 3px 8px rgba(15, 118, 110, 0.20);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: hidden;
     flex-shrink: 0;
   }}
   .gate-hl-row {{
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 5px;
+    gap: 4px;
   }}
   .gate-title {{
-    font-size: 9.8px;
+    font-size: 9.0px;
     font-weight: 850;
     color: #0F766E;
     line-height: 1.05;
+    white-space: nowrap;
   }}
   .read-tag {{
     background: #0F766E;
     color: #FFFFFF;
-    font-size: 7.5px;
+    font-size: 7.2px;
     font-weight: 800;
-    padding: 1.5px 5.5px;
+    padding: 1.5px 5px;
     border-radius: 4px;
     white-space: nowrap;
   }}
@@ -448,7 +450,7 @@ def main():
         <div class="inp-node">
           <div style="font-size:7.6px;font-weight:800;color:#B45309;text-transform:uppercase;">Step 1 Input</div>
           <div style="font-size:9.3px;font-weight:750;color:#1E293B;margin-top:1px;">Prompt <span class="math">x</span></div>
-          <div style="font-size:7.1px;font-weight:650;color:#64748B;">(+ 4/8-tok draft)</div>
+          <div style="font-size:7.1px;font-weight:650;color:#64748B;">(+ short draft)</div>
         </div>
 
         <div class="dim-dots">
@@ -458,11 +460,11 @@ def main():
 
         <div class="gate-hl">
           <div class="gate-hl-row">
-            <div class="gate-title">MoE Router <span class="mono" style="font-size:8.9px;color:#115E59;">(mlp.gate)</span></div>
+            <div class="gate-title">MoE Router <span class="mono" style="font-size:8.0px;color:#115E59;">(mlp.gate)</span></div>
             <span class="read-tag">&#x2713; ONLY TAP</span>
           </div>
           <div class="gate-hl-row">
-            <img src="{ic_gate}" style="width:36px;height:auto;flex-shrink:0;" alt="MoE Gate"/>
+            <img src="{ic_gate}" style="height:22px;width:auto;display:block;flex-shrink:0;" alt="MoE Gate"/>
             {mini_simplex}
           </div>
         </div>
