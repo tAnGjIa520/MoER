@@ -1,17 +1,9 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner_dark.jpg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/banner_light.jpg">
-    <img alt="MoER: Routers Route Routers — Your MoE's Internal Router Is Secretly an External LLM Router" src="assets/banner_dark.jpg" width="100%">
-  </picture>
+  <img src="assets/banner.png" alt="MoER — Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router" width="100%">
 </p>
 
-<h1 align="center">Routers <em>Route</em> Routers:<br>Your MoE's Internal Router Is Secretly an External LLM Router</h1>
-
 <p align="center">
-  <strong>Jia Tang</strong><sup>&dagger;</sup><br>
-  Shanghai Artificial Intelligence Laboratory<br>
-  <code>tangjia@pjlab.org.cn</code>
+  <strong>Jia Tang</strong><sup>&dagger;</sup> &nbsp;&middot;&nbsp; Shanghai Artificial Intelligence Laboratory &nbsp;&middot;&nbsp; <code>tangjia@pjlab.org.cn</code>
 </p>
 
 <p align="center">
@@ -207,7 +199,7 @@ We release the full **OpenSpec-940** benchmark and reproducibility manifest unde
 
 ```text
 MoER/
-├── assets/                        # Light/dark GitHub cover banners & paper figure previews
+├── assets/                        # Hero cover banner & paper figure previews
 ├── moer/                          # Clean, self-contained MoER Python library
 │   ├── bank.py                    # Offline Routing Bank, Hellinger geometry, IDF query encoder & ZCA debiasing
 │   ├── cascade.py                 # Step 1 NW retrieval, 0-HP Single-Kernel verifier & 3-Hop Cascade (Alg. 1)
