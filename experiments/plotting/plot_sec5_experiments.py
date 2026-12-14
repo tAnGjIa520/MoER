@@ -448,7 +448,7 @@ def make_fig_exp3_lomo_controls() -> None:
     ax_c.set_yticks(yc)
     ax_c.set_yticklabels([r[0] for r in lat_rows], fontsize=4.8, fontweight="bold", color=C_NAVY)
     ax_c.invert_yaxis()
-    ax_c.set_xlabel("H200 Latency / Pass (log)", fontsize=6.0, fontweight="bold", color=C_NAVY, labelpad=2.5)
+    ax_c.set_xlabel("Latency / Pass (log)", fontsize=6.0, fontweight="bold", color=C_NAVY, labelpad=2.5)
     ax_c.set_title("(c) Live Verification Latency", fontsize=6.8, fontweight="bold", color="#0F172A", pad=6.0)
     ax_c.tick_params(axis="y", length=2, pad=2)
     clean_spines(ax_c)

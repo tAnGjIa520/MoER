@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Reproduce and audit all main paper tables directly from verified JSON artifacts in `results/`.
 
-Prints exact values matching Tables 1, 2, 3, and key Appendix tables of:
+Prints exact values matching Figure 3c-d, Tables 1-2, and key Appendix tables of:
   "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router"
+  (arXiv:2612.18311)
 """
 
 from __future__ import annotations
@@ -17,7 +18,7 @@ RES = ROOT / "results"
 def print_table1() -> None:
     d = json.loads((RES / "table1_crossquery_audit.json").read_text())
     order = [("openspec", "OpenSpec-940"), ("rb2k_full6", "RouterBench"), ("xrb", "xRouteBench"), ("sprout_hard", "SPROUT-Hard")]
-    print("\n=== Table 1: Zero-Parameter Nearest-Neighbor Outcome Consistency ===")
+    print("\n=== Figure 3c-d: Zero-Parameter Nearest-Neighbor Outcome Consistency ===")
     print(f"{'Benchmark':<15} {'Rand':>6} | {'Q-Emb Top5/AUC':>15} | {'Q-MoE Top5/AUC':>15} | {'R-Emb Top5/AUC':>15} | {'R-MoE Top5/Bot5/AUC':>21}")
     print("-" * 102)
     agg = {k: [] for k in ("rand", "qe0", "qe2", "qm0", "qm2", "re0", "re2", "rm0", "rm1", "rm2")}
@@ -51,15 +52,15 @@ def print_table2_and_table3() -> None:
     cm = oc["cascade_macro"]
     extra_path = RES / "extra_cascading_baselines_results.json"
     ex = json.loads(extra_path.read_text())["macro"] if extra_path.exists() else {}
-    print("\n=== Table 2 (Standalone MoER & Key Baselines, 7-Split Mean, C_ext+ver) ===")
+    print("\n=== Table 1 (Standalone MoER & Key Baselines, 7-Split Mean, C_ext+ver) ===")
     print(f"{'Method':<38} {'VerAUC':>8} {'AIQ':>8} {'OOD AIQ':>8} {'Score@BS':>9} {'Sav95%':>8} {'>=BS':>6}")
     print("-" * 92)
     rows = [
         ("Query-Only (Emb-4B)", "oc", "Emb4B_v2_QueryOnly", "T1"),
         ("FrugalGPT (Emb-4B, T=3)", "ex", "FrugalGPT_MLP_T3", None),
         ("AutoMix (POMDP, Emb-4B, T=3)", "ex", "AutoMix_POMDP_MLP_T3_Envelope", None),
-        ("Cheap-First Cascade (T=3)", "oc", "CheapFirst_Occam_1MoE", "CheapFirst_T3"),
-        ("Cascade Routing (Emb-4B, T=2)", "oc", "Emb4B_v2_Cascade", "ProgConf_T2"),
+        ("Cheap-First (MoER Ver., T=3)", "oc", "CheapFirst_Occam_1MoE", "CheapFirst_T3"),
+        ("Cascade Routing (Emb-4B, T=2)", "oc", "Emb4B_v2_Cascade", "EU_Ind_T2"),
         ("Cascade Routing (Emb-4B, T=3)", "oc", "Emb4B_v2_Cascade", "ProgConf_T3"),
         ("MoER Step 1 Only (0-Train, T=1)", "oc", "Step1_MoER_0Train", "T1"),
         ("MoER (Single-MoE, 0-HP, T=2)", "oc", "MoER_SingleMoE_O2", "ProgConf_T2"),
@@ -79,12 +80,12 @@ def print_table2_and_table3() -> None:
             f"{r['acc_at_bs_cost']:9.2f} {r['sav95_mean']:8.1f} {r['ge_bs_n']:>3d}/7"
         )
 
-    print("\n=== Table 3 & Appendix Table 9 (Ablations & Verifier Families, Multi-MoE unless noted) ===")
+    print("\n=== Table 2 & Appendix Table 8 (Ablations & Verifier Families, Multi-MoE unless noted) ===")
     print(f"{'Variant':<40} {'VerAUC':>8} {'AIQ':>8} {'OOD AIQ':>8} {'Score@BS':>9} {'Sav95%':>8} {'>=BS':>6}")
     print("-" * 94)
     abls = [
         ("Emb-4B (0-HP Kernel, T=3)", "Emb4B_Occam_O2", "ProgConf_T3"),
-        ("w/o end_16 (body only)", "MoER_MultiMoE_O2_BodyOnly", "ProgConf_T3"),
+        ("w/o ending tokens (body only)", "MoER_MultiMoE_O2_BodyOnly", "ProgConf_T3"),
         ("w/o ZCA Whitening", "MoER_MultiMoE_O2_NoZCA", "ProgConf_T3"),
         ("w/o Query Factor (K_r only)", "MoER_MultiMoE_O2_NoQuery", "ProgConf_T3"),
         ("w/o Per-Model Centering", "MoER_MultiMoE_O2_NoModelCenter", "ProgConf_T3"),
@@ -101,7 +102,7 @@ def print_table2_and_table3() -> None:
                 f"{r['acc_at_bs_cost']:9.2f} {r['sav95_mean']:8.1f} {r['ge_bs_n']:>3d}/7"
             )
 
-    print("\n=== Prospective Frozen Policies (Appendix Table 10) & End-to-End C_end (Table 11) ===")
+    print("\n=== Prospective Frozen Policies (Appendix Table 9) & End-to-End C_end (Table 10) ===")
     pm = oc["prospective_macro"]
     for tgt, name in [("50bs", "50%-BS Target"), ("100bs", "100%-BS Target")]:
         m = pm[tgt]["methods"]
@@ -127,7 +128,7 @@ def print_internals_summary() -> None:
     benches = ins.get("benchmarks", {})
     if not benches:
         return
-    print("\n=== Standalone Same-Forward Internal Signals on Qwen3-30B-A3B (Appendix Table 16) ===")
+    print("\n=== Standalone Same-Forward Internal Signals on Qwen3-30B-A3B (Appendix Table 15) ===")
     order = [
         ("lm_vent_only", "LM-Head VocabEnt + Margin (9d)"),
         ("lm_nll_only", "LM-Head NLL / PPL / Min-K% (9d)"),

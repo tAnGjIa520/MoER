@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Generate publication-grade Figure 3 (`paper/figures/fig_obs1_obs3_combined.pdf`):
-Balanced 2x2 symmetric grid merging Observation 1 (all 4 scatter panels: Coarse Domains +
-Within Code) and Observation 3 (Model Style Bias across 4 benchmarks + Debiasing Gains on
-OpenSpec-940). Every panel (a)-(d) has identical width and height for top-conference polish.
+"""Generate sleek, print-legible side-by-side double-2x2 ("双田字") Figure 3
+(`paper/figures/fig_obs1_obs3_combined.pdf`):
+  - Compact canvas: 6.65 x 2.88 in with proportionally enlarged, print-adapted fonts.
+  - Left 2x2 Grid (Obs. 1 Query Task Geometry — 4 t-SNE scatter plots):
+      Top:    (a) Coarse Domains — Text Emb. (0.30) | Frozen MoE (0.39)
+      Bottom: (b) Within Code    — Text Emb. (0.10) | Frozen MoE (0.72, 7.2x)
+  - Right 2x2 Grid (Cross-Benchmark Bar Audits — Obs. 1-3):
+      Top:    (c) Top-5 vs. Bot-5 (Obs. 1-2)  |  (d) 15NN-AUC (Obs. 1-2)
+      Bottom: (e) Model Style Bias (Obs. 3)   |  (f) Debiasing Gains (Obs. 3)
 """
 from __future__ import annotations
 
@@ -14,6 +19,7 @@ mpl.use("Agg")
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
@@ -23,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT_PDF = ROOT / "figures_out/fig_obs1_obs3_combined.pdf"
 OUT_PNG = ROOT / "figures_out/png/fig_obs1_obs3_combined.png"
 OBS3_JSON = ROOT / "results/obs3_fast_verified.json"
+T1_JSON = ROOT / "results/table1_crossquery_audit.json"
 
 
 def l2_norm(X: np.ndarray) -> np.ndarray:
@@ -37,7 +44,7 @@ def matched_pca(X: np.ndarray, dim: int = 64) -> np.ndarray:
 
 
 def main() -> None:
-    # ---- Obs 1 Data (exact matched PCA-64, deterministic seed=42) ----
+    # ---- Obs 1 Data ----
     lab = np.load(ROOT / "benchmarks/openspec940/labels.npz", allow_pickle=True)
     keep = ~lab["probe"].astype(bool)
     doms = lab["domains"][keep].astype(str)
@@ -71,10 +78,10 @@ def main() -> None:
         if arr[sub_code == "mbpp", 0].mean() > arr[sub_code == "humaneval", 0].mean():
             arr[:, 0] *= -1.0
 
-    # ---- Obs 3 Data ----
+    # ---- Cross-Query & Obs 3 Data ----
+    D1 = json.loads(T1_JSON.read_text())
     D3 = json.loads(OBS3_JSON.read_text())
 
-    # ---- Publication typography & palette harmonized with Figure 4 ----
     mpl.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
@@ -82,7 +89,7 @@ def main() -> None:
         "ps.fonttype": 42,
         "axes.edgecolor": "#334155",
         "axes.linewidth": 0.72,
-        "font.size": 6.8,
+        "font.size": 6.6,
         "figure.dpi": 300,
     })
 
@@ -92,15 +99,29 @@ def main() -> None:
     C_SLATE_L = "#CBD5E1"
     C_NAVY = "#1E293B"
     C_CRIMSON = "#B91C1C"
+    C_Q_S0 = "#649BB8"
+    C_Q_S04 = "#2E6F95"
+    C_R_EMB = "#E59866"
 
-    # Balanced 2x2 symmetric grid: every panel (a), (b), (c), (d) has IDENTICAL width & height!
-    fig = plt.figure(figsize=(7.05, 3.04))
-    gs = gridspec.GridSpec(
-        2, 2, figure=fig,
-        height_ratios=[1.0, 1.04],
-        width_ratios=[1.0, 1.0],
-        left=0.068, right=0.992, top=0.908, bottom=0.095,
-        wspace=0.185, hspace=0.69,
+    # Compact sleek canvas with larger adapted typography
+    fig = plt.figure(figsize=(6.65, 2.94))
+    gs_lr = gridspec.GridSpec(
+        1, 2, figure=fig,
+        width_ratios=[0.98, 1.40],
+        left=0.048, right=0.994, top=0.878, bottom=0.105,
+        wspace=0.155,
+    )
+
+    gs_left = gridspec.GridSpecFromSubplotSpec(
+        2, 1, subplot_spec=gs_lr[0],
+        height_ratios=[1.0, 1.0],
+        hspace=0.58,
+    )
+    gs_right = gridspec.GridSpecFromSubplotSpec(
+        2, 2, subplot_spec=gs_lr[1],
+        height_ratios=[1.02, 1.00],
+        width_ratios=[1.04, 1.00],
+        wspace=0.28, hspace=0.68,
     )
 
     dom_specs = [
@@ -111,8 +132,8 @@ def main() -> None:
         ("logic_constraint", "Logic", "#2A9D8F"),
     ]
     code_specs = [
-        ("mbpp", "NL-to-Code (MBPP)", "#D4744A", "o"),
-        ("humaneval", "Code Completion (HumanEval)", "#2E6F95", "s"),
+        ("mbpp", "MBPP (NL-to-Code)", "#D4744A", "o"),
+        ("humaneval", "HumanEval (Compl.)", "#2E6F95", "s"),
     ]
 
     def style_scatter_ax(ax):
@@ -125,74 +146,159 @@ def main() -> None:
         ax.margins(0.085)
 
     # =========================================================================
-    # Panel (a): Obs 1 — Coarse Domains (5 Task Types), 1x2 twin scatter
+    # LEFT 田字 (Top): (a) Coarse Domains (Obs. 1)
     # =========================================================================
-    gs_a = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, 0], wspace=0.065)
+    gs_a = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_left[0], wspace=0.06)
     ax_a0, ax_a1 = fig.add_subplot(gs_a[0, 0]), fig.add_subplot(gs_a[0, 1])
     for ax, coords, ttl, col in [
-        (ax_a0, ts_ed, f"Text Emb. (Sil = {sil_ed:.2f})", "#475569"),
-        (ax_a1, ts_md, f"Frozen MoE (Sil = {sil_md:.2f})", C_TEAL),
+        (ax_a0, ts_ed, f"Text Emb. (Sil={sil_ed:.2f})", "#475569"),
+        (ax_a1, ts_md, f"Frozen MoE (Sil={sil_md:.2f})", C_TEAL),
     ]:
         style_scatter_ax(ax)
         for k, lb, c in dom_specs:
             m = doms == k
-            ax.scatter(coords[m, 0], coords[m, 1], s=5.8, c=c, alpha=0.88,
-                       edgecolors="white", lw=0.16, label=lb)
-        ax.set_title(ttl, fontsize=6.3, fontweight="bold", color=col, pad=2.8)
-    ax_a0.set_ylabel("t-SNE\n(PCA-64)", fontsize=6.4, fontweight="bold", color=C_NAVY, labelpad=3.5)
+            ax.scatter(coords[m, 0], coords[m, 1], s=4.4, c=c, alpha=0.88,
+                       edgecolors="white", lw=0.14, label=lb)
+        ax.set_title(ttl, fontsize=6.0, fontweight="bold", color=col, pad=2.2)
+    ax_a0.set_ylabel("t-SNE\n(PCA-64)", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.2)
 
-    ax_a_hdr = fig.add_subplot(gs[0, 0], frameon=False)
+    ax_a_hdr = fig.add_subplot(gs_left[0], frameon=False)
     ax_a_hdr.set_xticks([]); ax_a_hdr.set_yticks([])
-    ax_a_hdr.set_title("(a) Coarse Domains — 5 Task Types (Obs. 1)", fontsize=7.5, fontweight="bold", color="#0F172A", pad=15.0)
+    ax_a_hdr.set_title("(a) Coarse Domains — 5 Tasks (Obs. 1)", fontsize=7.0, fontweight="bold", color="#0F172A", pad=13.5)
 
     # =========================================================================
-    # Panel (b): Obs 1 — Within Code (2 Sub-tasks), 1x2 twin scatter
+    # LEFT 田字 (Bottom): (b) Within Code (Obs. 1)
     # =========================================================================
-    gs_b = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[0, 1], wspace=0.065)
+    gs_b = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs_left[1], wspace=0.06)
     ax_b0, ax_b1 = fig.add_subplot(gs_b[0, 0]), fig.add_subplot(gs_b[0, 1])
     for ax, coords, ttl, col in [
-        (ax_b0, ts_ec, f"Text Emb. (Sil = {sil_ec:.2f})", "#B4533C"),
-        (ax_b1, ts_mc, f"Frozen MoE (Sil = {sil_mc:.2f}, {ratio_code:.1f}\u00d7)", C_TEAL),
+        (ax_b0, ts_ec, f"Text Emb. (Sil={sil_ec:.2f})", "#B4533C"),
+        (ax_b1, ts_mc, f"MoE (Sil={sil_mc:.2f}, {ratio_code:.1f}\u00d7)", C_TEAL),
     ]:
         style_scatter_ax(ax)
         for k, lb, c, mk in code_specs:
             m = sub_code == k
-            ax.scatter(coords[m, 0], coords[m, 1], s=8.2, c=c, marker=mk, alpha=0.90,
-                       edgecolors="white", lw=0.26, label=lb)
-        ax.set_title(ttl, fontsize=6.3, fontweight="bold", color=col, pad=2.8)
-    ax_b0.set_ylabel("t-SNE\n(PCA-64)", fontsize=6.4, fontweight="bold", color=C_NAVY, labelpad=3.5)
+            ax.scatter(coords[m, 0], coords[m, 1], s=6.0, c=c, marker=mk, alpha=0.90,
+                       edgecolors="white", lw=0.20, label=lb)
+        ax.set_title(ttl, fontsize=6.0, fontweight="bold", color=col, pad=2.2)
+    ax_b0.set_ylabel("t-SNE\n(PCA-64)", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.2)
 
-    ax_b_hdr = fig.add_subplot(gs[0, 1], frameon=False)
+    ax_b_hdr = fig.add_subplot(gs_left[1], frameon=False)
     ax_b_hdr.set_xticks([]); ax_b_hdr.set_yticks([])
-    ax_b_hdr.set_title("(b) Within Code — 2 Sub-Tasks (Obs. 1)", fontsize=7.5, fontweight="bold", color="#0F172A", pad=15.0)
+    ax_b_hdr.set_title("(b) Within Code — 2 Sub-Tasks (Obs. 1)", fontsize=7.0, fontweight="bold", color="#0F172A", pad=13.5)
 
-    # Exact panel centers from axis bounding boxes for pixel-accurate alignment
     pos_a0, pos_a1 = ax_a0.get_position(), ax_a1.get_position()
     pos_b0, pos_b1 = ax_b0.get_position(), ax_b1.get_position()
-    cx_a = 0.5 * (pos_a0.x0 + pos_a1.x1)
-    cx_b = 0.5 * (pos_b0.x0 + pos_b1.x1)
-    cx_all = 0.5 * (pos_a0.x0 + pos_b1.x1)
-    y_row1_bot = pos_a0.y0
+    cx_left = 0.5 * (pos_a0.x0 + pos_a1.x1)
 
-    # Row-1 inline legends tucked right beneath (a) and (b)
     ha, la = ax_a0.get_legend_handles_labels()
     fig.legend(
-        ha, la, loc="upper center", bbox_to_anchor=(cx_a, y_row1_bot - 0.008), ncol=5, frameon=False,
-        fontsize=5.9, markerscale=1.18, handletextpad=0.16, columnspacing=0.62, labelcolor="#334155",
+        ha, la, loc="upper center", bbox_to_anchor=(cx_left, pos_a0.y0 - 0.008), ncol=5, frameon=False,
+        fontsize=5.5, markerscale=1.08, handletextpad=0.10, columnspacing=0.38, labelcolor="#334155",
     )
     hb, lb = ax_b0.get_legend_handles_labels()
     fig.legend(
-        hb, lb, loc="upper center", bbox_to_anchor=(cx_b, y_row1_bot - 0.008), ncol=2, frameon=False,
-        fontsize=5.9, markerscale=0.96, handletextpad=0.22, columnspacing=0.80, labelcolor="#334155",
+        hb, lb, loc="upper center", bbox_to_anchor=(cx_left, pos_b0.y0 - 0.008), ncol=2, frameon=False,
+        fontsize=5.6, markerscale=0.94, handletextpad=0.16, columnspacing=0.62, labelcolor="#334155",
     )
 
-    # Subtle hairline separator cleanly dividing Row 1 (Obs. 1) from Row 2 (Obs. 3)
-    y_sep = y_row1_bot - 0.068
-    fig.add_artist(Line2D([pos_a0.x0 - 0.045, pos_b1.x1], [y_sep, y_sep],
-                          transform=fig.transFigure, color="#E2E8F0", lw=0.75, ls="-"))
+    # =========================================================================
+    # RIGHT 田字 (Top): (c) Top-5 vs Bot-5 & (d) 15NN-AUC (Obs. 1-2)
+    # =========================================================================
+    BENCHES = ["openspec", "rb2k_full6", "xrb", "sprout_hard"]
+    BSHORT5 = ["OS", "RB", "xRB", "SP", "Avg"]
+    BSHORT4 = ["OS", "RB", "xRB", "SP"]
+
+    CQ_METHODS = [
+        ("q_emb",     "Q-Emb",          C_SLATE_L),
+        ("q_moe_s0",  "Q-MoE $S_0$",    C_Q_S0),
+        ("q_moe_s04", "Q-MoE $S_{0+4}$", C_Q_S04),
+        ("r_emb",     "R-Emb",          C_R_EMB),
+        ("r_moe",     "R-MoE (128d)",   C_TEAL),
+    ]
+
+    def cq_series(key: str, idx: int) -> np.ndarray:
+        vals = [float(D1[b][key][idx]) for b in BENCHES]
+        vals.append(float(np.mean(vals)))
+        return np.array(vals, dtype=np.float64)
+
+    rand_vals = np.array([float(D1[b]["rand"]) for b in BENCHES] + [float(np.mean([D1[b]["rand"] for b in BENCHES]))])
+    bot5_rmoe = cq_series("r_moe", 1)
+
+    ax_c = fig.add_subplot(gs_right[0, 0])
+    ax_d = fig.add_subplot(gs_right[0, 1])
+    ax_e = fig.add_subplot(gs_right[1, 0])
+    ax_f = fig.add_subplot(gs_right[1, 1])
+
+    x5 = np.arange(5, dtype=np.float64)
+    x5[-1] += 0.16
+    bw5 = 0.160
+    offs5 = np.array([-2, -1, 0, 1, 2], dtype=np.float64) * bw5
+
+    for ax in (ax_c, ax_d):
+        ax.axvspan(x5[-1] - 0.46, x5[-1] + 0.46, color="#F0FDFA", alpha=0.95, zorder=0)
+        ax.axvline(3.58, color="#CBD5E1", lw=0.72, ls="-", zorder=1)
+
+    for ax in (ax_c, ax_d, ax_e, ax_f):
+        ax.grid(axis="y", color="#E2E8F0", lw=0.45, ls="--", zorder=0)
+        ax.set_axisbelow(True)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+
+    # --- (c) Top-5 Nearest vs. Bot-5 Farthest Agreement ---
+    top5_data = {k: cq_series(k, 0) for k, _, _ in CQ_METHODS}
+    for (mk, lbl, col), off in zip(CQ_METHODS, offs5):
+        lw = 0.56 if mk == "r_moe" else 0.36
+        ax_c.bar(x5 + off, top5_data[mk], bw5, color=col, edgecolor=C_NAVY, lw=lw, zorder=3)
+    for i in range(5):
+        ax_c.plot([x5[i] - 0.42, x5[i] + 0.42], [rand_vals[i], rand_vals[i]],
+                  color=C_NAVY, lw=0.90, ls="--", zorder=5)
+        bx = x5[i] + offs5[4]
+        ax_c.scatter([bx], [bot5_rmoe[i]], marker="v", s=14, color=C_CRIMSON,
+                     edgecolors="white", linewidths=0.35, zorder=6)
+    d_top5 = top5_data["r_moe"][4] - top5_data["r_emb"][4]
+    ax_c.text(
+        x5[4], top5_data["r_moe"][4] + 2.8, f"+{d_top5:.1f}", ha="center", va="bottom",
+        fontsize=5.3, fontweight="bold", color=C_TEAL,
+        bbox=dict(boxstyle="round,pad=0.09", fc="#F0FDFA", ec="#5EEAD4", lw=0.48), zorder=7,
+    )
+    ax_c.text(x5[4] + offs5[4], bot5_rmoe[4] - 2.6, f"{bot5_rmoe[4]:.0f}", ha="center", va="top",
+              fontsize=4.9, fontweight="bold", color=C_CRIMSON,
+              bbox=dict(boxstyle="round,pad=0.05", fc="white", ec="none", alpha=0.92), zorder=7)
+    ax_c.set_xticks(x5)
+    ax_c.set_xticklabels(BSHORT5, fontsize=5.9, fontweight="bold", color=C_NAVY)
+    ax_c.set_xlim(-0.52, x5[-1] + 0.50)
+    ax_c.set_ylim(40, 86.5)
+    ax_c.set_yticks([40, 60, 80])
+    ax_c.set_ylabel("Agree. (%)", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.0)
+    ax_c.set_title("(c) Top-5 vs. Bot-5 (Obs. 1–2)", fontsize=6.9, fontweight="bold", color="#0F172A", pad=3.5)
+    ax_c.tick_params(labelsize=5.7, pad=1.8)
+
+    # --- (d) Zero-Parameter 15NN-AUC ---
+    auc_data = {k: cq_series(k, 2) for k, _, _ in CQ_METHODS}
+    for (mk, lbl, col), off in zip(CQ_METHODS, offs5):
+        lw = 0.56 if mk == "r_moe" else 0.36
+        ax_d.bar(x5 + off, auc_data[mk], bw5, color=col, edgecolor=C_NAVY, lw=lw, zorder=3)
+    for i in range(5):
+        tv = auc_data["r_moe"][i]
+        dv = round(float(tv - auc_data["r_emb"][i]) + 1e-9, 1)
+        ax_d.text(
+            x5[i] + 0.14, tv + 1.6, f"+{dv:.1f}", ha="center", va="bottom",
+            fontsize=4.9 if i < 4 else 5.2, fontweight="bold", color=C_TEAL,
+            bbox=dict(boxstyle="round,pad=0.08", fc="#F0FDFA", ec="#5EEAD4", lw=0.46), zorder=7,
+        )
+    ax_d.set_xticks(x5)
+    ax_d.set_xticklabels(BSHORT5, fontsize=5.9, fontweight="bold", color=C_NAVY)
+    ax_d.set_xlim(-0.52, x5[-1] + 0.50)
+    ax_d.set_ylim(65, 95.5)
+    ax_d.set_yticks([65, 75, 85])
+    ax_d.set_ylabel("15NN-AUC", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.0)
+    ax_d.set_title("(d) 15NN-AUC (Obs. 1–2)", fontsize=6.9, fontweight="bold", color="#0F172A", pad=3.5)
+    ax_d.tick_params(labelsize=5.7, pad=1.8)
 
     # =========================================================================
-    # Panel (c): Obs 3 — Model-Identity Style Bias Across 4 Benchmarks
+    # RIGHT 田字 (Bottom): (e) Model Style Bias & (f) Debiasing Gains (Obs. 3)
+    # Restored 4 bars: Raw p, Hellinger, Z-score, Hellinger - z_bar_m
     # =========================================================================
     MODES = [
         ("raw", "Raw $p$", C_SLATE_L),
@@ -200,85 +306,101 @@ def main() -> None:
         ("zscore", "Z-score", C_ORANGE),
         ("hel_ds", "Hellinger $-\\bar{z}_m$", C_TEAL),
     ]
-    BENCHES = ["openspec", "rb2k_full6", "xrb", "sprout_hard"]
-    BLABELS = ["OpenSpec\n(5 LLMs)", "RouterBench\n(6 LLMs)", "xRouteBench\n(6 LLMs)", "SPROUT\n(6 LLMs)"]
-    bw = 0.185
-    offs = [-1.5 * bw, -0.5 * bw, 0.5 * bw, 1.5 * bw]
+    x4 = np.arange(4, dtype=np.float64)
+    bw4 = 0.19
+    offs4 = np.array([-1.5, -0.5, 0.5, 1.5], dtype=np.float64) * bw4
 
-    ax_c = fig.add_subplot(gs[1, 0])
-    x = np.arange(4)
-    ax_c.grid(axis="y", color="#E2E8F0", lw=0.48, ls="--", zorder=0)
-    ax_c.set_axisbelow(True)
-    for (mk, lbl, col), off in zip(MODES, offs):
+    for (mk, lbl, col), off in zip(MODES, offs4):
         vals = [D3[b]["scouts"]["qwen3_30b_a3b"]["modes"][mk]["MidID"] for b in BENCHES]
-        ax_c.bar(x + off, vals, bw, color=col, edgecolor=C_NAVY, lw=0.52, label=lbl, zorder=3)
+        ax_e.bar(x4 + off, vals, bw4, color=col, edgecolor=C_NAVY, lw=0.46, label=lbl, zorder=3)
     for i, b in enumerate(BENCHES):
         ch = D3[b]["chance"]
-        ax_c.plot([x[i] - 0.41, x[i] + 0.41], [ch, ch], color=C_NAVY, lw=0.95, ls="--", zorder=5)
-        cv = D3[b]["scouts"]["qwen3_30b_a3b"]["cos_w_style"]
+        ax_e.plot([x4[i] - 0.42, x4[i] + 0.42], [ch, ch], color=C_NAVY, lw=0.90, ls="--", zorder=5)
         tv = max(D3[b]["scouts"]["qwen3_30b_a3b"]["modes"][mk]["MidID"] for mk, _, _ in MODES)
-        ax_c.text(
-            x[i], tv + 3.2, f"cos = {cv:.2f}", ha="center", va="bottom",
-            fontsize=5.6, fontweight="bold", color=C_CRIMSON,
-            bbox=dict(boxstyle="round,pad=0.11", fc="#FEF2F2", ec="#FECACA", lw=0.50), zorder=6,
-        )
         ds_val = D3[b]["scouts"]["qwen3_30b_a3b"]["modes"]["hel_ds"]["MidID"]
-        ax_c.text(
-            x[i] + offs[3] + 0.01, ds_val + 2.4, f"{ds_val:.0f}%",
-            ha="center", va="bottom", fontsize=5.3, fontweight="bold", color=C_TEAL, zorder=6,
-        )
-    ax_c.text(0.02, 0.96, "Badges: style\u2013quality alignment $\\cos(w_{\\mathrm{raw}}, v_{\\mathrm{style}})$",
-              transform=ax_c.transAxes, ha="left", va="top", fontsize=5.4, style="italic", color=C_CRIMSON)
-    ax_c.set_xticks(x)
-    ax_c.set_xticklabels(BLABELS, fontsize=5.9, fontweight="bold", color=C_NAVY)
-    ax_c.set_ylim(0, 107); ax_c.set_yticks([0, 25, 50, 75, 100])
-    ax_c.set_ylabel("Model-ID Acc. (%)", fontsize=6.5, fontweight="bold", color=C_NAVY, labelpad=3.0)
-    ax_c.set_title("(c) Model Style Bias Across 4 Benchmarks (Obs. 3)", fontsize=7.5, fontweight="bold", color="#0F172A", pad=5.5)
-    ax_c.tick_params(labelsize=6.0, pad=2)
-    for sp in ("top", "right"): ax_c.spines[sp].set_visible(False)
+        cv = D3[b]["scouts"]["qwen3_30b_a3b"]["cos_w_style"]
+        ax_e.text(x4[i] + offs4[3] - 0.04, ds_val + 2.4, f"{ds_val:.0f}%", ha="left", va="bottom",
+                  fontsize=4.75, fontweight="bold", color=C_TEAL, zorder=6)
+        ax_e.text(x4[i], tv + 4.0, f"cos={cv:.2f}", ha="center", va="bottom",
+                  fontsize=4.55, fontweight="bold", color=C_CRIMSON,
+                  bbox=dict(boxstyle="round,pad=0.07", fc="#FEF2F2", ec="#FECACA", lw=0.42), zorder=6)
+    ax_e.set_xticks(x4)
+    ax_e.set_xticklabels(BSHORT4, fontsize=5.9, fontweight="bold", color=C_NAVY)
+    ax_e.set_xlim(-0.55, 3.55)
+    ax_e.set_ylim(0, 108); ax_e.set_yticks([0, 25, 50, 75, 100])
+    ax_e.set_ylabel("Model-ID (%)", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.0)
+    ax_e.set_title("(e) Model Style Bias (Obs. 3)", fontsize=6.9, fontweight="bold", color="#0F172A", pad=3.5)
+    ax_e.tick_params(labelsize=5.7, pad=1.8)
 
-    # =========================================================================
-    # Panel (d): Obs 3 — Style-Debiasing Gains on OpenSpec-940
-    # =========================================================================
-    ax_d = fig.add_subplot(gs[1, 1])
     m_os = D3["openspec"]["scouts"]["qwen3_30b_a3b"]["modes"]
     metrics = [
-        ("Same-Query\n(1,1) vs (1,0)", lambda m: m["WQ11"]),
-        ("Weak > Strong\n(ID)",         lambda m: m["ID"]["WBS"]),
-        ("OOD Acc.\n(LODO)",            lambda m: m["OOD"]["Acc"]),
-        ("OOD Lone-Win\n(W = 1)",       lambda m: m["OOD"]["W1"]),
+        ("(1,1)\nvs(1,0)", lambda m: m["WQ11"]),
+        ("W>S\n(ID)",      lambda m: m["ID"]["WBS"]),
+        ("OOD\nAcc.",      lambda m: m["OOD"]["Acc"]),
+        ("OOD\nW=1",       lambda m: m["OOD"]["W1"]),
     ]
-    xc = np.arange(4)
-    ax_d.grid(axis="y", color="#E2E8F0", lw=0.48, ls="--", zorder=0)
-    ax_d.set_axisbelow(True)
-    for (mk, lbl, col), off in zip(MODES, offs):
-        ax_d.bar(xc + off, [fn(m_os[mk]) for _, fn in metrics], bw, color=col, edgecolor=C_NAVY, lw=0.52, zorder=3)
+    for (mk, lbl, col), off in zip(MODES, offs4):
+        ax_f.bar(x4 + off, [fn(m_os[mk]) for _, fn in metrics], bw4, color=col, edgecolor=C_NAVY, lw=0.46, zorder=3)
     for i, (_, fn) in enumerate(metrics):
         gh = fn(m_os["hel_ds"]) - fn(m_os["hel"])
         tv = max(fn(m_os[mk]) for mk, _, _ in MODES)
-        ax_d.text(
-            xc[i], tv + 2.0, f"+{gh:.1f} pp", ha="center", va="bottom",
-            fontsize=5.6, fontweight="bold", color=C_TEAL,
-            bbox=dict(boxstyle="round,pad=0.11", fc="#F0FDFA", ec="#99F6E4", lw=0.50), zorder=6,
+        ax_f.text(
+            x4[i], tv + 2.4, f"+{gh:.1f}", ha="center", va="bottom",
+            fontsize=5.2, fontweight="bold", color=C_TEAL,
+            bbox=dict(boxstyle="round,pad=0.09", fc="#F0FDFA", ec="#99F6E4", lw=0.46), zorder=6,
         )
-    ax_d.text(0.02, 0.96, "Badges: gain over un-debiased Hellinger",
-              transform=ax_d.transAxes, ha="left", va="top", fontsize=5.4, style="italic", color=C_TEAL)
-    ax_d.set_xticks(xc)
-    ax_d.set_xticklabels([t for t, _ in metrics], fontsize=5.8, fontweight="bold", color=C_NAVY)
-    ax_d.set_ylim(28, 88); ax_d.set_yticks([30, 50, 70])
-    ax_d.set_ylabel("AUROC / Acc. (%)", fontsize=6.5, fontweight="bold", color=C_NAVY, labelpad=3.0)
-    ax_d.set_title("(d) Style-Debiasing Gains on OpenSpec-940 (Obs. 3)", fontsize=7.5, fontweight="bold", color="#0F172A", pad=5.5)
-    ax_d.tick_params(labelsize=6.0, pad=2)
-    for sp in ("top", "right"): ax_d.spines[sp].set_visible(False)
+    ax_f.set_xticks(x4)
+    ax_f.set_xticklabels([t for t, _ in metrics], fontsize=5.5, fontweight="bold", color=C_NAVY)
+    ax_f.set_xlim(-0.55, 3.55)
+    ax_f.set_ylim(28, 88); ax_f.set_yticks([30, 50, 70])
+    ax_f.set_ylabel("AUROC / Acc.", fontsize=6.1, fontweight="bold", color=C_NAVY, labelpad=2.0)
+    ax_f.set_title("(f) Debiasing Gains (Obs. 3)", fontsize=6.9, fontweight="bold", color="#0F172A", pad=3.5)
+    ax_f.tick_params(labelsize=5.7, pad=1.8)
 
-    # Row-2 shared 1-line legend cleanly below the hairline divider & above (c)+(d) titles
-    y_row2_top = ax_c.get_position().y1
-    h3, l3 = ax_c.get_legend_handles_labels()
-    h3.append(Line2D([0], [0], color=C_NAVY, lw=1.05, ls="--"))
-    l3.append("Random chance")
+    # =========================================================================
+    # Clean Dividers & Right-Grid Inline Legends (zero text touching)
+    # =========================================================================
+    pos_c, pos_d = ax_c.get_position(), ax_d.get_position()
+    pos_e, pos_f = ax_e.get_position(), ax_f.get_position()
+    cx_right = 0.5 * (pos_c.x0 + pos_d.x1)
+
+    # Vertical divider squarely in the clean white gutter between Left 田字 and Right 田字
+    x_vsep = pos_a1.x1 + 0.28 * (pos_c.x0 - pos_a1.x1)
+    fig.add_artist(Line2D([x_vsep, x_vsep], [pos_b0.y0 - 0.068, 0.992],
+                          transform=fig.transFigure, color="#CBD5E1", lw=0.85, ls="-"))
+
+    # Horizontal hairlines cleanly positioned below legends & well above lower titles
+    y_lsep = pos_a0.y0 - 0.062
+    fig.add_artist(Line2D([pos_a0.x0 - 0.036, x_vsep - 0.012], [y_lsep, y_lsep],
+                          transform=fig.transFigure, color="#E2E8F0", lw=0.70, ls="-"))
+    y_rsep = pos_c.y0 - 0.072
+    fig.add_artist(Line2D([x_vsep + 0.014, pos_d.x1], [y_rsep, y_rsep],
+                          transform=fig.transFigure, color="#E2E8F0", lw=0.70, ls="-"))
+
+    # Top legend over Right 田字 (c)-(d)
+    p_map = {k: Patch(facecolor=col, edgecolor=C_NAVY, linewidth=0.48, label=lbl) for k, lbl, col in CQ_METHODS}
+    h_rand = Line2D([0], [0], color=C_NAVY, lw=0.95, ls="--", label="Chance")
+    h_bot5 = Line2D([0], [0], marker="v", color="none", markerfacecolor=C_CRIMSON,
+                    markeredgecolor="white", markeredgewidth=0.35, markersize=4.8, label="Bot-5 (R-MoE)")
+    h_cd = [p_map["q_emb"], p_map["r_emb"], p_map["q_moe_s0"], p_map["r_moe"], p_map["q_moe_s04"], h_bot5, h_rand]
     fig.legend(
-        h3, l3, loc="center", bbox_to_anchor=(cx_all, 0.5 * (y_sep + y_row2_top) + 0.025), ncol=5, frameon=False,
-        fontsize=6.2, handlelength=1.25, columnspacing=1.05, handletextpad=0.35, labelcolor=C_NAVY,
+        handles=h_cd, loc="lower center", bbox_to_anchor=(cx_right, pos_c.y1 + 0.048),
+        ncol=4, frameon=False, fontsize=5.45, handlelength=1.0,
+        handletextpad=0.25, columnspacing=0.68, labelspacing=0.20, labelcolor=C_NAVY,
+    )
+
+    # Middle legend cleanly between y_rsep and (e)-(f) titles (all 4 bars + Chance)
+    h_ef = [
+        Patch(facecolor=C_SLATE_L, edgecolor=C_NAVY, linewidth=0.46, label="Raw $p$"),
+        Patch(facecolor=C_SLATE, edgecolor=C_NAVY, linewidth=0.46, label="Hellinger"),
+        Patch(facecolor=C_ORANGE, edgecolor=C_NAVY, linewidth=0.46, label="Z-score"),
+        Patch(facecolor=C_TEAL, edgecolor=C_NAVY, linewidth=0.46, label="Hellinger$-\\bar{z}_m$"),
+        Line2D([0], [0], color=C_NAVY, lw=0.95, ls="--", label="Chance"),
+    ]
+    fig.legend(
+        handles=h_ef, loc="center", bbox_to_anchor=(cx_right, 0.5 * (y_rsep + pos_e.y1) + 0.020),
+        ncol=5, frameon=False, fontsize=5.2, handlelength=0.92,
+        handletextpad=0.22, columnspacing=0.62, labelcolor=C_NAVY,
     )
 
     OUT_PDF.parent.mkdir(parents=True, exist_ok=True)
@@ -286,7 +408,7 @@ def main() -> None:
     fig.savefig(OUT_PDF, bbox_inches="tight", pad_inches=0.02)
     fig.savefig(OUT_PNG, dpi=300, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
-    print(f"Saved balanced 2x2 Figure 3 to {OUT_PDF}")
+    print(f"Saved compact font-adapted double-2x2 Figure 3 to {OUT_PDF}")
 
 
 if __name__ == "__main__":

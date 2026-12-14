@@ -443,8 +443,7 @@ def main():
       <div class="pipe-row">
         <div class="inp-node">
           <div style="font-size:7.6px;font-weight:800;color:#B45309;text-transform:uppercase;">Input</div>
-          <div style="font-size:9.2px;font-weight:750;color:#1E293B;margin-top:1px;">Query / Answer</div>
-          <div style="font-size:7.0px;font-weight:650;color:#64748B;">(decode-free)</div>
+          <div style="font-size:9.3px;font-weight:780;color:#1E293B;margin-top:2px;line-height:1.18;">Query /<br/>Answer</div>
         </div>
 
         <div class="dim-dots">
@@ -480,9 +479,7 @@ def main():
     <div class="conduit-zone">
       <div class="sig-badge">
         <span style="font-weight:800;color:#B45309;">Routing Signal:</span>
-        <span class="math" style="font-weight:700;">p</span><span class="supsub"><span>(&#x2113;)</span><span class="math">t</span></span> &#x2208; &#x0394;<sup>E&#x2212;1</sup>,
-        <span class="math" style="font-weight:700;">H</span>(<span class="math">p</span>)
-        <span style="color:#64748B;font-size:8.3px;">(8×–22× narrower than dense)</span>
+        <span style="font-weight:720;color:#0F172A;">Per-layer gate distributions</span>
       </div>
     </div>
 

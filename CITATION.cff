@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router"
+message: "If you use MoER or OpenSpec-940 in your research, please cite our arXiv paper."
+type: software
+authors:
+  - family-names: Tang
+    given-names: Jia
+    email: tangjia@pjlab.org.cn
+    affiliation: Shanghai Artificial Intelligence Laboratory
+repository-code: "https://github.com/tAnGjIa520/MoER"
+url: "https://arxiv.org/abs/2612.18311"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router"
+  authors:
+    - family-names: Tang
+      given-names: Jia
+  journal: "arXiv preprint arXiv:2612.18311"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.18311"

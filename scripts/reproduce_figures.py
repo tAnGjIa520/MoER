@@ -3,7 +3,7 @@
 
 Outputs publication-ready PDFs and PNG previews into `figures_out/`:
   - fig_exp2_pareto.pdf           (Figure 5: Cost-score frontiers)
-  - fig_exp3_lomo_controls.pdf    (Figure 6: Zero-label LOMO, same-forward controls, H200 latency)
+  - fig_exp3_lomo_controls.pdf    (Figure 6: Zero-label LOMO, same-forward controls, live verification latency)
   - fig_app_multihop_occam.pdf    (Figure 7: Asymmetric multi-hop scaling T=1->4 & verifier families)
   - fig_exp_scaling.pdf           (Figure 8: Active-parameter scaling law)
   - fig1_teaser_page1.pdf         (Figure 1: Paradigm teaser; requires cairosvg)

@@ -7,6 +7,8 @@
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.18311"><img src="https://img.shields.io/badge/arXiv-2612.18311-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://arxiv.org/pdf/2612.18311"><img src="https://img.shields.io/badge/Paper-PDF-0F766E?style=flat-square" alt="Paper PDF"></a>
   <a href="https://github.com/tAnGjIa520/MoER"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=flat-square&logo=github" alt="GitHub"></a>
   <a href="benchmarks/openspec940/README.md"><img src="https://img.shields.io/badge/Benchmark-OpenSpec--940-0F766E?style=flat-square" alt="OpenSpec-940"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"></a>
@@ -29,6 +31,8 @@
 
 ---
 
+> **News (2026-12):** Our paper is now live on arXiv: [**arXiv:2612.18311**](https://arxiv.org/abs/2612.18311) ([PDF](https://arxiv.org/pdf/2612.18311)).
+
 > **TL;DR:** Off-the-shelf sparse Mixture-of-Experts (MoE) LLMs already contain compact, pretraining-grounded internal routers (`mlp.gate`) that double as powerful **external black-box LLM routers and decode-free answer verifiers**—requiring **no external text embeddings, no wide dense hidden states, and no autoregressive judge decoding**.
 
 ## ✨ Highlights
@@ -46,7 +50,7 @@ Probing only the frozen `mlp.gate` routing distributions of local sparse MoE bac
 Building directly on these three findings, **MoER** delivers:
 - **Drop-In MoE-Router Plug-In (`0-Emb`):** Replaces text embeddings in **12 state-of-the-art routers (2024–2026)**—improving **12/12** in cost–score area (`+1.13` to `+2.78` pp AIQ) and cost savings (`+10.2` to `+22.5` pp Sav95%).
 - **Standalone MoER 3-Hop Cascade:** Combines **training-free query retrieval** (Step 1), **zero-label style debiasing + ZCA whitening** (Step 2a), a **zero-tuned-hyperparameter single-kernel verifier** (Step 2b), and **progressive $A{\to}B{\to}C$ escalation** (Step 3)—reaching **$84.95\%$ VerAUC** ($+14.4$\,pp over trained `Emb-4B`), beating Best-Single on **all 7/7 splits** (`78.38%` Score@BS), and saving **$77.3\%$ end-to-end cost** at 95% Best-Single quality.
-- **53×–70× Faster Verification & Zero-Label Onboarding:** Decode-free single-pass verification takes **$68$–$100$\,ms** at batch 1 ($21$–$30$\,ms at batch 16) on an NVIDIA H200, and peer-anchored **0-Label LOMO** recovers **$87.2\%$** of the supervised routing gain for unseen newcomers (Gemma-3-27B & GPT-4) using **zero newcomer grades**.
+- **53×–70× Faster Verification & Zero-Label Onboarding:** Decode-free single-pass verification takes **$68$–$100$\,ms** at batch 1 ($21$–$30$\,ms at batch 16) on a single GPU, and peer-anchored **0-Label LOMO** recovers **$87.2\%$** of the supervised routing gain for unseen newcomers (Gemma-3-27B & GPT-4) using **zero newcomer grades**.
 
 ---
 
@@ -83,7 +87,7 @@ All stages query a single fold-internal **Offline Routing Bank** $\mathcal{M}_{\
 | Draft-4 Dense (10,240d `Qwen3-30B-A3B`) | — | 73.41 | 70.77 | 75.34 | 75.2 | — |
 | FrugalGPT (`TMLR'24`, `Emb-4B`, $T{=}3$) | 69.46 | 70.10 | 68.42 | 75.41 | 44.5 | 7/7 |
 | AutoMix (`NeurIPS'24`, POMDP, `Emb-4B`, $T{=}3$) | 68.69 | 69.81 | 68.06 | 75.32 | 42.4 | 7/7 |
-| Cheap-First Cascade ($T{=}3$, Single-MoE Ver.) | 83.70 | 72.77 | 70.82 | 77.53 | 67.6 | 6/7 |
+| Cheap-First (MoER Ver., $T{=}3$) | 83.70 | 72.77 | 70.82 | 77.53 | 67.6 | 6/7 |
 | Cascade Routing (`Emb-4B`, $T{=}3$) | 70.53 | 72.60 | 69.48 | 75.78 | 63.5 | 3/7 |
 | **MoER (Single-MoE, `0-HP`, $T{=}3$)** | 83.70 | 74.87 | **72.47** | 77.94 | 79.7 | 6/7 |
 | **MoER (Multi-MoE, `0-HP`, $T{=}3$)** | **84.95** | **75.01** | 72.40 | **78.38** | **79.8** | **7/7** |
@@ -98,7 +102,7 @@ All stages query a single fold-internal **Offline Routing Bank** $\mathcal{M}_{\
 |---|---:|---:|---:|---:|---:|---:|
 | `Emb-4B` (0-HP Kernel, $T{=}3$) | 67.53 | 72.06 | 68.95 | 75.24 | 60.9 | 3/7 |
 | MoER Step 1 Only (0-Train, $T{=}1$) | 67.94 | 73.22 | 70.71 | 75.75 | 71.6 | 4/7 |
-| Multi-MoE w/o `end_16` (`body` only) | 83.62 | 74.55 | 71.94 | 77.82 | 80.2 | 7/7 |
+| Multi-MoE w/o ending tokens (`body` only) | 83.62 | 74.55 | 71.94 | 77.82 | 80.2 | 7/7 |
 | Multi-MoE w/o ZCA Whitening | 84.38 | 74.67 | 72.00 | 78.19 | 78.9 | 6/7 |
 | **MoER-NW** (100% Training-Free, 1 HP, Single-MoE) | 79.07 | 74.33 | 71.59 | 77.43 | 78.5 | 5/7 |
 | **MoER-NCA** (Single Matrix $V$, Multi-MoE) | 83.57 | 74.87 | 72.02 | 77.97 | **80.5** | 6/7 |
@@ -181,14 +185,14 @@ python scripts/extract_routing_features.py \
 Every verified summary JSON backing the paper's tables and figures is bundled in `results/` (`<5 MB` total, zero giant binary blobs):
 
 ```bash
-# Verify & print Tables 1, 2, 3, and Appendix summaries directly from results/
+# Verify & print Tables 1, 2, and Appendix summaries directly from results/
 python scripts/reproduce_tables.py
 
 # Regenerate paper figures (PDF + PNG) into figures_out/
 python scripts/reproduce_figures.py
 ```
 
-See [experiments/README.md](experiments/README.md) for the complete mapping from every paper table (Tables 1–16) and figure (Figures 1–8) to its exact script and JSON artifact.
+See [experiments/README.md](experiments/README.md) for the complete mapping from every paper table (Tables 1–15) and figure (Figures 1–8) to its exact script and JSON artifact.
 
 ---
 
@@ -230,8 +234,9 @@ If you find **MoER** or **OpenSpec-940** useful in your research, please conside
 @article{tang2026moer,
   title   = {Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router},
   author  = {Tang, Jia},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.18311},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.18311}
 }
 ```
 

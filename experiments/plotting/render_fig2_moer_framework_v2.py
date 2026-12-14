@@ -76,7 +76,11 @@ def build_panel_a_svg() -> str:
 
       <!-- Mini real score/cost table -->
       <text x="14" y="133" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.6" font-weight="800" fill="#64748B">Model</text>
-      <text x="112" y="133" font-family="Times New Roman,serif" font-style="italic" font-size="8.8" font-weight="700" fill="#64748B" text-anchor="middle">p&#x0302;<tspan dy="-2.5" font-size="5.8" font-style="normal" font-family="-apple-system,Helvetica Neue,sans-serif">(0)</tspan></text>
+      <g>
+        <text x="106.5" y="133" font-family="Times New Roman,serif" font-style="italic" font-size="9.2" font-weight="700" fill="#64748B">p</text>
+        <path d="M 107.3 126.9 L 109.4 125.0 L 111.5 126.9" stroke="#64748B" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="111.8" y="129.8" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="5.7" font-weight="750" fill="#64748B">(0)</text>
+      </g>
       <text x="155" y="133" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="7.6" font-weight="800" fill="#64748B" text-anchor="middle">Cost</text>
 
       <!-- Winner Row 1: LFM2-24B -->
@@ -104,8 +108,14 @@ def build_panel_a_svg() -> str:
 
       <!-- Skip check pill (x: 198..314, y: 143..181) -->
       <rect x="198" y="143" width="116" height="38" rx="18" fill="#FFFFFF" stroke="#334155" stroke-width="1.35"/>
-      <text x="256" y="159" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.6" font-weight="820" fill="#0F172A" text-anchor="middle">p&#x0302;<tspan dy="-2.5" font-size="6.0">(0)</tspan><tspan dy="4.2" font-size="6.0">m1</tspan><tspan dy="-1.7"> &#x2265; &#x03C4;</tspan><tspan dy="1.8" font-size="6.0">skip</tspan><tspan dy="-1.8"> ?</tspan></text>
-      <text x="256" y="173" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.0" font-weight="750" fill="#B4533C" text-anchor="middle">0.90 &lt; &#x03C4;<tspan dy="1.5" font-size="5.8">skip</tspan></text>
+      <g transform="translate(3.5, 0)">
+        <text x="228.5" y="159.5" font-family="Times New Roman,serif" font-style="italic" font-size="9.8" font-weight="700" fill="#0F172A">p</text>
+        <path d="M 229.3 153.1 L 231.5 151.1 L 233.7 153.1" stroke="#0F172A" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <text x="234.0" y="155.8" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="5.6" font-weight="800" fill="#0F172A">(0)</text>
+        <text x="233.8" y="162.2" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="5.6" font-weight="800" fill="#0F172A">m1</text>
+        <text x="244.5" y="159.5" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.6" font-weight="820" fill="#0F172A">&#x2265; &#x03C4;<tspan dy="1.8" font-size="6.0">skip</tspan><tspan dy="-1.8"> ?</tspan></text>
+      </g>
+      <text x="256" y="173.5" font-family="-apple-system,Helvetica Neue,sans-serif" font-size="8.0" font-weight="750" fill="#B4533C" text-anchor="middle">0.90 &lt; &#x03C4;<tspan dy="1.5" font-size="5.8">skip</tspan></text>
 
       <!-- UP Branch: Yes (dimmed optional shortcut) -->
       <path d="M 256 142 L 256 123" stroke="#86EFAC" stroke-width="1.5" fill="none" marker-end="url(#arrGreenLight)"/>
@@ -206,7 +216,7 @@ def build_panel_b_svg(logo_zhipu: str) -> str:
 
       <!-- Output pill -->
       <rect x="120" y="188" width="84" height="28" rx="6" fill="#0F766E"/>
-      <text x="162" y="206" font-family="Times New Roman,serif" font-style="italic" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">z&#x0303;(x, y<tspan dy="2.0" font-size="6.8" font-style="normal">m</tspan><tspan dy="1.2" font-size="5.2" font-style="normal">h</tspan><tspan dy="-3.2">&#x2009;)</tspan></text>
+      <text x="162" y="206" font-family="Times New Roman,serif" font-style="italic" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">z&#x0303;(x, y<tspan dy="2.0" font-size="7.2" font-style="normal">m</tspan><tspan dy="-2.0">)</tspan></text>
 
       <!-- Arrow 2 -> 3 -->
       <path d="M 213 126 L 223 126" stroke="#0F766E" stroke-width="1.7" fill="none" marker-end="url(#arrTeal)"/>
@@ -360,10 +370,6 @@ def main() -> None:
     padding: 3px 9px; font-size: 8.9px; font-weight: 760; color: #334155; white-space: nowrap;
   }}
   .logo-strip img {{ width: 12px; height: 12px; display: block; }}
-  .lomo-pill {{
-    background: #CCFBF1; border: 1px solid #0F766E; color: #0F766E;
-    border-radius: 99px; padding: 3px 9px; font-size: 8.8px; font-weight: 820; white-space: nowrap;
-  }}
 </style>
 </head>
 <body>
@@ -420,7 +426,6 @@ def main() -> None:
         <img src="{logo_gemma}" alt="Gemma"/>
         <span>External Pool</span>
       </div>
-      <span class="lomo-pill">+ 0-Label LOMO (Eq. 8)</span>
     </div>
   </div>
 </div>

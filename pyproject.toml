@@ -19,6 +19,12 @@ dependencies = [
   "matplotlib>=3.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/tAnGjIa520/MoER"
+Paper = "https://arxiv.org/abs/2612.18311"
+PDF = "https://arxiv.org/pdf/2612.18311"
+Repository = "https://github.com/tAnGjIa520/MoER"
+
 [project.optional-dependencies]
 gpu = ["torch>=2.3", "transformers>=4.48", "accelerate>=0.34"]
 mlx = ["mlx>=0.20", "mlx-lm>=0.20"]

@@ -104,7 +104,7 @@ def math_equal(candidate, gold):
 
 
 def sandbox_prelude():
-    """AxonHub evaluation runs on macOS. Allow the isolated interpreter and stdlib only."""
+    """Local evaluation runs on macOS. Allow the isolated interpreter and stdlib only."""
     if sys.platform != "darwin":
         raise RuntimeError("Code grading requires the macOS Seatbelt evaluator")
     paths = [sys.base_prefix, "/usr/lib", "/System/Library"]

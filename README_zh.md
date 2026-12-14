@@ -3,10 +3,12 @@
 </p>
 
 <p align="center">
-  <strong>唐佳（Jia Tang）</strong><sup>&dagger;</sup> &nbsp;&middot;&nbsp; 上海人工智能实验室（Shanghai AI Laboratory） &nbsp;&middot;&nbsp; <code>tangjia@pjlab.org.cn</code>
+  <strong>唐嘉（Jia Tang）</strong><sup>&dagger;</sup> &nbsp;&middot;&nbsp; 上海人工智能实验室（Shanghai AI Laboratory） &nbsp;&middot;&nbsp; <code>tangjia@pjlab.org.cn</code>
 </p>
 
 <p align="center">
+  <a href="https://arxiv.org/abs/2612.18311"><img src="https://img.shields.io/badge/arXiv-2612.18311-B31B1B?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://arxiv.org/pdf/2612.18311"><img src="https://img.shields.io/badge/Paper-PDF-0F766E?style=flat-square" alt="Paper PDF"></a>
   <a href="https://github.com/tAnGjIa520/MoER"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=flat-square&logo=github" alt="GitHub"></a>
   <a href="benchmarks/openspec940/README.md"><img src="https://img.shields.io/badge/Benchmark-OpenSpec--940-0F766E?style=flat-square" alt="OpenSpec-940"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"></a>
@@ -29,6 +31,8 @@
 
 ---
 
+> **最新动态（2026-12）：** 论文已发布于 arXiv：[**arXiv:2612.18311**](https://arxiv.org/abs/2612.18311)（[PDF 原文](https://arxiv.org/pdf/2612.18311)）。
+
 > **一句话总结（TL;DR）：** 现成的开源稀疏混合专家（MoE）大模型内部，原本用于为 token 分配专家的冻结路由器（`mlp.gate`）天然编码了经过万亿 token 预训练打磨的细粒度能力信号，可直接作为强大的**外部黑盒大模型路由器与无解码回答验证器**——全程**无需外部文本嵌入、无需读取高维稠密隐状态、也无需自回归裁判解码**。
 
 <a id="highlights"></a>
@@ -47,7 +51,7 @@
 基于上述三条发现，我们提出 **MoER**（*MoE-as-a-Router*）：
 - **即插即用 MoE 路由插件（`0-Emb`）：** 直接替换 **12 个 2024–2026 先进路由器**（含 RouteLLM、GraphRouter、UniRoute、EquiRouter 等）的文本嵌入模块，实现 **12/12 全面提升**：成本–分数曲线面积（AIQ）提升 `+1.13` 至 `+2.78` pp，95% 最佳单模型质量下的成本节省（Sav95%）提升 `+10.2` 至 `+22.5` pp。
 - **独立 MoER 三跳级联框架：** 融合**无训练查询检索**（Step 1）、**零标注风格去偏与 ZCA 白化**（Step 2a）、**零调优超参单核验证器**（Step 2b）与**渐进式三跳升级 $A{\to}B{\to}C$**（Step 3）——验证 AUROC 达 **$84.95\%$**（超训练态 `Emb-4B` $+14.4$\,pp），在**全部 7/7 评测设置**上超越最佳单模型（`78.38%` Score@BS），并在达到 95% 最佳单模型性能时平均节省 **$77.3\%$ 端到端成本**（`Emb-4B` 为 $60.8\%$，最高节省 $91.6\%$）。
-- **53×–70× 验证加速与零标注新模型接入：** 在 NVIDIA H200 上单次无解码验证仅需 **$68$–$100$\,ms**（Batch 16 降至 $21$–$30$\,ms）；借助同行锚定的 **0-Label LOMO**，仅需新模型的无标注探针回答即可在未见模型（Gemma-3-27B、GPT-4）上恢复 **$87.2\%$** 的有监督路由增益。
+- **53×–70× 验证加速与零标注新模型接入：** 在单卡 GPU 上单次无解码验证仅需 **$68$–$100$\,ms**（Batch 16 降至 $21$–$30$\,ms）；借助同行锚定的 **0-Label LOMO**，仅需新模型的无标注探针回答即可在未见模型（Gemma-3-27B、GPT-4）上恢复 **$87.2\%$** 的有监督路由增益。
 
 ---
 
@@ -86,7 +90,7 @@ MoER 的全部阶段共享同一个在冻结 `mlp.gate` 空间内构建的训练
 | Draft-4 Dense（10,240 维 `Qwen3-30B-A3B` 隐状态） | — | 73.41 | 70.77 | 75.34 | 75.2 | — |
 | FrugalGPT（`TMLR'24`, `Emb-4B`, $T{=}3$） | 69.46 | 70.10 | 68.42 | 75.41 | 44.5 | 7/7 |
 | AutoMix（`NeurIPS'24`, POMDP, `Emb-4B`, $T{=}3$） | 68.69 | 69.81 | 68.06 | 75.32 | 42.4 | 7/7 |
-| Cheap-First 级联（$T{=}3$, Single-MoE 验证） | 83.70 | 72.77 | 70.82 | 77.53 | 67.6 | 6/7 |
+| Cheap-First（MoER 验证，$T{=}3$） | 83.70 | 72.77 | 70.82 | 77.53 | 67.6 | 6/7 |
 | Cascade Routing（`Emb-4B`, $T{=}3$） | 70.53 | 72.60 | 69.48 | 75.78 | 63.5 | 3/7 |
 | **MoER（Single-MoE, `0-HP`, $T{=}3$）** | 83.70 | 74.87 | **72.47** | 77.94 | 79.7 | 6/7 |
 | **MoER（Multi-MoE, `0-HP`, $T{=}3$）** | **84.95** | **75.01** | 72.40 | **78.38** | **79.8** | **7/7** |
@@ -101,7 +105,7 @@ MoER 的全部阶段共享同一个在冻结 `mlp.gate` 空间内构建的训练
 |---|---:|---:|---:|---:|---:|---:|
 | `Emb-4B`（同款 0-HP 单核，$T{=}3$） | 67.53 | 72.06 | 68.95 | 75.24 | 60.9 | 3/7 |
 | 仅 MoER Step 1（零训练查询路由，$T{=}1$） | 67.94 | 73.22 | 70.71 | 75.75 | 71.6 | 4/7 |
-| Multi-MoE 去除 `end_16`（仅保留 `body`） | 83.62 | 74.55 | 71.94 | 77.82 | 80.2 | 7/7 |
+| Multi-MoE 去除结尾 token（仅保留 `body`） | 83.62 | 74.55 | 71.94 | 77.82 | 80.2 | 7/7 |
 | Multi-MoE 去除 ZCA 白化 | 84.38 | 74.67 | 72.00 | 78.19 | 78.9 | 6/7 |
 | **MoER-NW**（100% 零训练，仅 1 超参，Single-MoE） | 79.07 | 74.33 | 71.59 | 77.43 | 78.5 | 5/7 |
 | **MoER-NCA**（单线性矩阵 $V$，Multi-MoE） | 83.57 | 74.87 | 72.02 | 77.97 | **80.5** | 6/7 |
@@ -186,14 +190,14 @@ python scripts/extract_routing_features.py \
 仓库已在 `results/` 下打包了论文全部核心表格与图表的实跑验证 JSON（总计 `<5 MB`，无需下载数十 GB 原始缓存即可直接核验）：
 
 ```bash
-# 打印并核对论文 Tables 1、2、3 及附录核心统计表
+# 打印并核对论文 Tables 1、2 及附录核心统计表
 python scripts/reproduce_tables.py
 
 # 从 results/ 直接重绘论文 PDF / PNG 图表至 figures_out/
 python scripts/reproduce_figures.py
 ```
 
-每张论文表格（Tables 1–16）与图片（Figures 1–8）对应的脚本与数据文件详见 [experiments/README.md](experiments/README.md)。
+每张论文表格（Tables 1–15）与图片（Figures 1–8）对应的脚本与数据文件详见 [experiments/README.md](experiments/README.md)。
 
 ---
 
@@ -237,8 +241,9 @@ MoER/
 @article{tang2026moer,
   title   = {Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router},
   author  = {Tang, Jia},
-  journal = {arXiv preprint},
-  year    = {2026}
+  journal = {arXiv preprint arXiv:2612.18311},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.18311}
 }
 ```
 
