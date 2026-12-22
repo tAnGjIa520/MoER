@@ -1,6 +1,6 @@
 # Historical seven-split scripts
 
-For MoER 1.1 use the [eight-split reproduction guide](../reproduce.md). The older training scripts in this directory reference research utilities and caches outside this repository. The bundled JSON readers cover archived results.
+The numbering below follows the earlier paper. For the revision, use the [main paper](../reproduce.md#main-paper) and [appendix](../reproduce.md#appendix) guides. The older training scripts in this directory reference research utilities and caches outside this repository. The bundled JSON readers cover archived results.
 
 | Paper Artifact | Verified Result JSON (`results/`) | Script (`experiments/`) |
 |---|---|---|
@@ -22,7 +22,7 @@ For MoER 1.1 use the [eight-split reproduction guide](../reproduce.md). The olde
 
 ## Reproducing Tables & Figures Without Raw Feature Caches
 
-Read historical summaries and render selected figures from the archived JSON files. See the [Figure 2 caveat](../reproduce.md#evidence-and-limits) before using the illustration.
+Read historical summaries and render selected figures from the archived JSON files. See the [Figure 2 caveat](../reproduce.md#figure-2) before using the illustration.
 
 ```bash
 python scripts/reproduce_tables.py

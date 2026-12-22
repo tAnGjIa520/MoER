@@ -23,7 +23,7 @@
 
 ## MoER 1.1 · 八划分实验
 
-**[复现指南](reproduce.md) · [原始运行日志节选](logs/runs/) · [查看逐题输出](logs/sample/first_20.jsonl) · [下载实验记录](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)**
+**[复现指南](reproduce.md) · [正文图表](reproduce.md#main-paper) · [附录图表](reproduce.md#appendix) · [原始运行日志节选](logs/runs/) · [查看逐题输出](logs/sample/first_20.jsonl) · [下载实验记录](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)**
 
 MoER 读取冻结 MoE 的专家路由分布，预测各个候选模型在当前问题上的表现，再根据回答的可信度决定是否调用备用模型。可以独立运行，也可以为已有路由器增加检索或验证步骤。
 

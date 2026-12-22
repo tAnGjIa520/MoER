@@ -23,7 +23,7 @@
 
 ## MoER 1.1 · Eight-split experiments
 
-**[Reproduction guide](reproduce.md) · [Original run excerpts](logs/runs/) · [Inspect individual outputs](logs/sample/first_20.jsonl) · [Download traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)**
+**[Reproduction guide](reproduce.md) · [Main paper](reproduce.md#main-paper) · [Appendix](reproduce.md#appendix) · [Original run excerpts](logs/runs/) · [Inspect individual outputs](logs/sample/first_20.jsonl) · [Download traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)**
 
 MoER reads the expert activations of a frozen mixture-of-experts model to estimate how well each candidate will answer a query. It can verify a returned answer and call a backup when confidence is low. Use the standalone cascade or add retrieval and verification to existing routers.
 
