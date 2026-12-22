@@ -8,7 +8,7 @@ This guide follows the **revision with eight splits in Table 1**, in PDF reading
 
 | Section | In reading order |
 |---|---|
-| Main paper | [Fig. 1](#figure-1) · [Fig. 2](#figure-2) · [Fig. 3](#figure-3) · [Fig. 4](#figure-4) · [Fig. 5](#figure-5) · [Table 1](#table-1) · [Table 2](#table-2) · [Fig. 6](#figure-6) |
+| Main paper | [Fig. 1](#figure-1) · [Fig. 3](#figure-3) · [Fig. 4](#figure-4) · [Fig. 5](#figure-5) · [Table 1](#table-1) · [Table 2](#table-2) · [Fig. 6](#figure-6) |
 | Appendix | [Table 3](#table-3) · [Table 4](#table-4) · [Table 5](#table-5) · [Fig. 7](#figure-7) · [Fig. 8](#figure-8) · [Table 6](#table-6) · [Table 7](#table-7) · [Table 8](#table-8) · [Table 9](#table-9) · [Table 10](#table-10) · [Table 11](#table-11) · [Table 12](#table-12) · [Table 13](#table-13) · [Table 14](#table-14) · [Table 15](#table-15) · [Table 16](#table-16) |
 
 ## Setup
@@ -29,27 +29,6 @@ python -m pytest -q
 ### Figure 1
 
 **Routing paradigms · Diagram.** Compare the initial model choice, answer verification and escalation in [retrieval](moer/retrieval.py), [the verification bank](moer/bank.py) and [the cascade](moer/cascade.py). There is no statistic to recompute. The [teaser renderer](experiments/plotting/render_fig1_teaser_page1.py) draws an earlier design.
-
-### Figure 2
-
-**Worked example · Partial.** Find the candle question in the [OpenSpec answer log](benchmarks/openspec940/openspec_worker_answers.jsonl). Join it to the [bundled prediction archive](logs/sample/openspec_ID.npz) by fold and test index. The archive stores predictions in fold order.
-
-```bash
-python - <<'PY'
-import json
-import numpy as np
-
-with open("benchmarks/openspec940/openspec_worker_answers.jsonl") as f:
-    answers = {r["model_idx"]: r["response_text"] for r in map(json.loads, f)
-               if r["query_id"] == "os-faffccb4e3899c7e8e3f"}
-with np.load("logs/sample/openspec_ID.npz", allow_pickle=False) as z:
-    i, = np.flatnonzero((z["fold_ids"] == 0) & (z["te_idx"] == 3))
-    for m in (4, 3):
-        print(z["models"][m], answers[m], z["Y_te"][i, m], z["Single_z"][i, m])
-PY
-```
-
-LFM2 answered **`$3`** and GLM answered **`$12`**. The reconstructed Single-MoE scores are **0.8114** and **0.9757**. We could not trace the illustration's **0.66** and **0.91** to this run. The archived answers alone cannot establish the exact escalation sequence. The printed scores are excluded from the metrics.
 
 ### Figure 3
 
@@ -485,4 +464,4 @@ Each JSONL record carries the original fold, test index, routing mode, operating
 - Each split NPZ contains `te_idx`, `fold_ids`, model and router names, quality `Y_te`, realized cost `C_te`, per-router `base_p` and `plugin_p`, cost forecasts, first and backup choices, verifier arrays and frozen outcomes. Router tensors use router × row × model. OpenSpec costs use active-compute units. The other three benchmarks use estimated serving cost. The script normalizes within each split.
 - For RouterBench and SPROUT, cascade fields come from archived fold predictions. For OpenSpec and xRouteBench, `p`, `h`, `Single_*` and `Multi_*` are reconstructed from archived features. The historical query-only candidate grid inside these frontiers used 70 positive penalties for OpenSpec and xRouteBench and 180 for RouterBench and SPROUT, plus zero. Draft-4 and the predictive comparisons use 180 positive penalties.
 - The code replays the [Table 1](#table-1) methods identified as replayable. The CSVs also contain other published controls. Retraining every baseline, rerunning every upstream model, independently grading third-party outputs and regenerating all appendix experiments are outside this replay. No third-party benchmark prompt or candidate-answer texts are added to the eight-split archives.
-- See [Figure 2](#figure-2) for the unresolved example scores and [the historical script map](experiments/README.md) for the earlier numbering. Use [Table 1](#table-1) for the eight-split comparison.
+- See [the historical script map](experiments/README.md) for the earlier numbering. Use [Table 1](#table-1) for the eight-split comparison.
