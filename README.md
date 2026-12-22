@@ -23,7 +23,7 @@
 
 ## MoER 1.1 · Eight-split experiments
 
-**[Reproduction guide](reproduce.md) · [Main paper](reproduce.md#main-paper) · [Appendix](reproduce.md#appendix) · [Original run excerpts](logs/runs/) · [Inspect individual outputs](logs/sample/first_20.jsonl) · [Download traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)**
+**[Reproduction guide](reproduce.md) · [Main paper](reproduce.md#main-paper) · [Appendix](reproduce.md#appendix) · [Tables 2/5/7–11 audit report](logs/audit7_report.md) · [Original run excerpts](logs/runs/) · [Inspect individual outputs](logs/sample/first_20.jsonl) · [v1.1.0 traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) · [v1.2.0 audit traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0)**
 
 MoER reads the expert activations of a frozen mixture-of-experts model to estimate how well each candidate will answer a query. It can verify a returned answer and call a backup when confidence is low. Use the standalone cascade or add retrieval and verification to existing routers.
 
@@ -71,7 +71,7 @@ All scores are percentages on retrospective frontiers charging generation and ve
 
 ### Versions and reproduction scope
 
-This release uses RouterBench-36,481 and SPROUT-Full. For the seven-split [arXiv v1](https://arxiv.org/abs/2612.18311v1) results and ablations, `python scripts/reproduce_tables.py` reads historical JSON summaries. See [reproduce.md](reproduce.md) for per-query replay, refitting from OpenSpec expert traces, the v1 Figure 2 discrepancy and coverage limits.
+This release uses RouterBench-36,481 and SPROUT-Full. For the seven-split [arXiv v1](https://arxiv.org/abs/2612.18311v1) results and ablations, `python scripts/reproduce_tables.py` reads historical JSON summaries. For Tables 2, 5, 7, 8, 9, 10, and 11 provenance and optional `v1.2.0` per-query trace recomputation, run `python scripts/verify_audit7_tables.py --table all` (or add `--download --data out/audit7_data`) and see [`logs/audit7_report.md`](logs/audit7_report.md) and [`results/audit7/`](results/audit7/). See [reproduce.md](reproduce.md) for per-query replay, refitting from OpenSpec expert traces, and coverage limits.
 
 ### Plug-in API with your own arrays and callbacks
 

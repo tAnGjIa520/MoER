@@ -1,0 +1,5810 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-21T04:21:03Z",
+    "script": "experiments/expert_mapping/summarize_tuned_features.py",
+    "tuned_dir": "results/plugin_tuning/tuned",
+    "swap_dir": "results/plain_swap",
+    "ablation_dir": "results/plain_ablation_2x2",
+    "expert_dir": "results/expert_mapping",
+    "out_dir": "results/plugin_tuning/tuned_summary",
+    "splits": [
+      {
+        "split_key": "openspec_ID",
+        "benchmark": "openspec",
+        "regime": "ID",
+        "n_folds": 5
+      },
+      {
+        "split_key": "openspec_OOD",
+        "benchmark": "openspec",
+        "regime": "OOD",
+        "n_folds": 5
+      },
+      {
+        "split_key": "rb2k_full6_ID",
+        "benchmark": "rb2k_full6",
+        "regime": "ID",
+        "n_folds": 5
+      },
+      {
+        "split_key": "rb2k_full6_OOD",
+        "benchmark": "rb2k_full6",
+        "regime": "OOD",
+        "n_folds": 8
+      },
+      {
+        "split_key": "sprout_hard_ID",
+        "benchmark": "sprout_hard",
+        "regime": "ID",
+        "n_folds": 5
+      },
+      {
+        "split_key": "xrb_ID",
+        "benchmark": "xrb",
+        "regime": "ID",
+        "n_folds": 1
+      },
+      {
+        "split_key": "xrb_OOD",
+        "benchmark": "xrb",
+        "regime": "OOD",
+        "n_folds": 13
+      }
+    ],
+    "routers": [
+      "Avengers-Pro (minmax)",
+      "Avengers-Pro (raw)",
+      "JiSi-Retrieval (kNN)",
+      "RouteLLM (Pairwise)",
+      "RouterDC (Contrast.)",
+      "IRT-Router (ACL'25)",
+      "EmbedLLM (ICLR'25)",
+      "GraphRouter (ICLR'25)",
+      "CARROT / HybridLLM",
+      "RouterBench MLP",
+      "UniRoute (ICLR'26)",
+      "EquiRouter (NeurIPS'26)"
+    ],
+    "n_folds": 42,
+    "n_cells": 84
+  },
+  "audit": {
+    "hard_audit_passed": true,
+    "hard_errors": [],
+    "protocol_and_supervision_classification": {
+      "condition": "R1_Tuned_Feat",
+      "is_label_free": false,
+      "classification": "supervised_train_only_proxy_feature_selection",
+      "uses_test_data_in_selection": false,
+      "selection_supervision_detail": "Round 1 proxy tuning uses training-fold labels Y[tr] and costs C[tr] via a 2-router proxy (kNN k=15 + Ridge/EmbedLLM) evaluated on an internal split (tune_train, tune_val) strictly inside tr (nv=min(560, len(tr)//4), nt=min(1500, len(tr)-nv)) with C_const=C[tune_train].mean(0), selecting argmax of mean proxy aiq_bs over 18 (features, rank) candidates. Therefore Round 1 is supervised train-only selection, NOT label-free.",
+      "outer_evaluation_detail": "Outer evaluation fits the selected (features, rank) TruncatedSVD representation on tr (with isolated inner OOF refits: half-split for routers 0..9, even/odd for routers 10..11), trains all 12 real routers with Platt calibration on tr, and evaluates on te using constant training-fold mean cost C_const = C[tr].mean(0) via original.eval_pareto_cost_metrics.",
+      "fixed_rng_seed": 20261221,
+      "candidate_features": [
+        "plain",
+        "prefill_75",
+        "light_extra",
+        "scale08",
+        "prefill_only",
+        "draft_only"
+      ],
+      "candidate_ranks": [
+        48,
+        96,
+        160
+      ],
+      "num_candidates": 18
+    },
+    "file_inventory": {
+      "R1_Tuned_Feat_folds": {
+        "directory": "results/plugin_tuning/tuned",
+        "expected_count": 42,
+        "found_count": 42,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "non_npz_files": [],
+        "strict_no_other_files": true,
+        "complete_and_clean": true
+      },
+      "A_plain_folds": {
+        "directory": "results/plain_swap/plain",
+        "expected_count": 42,
+        "found_count": 42,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "non_npz_files": [
+          "openspec_C.npy",
+          "openspec_Q.npy",
+          "openspec_Y.npy",
+          "rb2k_full6_C.npy",
+          "rb2k_full6_Q.npy",
+          "rb2k_full6_Y.npy",
+          "sprout_hard_C.npy",
+          "sprout_hard_Q.npy",
+          "sprout_hard_Y.npy",
+          "xrb_C.npy",
+          "xrb_Q.npy",
+          "xrb_Y.npy"
+        ],
+        "strict_no_other_files": false,
+        "complete_and_clean": true
+      },
+      "ablation_folds": {
+        "B_shift_ent": {
+          "directory": "results/plain_ablation_2x2/B_shift_ent",
+          "expected_count": 42,
+          "found_count": 42,
+          "missing": [],
+          "extra": [],
+          "temp_files": [],
+          "non_npz_files": [],
+          "strict_no_other_files": true,
+          "complete_and_clean": true
+        },
+        "C_svd160": {
+          "directory": "results/plain_ablation_2x2/C_svd160",
+          "expected_count": 42,
+          "found_count": 42,
+          "missing": [],
+          "extra": [],
+          "temp_files": [],
+          "non_npz_files": [],
+          "strict_no_other_files": true,
+          "complete_and_clean": true
+        },
+        "D_shift_ent_svd160": {
+          "directory": "results/plain_ablation_2x2/D_shift_ent_svd160",
+          "expected_count": 42,
+          "found_count": 42,
+          "missing": [],
+          "extra": [],
+          "temp_files": [],
+          "non_npz_files": [],
+          "strict_no_other_files": true,
+          "complete_and_clean": true
+        }
+      },
+      "base_cells": {
+        "directory": "results/plain_swap/base",
+        "expected_count": 84,
+        "found_count": 84,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "non_npz_files": [
+          "replay_small.log",
+          "replay_xrb.log"
+        ],
+        "strict_no_other_files": false,
+        "complete_and_clean": true
+      },
+      "centered_cells": {
+        "directory": "results/plain_swap/centered",
+        "expected_count": 84,
+        "found_count": 84,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "non_npz_files": [
+          "replay.log",
+          "replay_small.log"
+        ],
+        "strict_no_other_files": false,
+        "complete_and_clean": true
+      }
+    },
+    "r1_fold_integrity_42": {
+      "n_folds_checked": 42,
+      "all_arrays_finite": true,
+      "code_hash_consistent": true,
+      "code_hash_values": [
+        "b99459fd4744733691c203f7dd6e8949c5b68f45e2bdd79af450f69ad3a579c3"
+      ],
+      "code_hash_matches_tune_moer_features_py": true,
+      "expected_tune_moer_features_py_sha256": "b99459fd4744733691c203f7dd6e8949c5b68f45e2bdd79af450f69ad3a579c3",
+      "tr_te_disjoint_all": true,
+      "tr_te_unique_all": true,
+      "tune_train_strictly_inside_tr_all": true,
+      "tune_val_strictly_inside_tr_all": true,
+      "tune_train_and_tune_val_mutually_disjoint_all": true,
+      "tune_train_disjoint_from_te_all": true,
+      "tune_val_disjoint_from_te_all": true,
+      "tune_sets_nonempty_and_unique_all": true,
+      "tune_size_rule_exact_all": true,
+      "grid_complete_18_all": true,
+      "selected_matches_grid_argmax_all": true,
+      "split_concat_te_unique_all": true
+    },
+    "parity_vs_plain_swap_plain_42": {
+      "tr_exact_equal_all": true,
+      "te_exact_equal_all": true,
+      "Y_exact_equal_all": true,
+      "C_exact_equal_all": true,
+      "C_const_exact_equal_all": true,
+      "C_const_max_abs_diff": 0.0,
+      "names_exact_equal_all": true
+    },
+    "alignment_84_cells_all_7_conditions": {
+      "n_cells_checked": 84,
+      "all_aligned": true,
+      "cost_hat_max_abs_diff": 0.0,
+      "cost_hat_tol": 1e-12,
+      "raw_vs_rounded_exact_all": true,
+      "ablation_2x2_json_parity_mismatches": []
+    },
+    "published_reference_checks": {
+      "expert_mapping_vs_release_parity": {
+        "pub10_matches_release": true,
+        "pub2_matches_release": true
+      },
+      "occam_cascade_macro_crosscheck": {
+        "Step1_TF_Emb4B_T1": {
+          "reported_cascade_macro": {
+            "ver_auc": 64.46,
+            "aiq_bs": 71.93,
+            "id_aiq_bs": 74.26,
+            "ood_aiq_bs": 68.83,
+            "acc_at_bs_cost": 74.79,
+            "max_acc": 74.79,
+            "sav95_mean": 59.3,
+            "sav95_n": 7,
+            "ge_bs_n": 3,
+            "calls_at_bs": 1.0
+          },
+          "recomputed_from_per_split_2dp": {
+            "aiq_bs": 71.93,
+            "id_aiq_bs": 74.26,
+            "ood_aiq_bs": 68.83,
+            "acc_at_bs_cost": 74.79,
+            "save_95bs_mean": 59.29
+          },
+          "aiq_matches_exact_2dp": true,
+          "sbs_matches_exact_2dp": true
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "reported_cascade_macro": {
+            "ver_auc": 67.12,
+            "aiq_bs": 73.06,
+            "id_aiq_bs": 75.03,
+            "ood_aiq_bs": 70.43,
+            "acc_at_bs_cost": 75.59,
+            "max_acc": 75.59,
+            "sav95_mean": 69.1,
+            "sav95_n": 7,
+            "ge_bs_n": 4,
+            "calls_at_bs": 1.0
+          },
+          "recomputed_from_per_split_2dp": {
+            "aiq_bs": 73.06,
+            "id_aiq_bs": 75.03,
+            "ood_aiq_bs": 70.43,
+            "acc_at_bs_cost": 75.59,
+            "save_95bs_mean": 69.06
+          },
+          "aiq_matches_exact_2dp": true,
+          "sbs_matches_exact_2dp": true
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "reported_cascade_macro": {
+            "ver_auc": 67.94,
+            "aiq_bs": 73.22,
+            "id_aiq_bs": 75.1,
+            "ood_aiq_bs": 70.71,
+            "acc_at_bs_cost": 75.75,
+            "max_acc": 75.75,
+            "sav95_mean": 71.6,
+            "sav95_n": 7,
+            "ge_bs_n": 4,
+            "calls_at_bs": 1.0
+          },
+          "recomputed_from_per_split_2dp": {
+            "aiq_bs": 73.22,
+            "id_aiq_bs": 75.1,
+            "ood_aiq_bs": 70.71,
+            "acc_at_bs_cost": 75.75,
+            "save_95bs_mean": 71.56
+          },
+          "aiq_matches_exact_2dp": true,
+          "sbs_matches_exact_2dp": true
+        }
+      }
+    }
+  },
+  "r1_headline": {
+    "overall_12x7": {
+      "n_cells": 84,
+      "aiq_bs": 70.25869,
+      "acc_at_bs_cost": 74.504524,
+      "max_acc": 74.424643,
+      "save_95bs_mean": 47.50519,
+      "save_95bs_valid_n": 79,
+      "delta_aiq_vs_replay_base": 0.686905,
+      "delta_aiq_vs_published_base": 0.68619,
+      "delta_aiq_vs_centered_emb": 0.598929,
+      "delta_aiq_vs_A_plain": 0.082738,
+      "delta_aiq_vs_B_shift_ent": 0.130833,
+      "delta_aiq_vs_C_svd160": 0.050476,
+      "delta_aiq_vs_D_shift_ent_svd160": 0.177857,
+      "delta_sbs_vs_replay_base": -0.057143,
+      "delta_sbs_vs_published_base": -0.057143,
+      "delta_sbs_vs_centered_emb": -0.049881,
+      "delta_sbs_vs_A_plain": 0.046548,
+      "delta_sbs_vs_C_svd160": -0.050833
+    },
+    "id_12x4": {
+      "n_cells": 48,
+      "aiq_bs": 72.564375,
+      "acc_at_bs_cost": 75.9325,
+      "max_acc": 75.871042,
+      "save_95bs_mean": 58.55617,
+      "save_95bs_valid_n": 47,
+      "delta_aiq_vs_replay_base": 0.486875,
+      "delta_aiq_vs_published_base": 0.485833,
+      "delta_aiq_vs_centered_emb": 0.195208,
+      "delta_aiq_vs_A_plain": -0.135208,
+      "delta_aiq_vs_B_shift_ent": 0.023958,
+      "delta_aiq_vs_C_svd160": -0.10375,
+      "delta_aiq_vs_D_shift_ent_svd160": -0.024167,
+      "delta_sbs_vs_replay_base": -0.050208,
+      "delta_sbs_vs_published_base": -0.049792,
+      "delta_sbs_vs_centered_emb": -0.002083,
+      "delta_sbs_vs_A_plain": 0.055208,
+      "delta_sbs_vs_C_svd160": -0.039792
+    },
+    "ood_12x3": {
+      "n_cells": 36,
+      "aiq_bs": 67.184444,
+      "acc_at_bs_cost": 72.600556,
+      "max_acc": 72.496111,
+      "save_95bs_mean": 31.274062,
+      "save_95bs_valid_n": 32,
+      "delta_aiq_vs_replay_base": 0.953611,
+      "delta_aiq_vs_published_base": 0.953333,
+      "delta_aiq_vs_centered_emb": 1.137222,
+      "delta_aiq_vs_A_plain": 0.373333,
+      "delta_aiq_vs_B_shift_ent": 0.273333,
+      "delta_aiq_vs_C_svd160": 0.256111,
+      "delta_aiq_vs_D_shift_ent_svd160": 0.447222,
+      "delta_sbs_vs_replay_base": -0.066389,
+      "delta_sbs_vs_published_base": -0.066944,
+      "delta_sbs_vs_centered_emb": -0.113611,
+      "delta_sbs_vs_A_plain": 0.035,
+      "delta_sbs_vs_C_svd160": -0.065556
+    }
+  },
+  "unified_comparison_table": [
+    {
+      "method_key": "published_base",
+      "label": "Published Base (Emb-4B)",
+      "tier": "Baseline (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "standard_router_train_only",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 69.5725,
+      "aiq_id": 72.078542,
+      "aiq_ood": 66.231111,
+      "score_at_bs_all": 74.561667,
+      "score_at_bs_id": 75.982292,
+      "score_at_bs_ood": 72.6675,
+      "max_acc_all": 74.480357,
+      "max_acc_id": 75.874375,
+      "max_acc_ood": 72.621667,
+      "save_95bs_mean": 40.90012,
+      "save_95bs_valid_n": 83,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.000714,
+      "delta_aiq_vs_published_base": 0.0,
+      "delta_aiq_vs_centered_emb": -0.087262,
+      "delta_aiq_vs_A_plain": -0.603452,
+      "delta_aiq_vs_C_svd160": -0.635714,
+      "delta_sbs_vs_replay_base": 0.0,
+      "delta_sbs_vs_C_svd160": 0.00631,
+      "rtr12_wlt_vs_replay_base": "1/0/11",
+      "rtr12_wlt_vs_published_base": "0/0/12",
+      "cell84_wlt_vs_replay_base_2dp": "2/1/81",
+      "cell84_wlt_vs_published_base_2dp": "0/0/84"
+    },
+    {
+      "method_key": "replay_base",
+      "label": "Replay Base (Emb-4B)",
+      "tier": "Baseline (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "standard_router_train_only",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 69.571786,
+      "aiq_id": 72.0775,
+      "aiq_ood": 66.230833,
+      "score_at_bs_all": 74.561667,
+      "score_at_bs_id": 75.982708,
+      "score_at_bs_ood": 72.666944,
+      "max_acc_all": 74.480119,
+      "max_acc_id": 75.874375,
+      "max_acc_ood": 72.621111,
+      "save_95bs_mean": 40.900602,
+      "save_95bs_valid_n": 83,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.0,
+      "delta_aiq_vs_published_base": -0.000714,
+      "delta_aiq_vs_centered_emb": -0.087976,
+      "delta_aiq_vs_A_plain": -0.604167,
+      "delta_aiq_vs_C_svd160": -0.636429,
+      "delta_sbs_vs_replay_base": 0.0,
+      "delta_sbs_vs_C_svd160": 0.00631,
+      "rtr12_wlt_vs_replay_base": "0/0/12",
+      "rtr12_wlt_vs_published_base": "0/1/11",
+      "cell84_wlt_vs_replay_base_2dp": "0/0/84",
+      "cell84_wlt_vs_published_base_2dp": "1/2/81"
+    },
+    {
+      "method_key": "centered_emb",
+      "label": "Centered Emb-4B",
+      "tier": "Baseline (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "label_free_feature_transform",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 69.659762,
+      "aiq_id": 72.369167,
+      "aiq_ood": 66.047222,
+      "score_at_bs_all": 74.554405,
+      "score_at_bs_id": 75.934583,
+      "score_at_bs_ood": 72.714167,
+      "max_acc_all": 74.452262,
+      "max_acc_id": 75.837917,
+      "max_acc_ood": 72.604722,
+      "save_95bs_mean": 42.022317,
+      "save_95bs_valid_n": 82,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.087976,
+      "delta_aiq_vs_published_base": 0.087262,
+      "delta_aiq_vs_centered_emb": 0.0,
+      "delta_aiq_vs_A_plain": -0.51619,
+      "delta_aiq_vs_C_svd160": -0.548452,
+      "delta_sbs_vs_replay_base": -0.007262,
+      "delta_sbs_vs_C_svd160": -0.000952,
+      "rtr12_wlt_vs_replay_base": "8/4/0",
+      "rtr12_wlt_vs_published_base": "8/4/0",
+      "cell84_wlt_vs_replay_base_2dp": "36/48/0",
+      "cell84_wlt_vs_published_base_2dp": "36/48/0"
+    },
+    {
+      "method_key": "A_plain",
+      "label": "A_plain (MoE Last-24L Plain 6144d)",
+      "tier": "Pure Feature Swap (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "label_free_feature_transform",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 70.175952,
+      "aiq_id": 72.699583,
+      "aiq_ood": 66.811111,
+      "score_at_bs_all": 74.457976,
+      "score_at_bs_id": 75.877292,
+      "score_at_bs_ood": 72.565556,
+      "max_acc_all": 74.39369,
+      "max_acc_id": 75.806458,
+      "max_acc_ood": 72.51,
+      "save_95bs_mean": 47.646234,
+      "save_95bs_valid_n": 77,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.604167,
+      "delta_aiq_vs_published_base": 0.603452,
+      "delta_aiq_vs_centered_emb": 0.51619,
+      "delta_aiq_vs_A_plain": 0.0,
+      "delta_aiq_vs_C_svd160": -0.032262,
+      "delta_sbs_vs_replay_base": -0.10369,
+      "delta_sbs_vs_C_svd160": -0.097381,
+      "rtr12_wlt_vs_replay_base": "11/1/0",
+      "rtr12_wlt_vs_published_base": "11/1/0",
+      "cell84_wlt_vs_replay_base_2dp": "58/26/0",
+      "cell84_wlt_vs_published_base_2dp": "58/26/0"
+    },
+    {
+      "method_key": "B_shift_ent",
+      "label": "B_shift_ent (MoE Plain+Shift+Ent 9384d)",
+      "tier": "Pure Feature Swap (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "label_free_feature_transform",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 70.127857,
+      "aiq_id": 72.540417,
+      "aiq_ood": 66.911111,
+      "score_at_bs_all": 74.538452,
+      "score_at_bs_id": 75.965625,
+      "score_at_bs_ood": 72.635556,
+      "max_acc_all": 74.452143,
+      "max_acc_id": 75.887083,
+      "max_acc_ood": 72.538889,
+      "save_95bs_mean": 46.645488,
+      "save_95bs_valid_n": 82,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.556071,
+      "delta_aiq_vs_published_base": 0.555357,
+      "delta_aiq_vs_centered_emb": 0.468095,
+      "delta_aiq_vs_A_plain": -0.048095,
+      "delta_aiq_vs_C_svd160": -0.080357,
+      "delta_sbs_vs_replay_base": -0.023214,
+      "delta_sbs_vs_C_svd160": -0.016905,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "58/26/0",
+      "cell84_wlt_vs_published_base_2dp": "58/26/0"
+    },
+    {
+      "method_key": "C_svd160",
+      "label": "C_svd160 (MoE Plain+SVD160)",
+      "tier": "Pure Feature Swap (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "label_free_feature_transform",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 70.208214,
+      "aiq_id": 72.668125,
+      "aiq_ood": 66.928333,
+      "score_at_bs_all": 74.555357,
+      "score_at_bs_id": 75.972292,
+      "score_at_bs_ood": 72.666111,
+      "max_acc_all": 74.50631,
+      "max_acc_id": 75.924792,
+      "max_acc_ood": 72.615,
+      "save_95bs_mean": 46.819375,
+      "save_95bs_valid_n": 80,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.636429,
+      "delta_aiq_vs_published_base": 0.635714,
+      "delta_aiq_vs_centered_emb": 0.548452,
+      "delta_aiq_vs_A_plain": 0.032262,
+      "delta_aiq_vs_C_svd160": 0.0,
+      "delta_sbs_vs_replay_base": -0.00631,
+      "delta_sbs_vs_C_svd160": 0.0,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "59/25/0",
+      "cell84_wlt_vs_published_base_2dp": "59/25/0"
+    },
+    {
+      "method_key": "D_shift_ent_svd160",
+      "label": "D_shift_ent_svd160 (ShiftEnt+SVD160)",
+      "tier": "Pure Feature Swap (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "label_free_feature_transform",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 70.080833,
+      "aiq_id": 72.588542,
+      "aiq_ood": 66.737222,
+      "score_at_bs_all": 74.5425,
+      "score_at_bs_id": 76.088333,
+      "score_at_bs_ood": 72.481389,
+      "max_acc_all": 74.468095,
+      "max_acc_id": 76.022917,
+      "max_acc_ood": 72.395,
+      "save_95bs_mean": 47.048049,
+      "save_95bs_valid_n": 82,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.509048,
+      "delta_aiq_vs_published_base": 0.508333,
+      "delta_aiq_vs_centered_emb": 0.421071,
+      "delta_aiq_vs_A_plain": -0.095119,
+      "delta_aiq_vs_C_svd160": -0.127381,
+      "delta_sbs_vs_replay_base": -0.019167,
+      "delta_sbs_vs_C_svd160": -0.012857,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "57/27/0",
+      "cell84_wlt_vs_published_base_2dp": "57/27/0"
+    },
+    {
+      "method_key": "R1_Tuned_Feat",
+      "label": "R1_Tuned_Feat (Proxy kNN+Ridge Feat/Rank)",
+      "tier": "Round 1 Proxy Feature Selection (ConstC)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "supervised_train_only_proxy_selection (NOT label-free)",
+      "cost_model": "C_const",
+      "n_units": 84,
+      "aiq_all": 70.25869,
+      "aiq_id": 72.564375,
+      "aiq_ood": 67.184444,
+      "score_at_bs_all": 74.504524,
+      "score_at_bs_id": 75.9325,
+      "score_at_bs_ood": 72.600556,
+      "max_acc_all": 74.424643,
+      "max_acc_id": 75.871042,
+      "max_acc_ood": 72.496111,
+      "save_95bs_mean": 47.50519,
+      "save_95bs_valid_n": 79,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 0.686905,
+      "delta_aiq_vs_published_base": 0.68619,
+      "delta_aiq_vs_centered_emb": 0.598929,
+      "delta_aiq_vs_A_plain": 0.082738,
+      "delta_aiq_vs_C_svd160": 0.050476,
+      "delta_sbs_vs_replay_base": -0.057143,
+      "delta_sbs_vs_C_svd160": -0.050833,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "56/27/1",
+      "cell84_wlt_vs_published_base_2dp": "56/27/1"
+    },
+    {
+      "method_key": "ctrl_emb_jenc",
+      "label": "Table7 Ctrl-EmbPredC-Jensen",
+      "tier": "Published Plug-In Ref (Table 7)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "supervised_cost_head_jensen",
+      "cost_model": "Emb4B_Jensen_Cost",
+      "n_units": 84,
+      "aiq_all": 71.1375,
+      "aiq_id": 73.083958,
+      "aiq_ood": 68.542222,
+      "score_at_bs_all": 74.575714,
+      "score_at_bs_id": 76.007917,
+      "score_at_bs_ood": 72.666111,
+      "max_acc_all": 74.480357,
+      "max_acc_id": 75.874375,
+      "max_acc_ood": 72.621667,
+      "save_95bs_mean": 52.639398,
+      "save_95bs_valid_n": 83,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 1.565714,
+      "delta_aiq_vs_published_base": 1.565,
+      "delta_aiq_vs_centered_emb": 1.477738,
+      "delta_aiq_vs_A_plain": 0.961548,
+      "delta_aiq_vs_C_svd160": 0.929286,
+      "delta_sbs_vs_replay_base": 0.014048,
+      "delta_sbs_vs_C_svd160": 0.020357,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "68/16/0",
+      "cell84_wlt_vs_published_base_2dp": "68/16/0"
+    },
+    {
+      "method_key": "plugin_m1_v3_0emb",
+      "label": "Table7 M1 CapMap-v3 (0-Emb)",
+      "tier": "Published Plug-In Ref (Table 7)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "supervised_capmap_v3_soup",
+      "cost_model": "MoE_Jensen_Cost",
+      "n_units": 84,
+      "aiq_all": 71.794643,
+      "aiq_id": 73.687917,
+      "aiq_ood": 69.270278,
+      "score_at_bs_all": 74.810952,
+      "score_at_bs_id": 76.09625,
+      "score_at_bs_ood": 73.097222,
+      "max_acc_all": 74.76881,
+      "max_acc_id": 76.046458,
+      "max_acc_ood": 73.065278,
+      "save_95bs_mean": 58.617805,
+      "save_95bs_valid_n": 82,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 2.222857,
+      "delta_aiq_vs_published_base": 2.222143,
+      "delta_aiq_vs_centered_emb": 2.134881,
+      "delta_aiq_vs_A_plain": 1.61869,
+      "delta_aiq_vs_C_svd160": 1.586429,
+      "delta_sbs_vs_replay_base": 0.249286,
+      "delta_sbs_vs_C_svd160": 0.255595,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "71/13/0",
+      "cell84_wlt_vs_published_base_2dp": "71/13/0"
+    },
+    {
+      "method_key": "plugin_m2_v3_1moe",
+      "label": "Table7 M2 CapMap-v3 (1-MoE + Base)",
+      "tier": "Published Plug-In Ref (Table 7)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "supervised_capmap_v3_soup",
+      "cost_model": "MoE_Jensen_Cost",
+      "n_units": 84,
+      "aiq_all": 72.859048,
+      "aiq_id": 75.022708,
+      "aiq_ood": 69.974167,
+      "score_at_bs_all": 75.280714,
+      "score_at_bs_id": 77.027917,
+      "score_at_bs_ood": 72.951111,
+      "max_acc_all": 75.256548,
+      "max_acc_id": 76.996667,
+      "max_acc_ood": 72.936389,
+      "save_95bs_mean": 67.706667,
+      "save_95bs_valid_n": 84,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 3.287262,
+      "delta_aiq_vs_published_base": 3.286548,
+      "delta_aiq_vs_centered_emb": 3.199286,
+      "delta_aiq_vs_A_plain": 2.683095,
+      "delta_aiq_vs_C_svd160": 2.650833,
+      "delta_sbs_vs_replay_base": 0.719048,
+      "delta_sbs_vs_C_svd160": 0.725357,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "79/5/0",
+      "cell84_wlt_vs_published_base_2dp": "79/5/0"
+    },
+    {
+      "method_key": "plugin_m2_v3_dualmoe",
+      "label": "Table7 M2 CapMap-v3 (Dual-MoE + Base)",
+      "tier": "Published Plug-In Ref (Table 7)",
+      "eval_granularity": "12_routers_x_7_splits (84 cells)",
+      "supervision": "supervised_capmap_v3_soup",
+      "cost_model": "DualMoE_Jensen_Cost",
+      "n_units": 84,
+      "aiq_all": 72.978929,
+      "aiq_id": 75.190625,
+      "aiq_ood": 70.03,
+      "score_at_bs_all": 75.461667,
+      "score_at_bs_id": 77.251667,
+      "score_at_bs_ood": 73.075,
+      "max_acc_all": 75.39869,
+      "max_acc_id": 77.170625,
+      "max_acc_ood": 73.036111,
+      "save_95bs_mean": 67.312143,
+      "save_95bs_valid_n": 84,
+      "save_95bs_total_n": 84,
+      "delta_aiq_vs_replay_base": 3.407143,
+      "delta_aiq_vs_published_base": 3.406429,
+      "delta_aiq_vs_centered_emb": 3.319167,
+      "delta_aiq_vs_A_plain": 2.802976,
+      "delta_aiq_vs_C_svd160": 2.770714,
+      "delta_sbs_vs_replay_base": 0.9,
+      "delta_sbs_vs_C_svd160": 0.90631,
+      "rtr12_wlt_vs_replay_base": "12/0/0",
+      "rtr12_wlt_vs_published_base": "12/0/0",
+      "cell84_wlt_vs_replay_base_2dp": "78/6/0",
+      "cell84_wlt_vs_published_base_2dp": "78/6/0"
+    },
+    {
+      "method_key": "Emb4B_RBF_JenC",
+      "label": "Standalone Emb4B_RBF_JenC",
+      "tier": "Standalone 7-Split Ref (CapMap-v3)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "supervised_rbf_jenc",
+      "cost_model": "Emb4B_Jensen_Cost",
+      "n_units": 7,
+      "aiq_all": 72.33,
+      "aiq_id": 74.6925,
+      "aiq_ood": 69.18,
+      "score_at_bs_all": 75.051429,
+      "score_at_bs_id": 76.86,
+      "score_at_bs_ood": 72.64,
+      "max_acc_all": 74.952857,
+      "max_acc_id": 76.715,
+      "max_acc_ood": 72.603333,
+      "save_95bs_mean": 62.267143,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 2.758214,
+      "delta_aiq_vs_published_base": 2.7575,
+      "delta_aiq_vs_centered_emb": 2.670238,
+      "delta_aiq_vs_A_plain": 2.154048,
+      "delta_aiq_vs_C_svd160": 2.121786,
+      "delta_sbs_vs_replay_base": 0.489762,
+      "delta_sbs_vs_C_svd160": 0.496072,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "CapMap_MoER_v3_1MoE",
+      "label": "Standalone CapMap_MoER_v3_1MoE",
+      "tier": "Standalone 7-Split Ref (CapMap-v3)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "supervised_capmap_v3_soup",
+      "cost_model": "MoE_Jensen_Cost",
+      "n_units": 7,
+      "aiq_all": 72.661429,
+      "aiq_id": 74.8525,
+      "aiq_ood": 69.74,
+      "score_at_bs_all": 75.012857,
+      "score_at_bs_id": 76.8225,
+      "score_at_bs_ood": 72.6,
+      "max_acc_all": 75.002857,
+      "max_acc_id": 76.8075,
+      "max_acc_ood": 72.596667,
+      "save_95bs_mean": 66.298571,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 3.089643,
+      "delta_aiq_vs_published_base": 3.088929,
+      "delta_aiq_vs_centered_emb": 3.001667,
+      "delta_aiq_vs_A_plain": 2.485477,
+      "delta_aiq_vs_C_svd160": 2.453215,
+      "delta_sbs_vs_replay_base": 0.45119,
+      "delta_sbs_vs_C_svd160": 0.4575,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "CapMap_MoER_v3_DualMoE",
+      "label": "Standalone CapMap_MoER_v3_DualMoE",
+      "tier": "Standalone 7-Split Ref (CapMap-v3)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "supervised_capmap_v3_soup",
+      "cost_model": "DualMoE_Jensen_Cost",
+      "n_units": 7,
+      "aiq_all": 72.868571,
+      "aiq_id": 75.0925,
+      "aiq_ood": 69.903333,
+      "score_at_bs_all": 75.38,
+      "score_at_bs_id": 77.17,
+      "score_at_bs_ood": 72.993333,
+      "max_acc_all": 75.338571,
+      "max_acc_id": 77.14,
+      "max_acc_ood": 72.936667,
+      "save_95bs_mean": 66.421429,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 3.296785,
+      "delta_aiq_vs_published_base": 3.296071,
+      "delta_aiq_vs_centered_emb": 3.208809,
+      "delta_aiq_vs_A_plain": 2.692619,
+      "delta_aiq_vs_C_svd160": 2.660357,
+      "delta_sbs_vs_replay_base": 0.818333,
+      "delta_sbs_vs_C_svd160": 0.824643,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "SameFwd_Dense_k4",
+      "label": "Standalone SameFwd_Dense_k4 (Upper-Ref)",
+      "tier": "Standalone 7-Split Ref (CapMap-v3)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "supervised_capmap_v3_dense",
+      "cost_model": "Dense_Jensen_Cost",
+      "n_units": 7,
+      "aiq_all": 73.414286,
+      "aiq_id": 75.3925,
+      "aiq_ood": 70.776667,
+      "score_at_bs_all": 75.34,
+      "score_at_bs_id": 77.325,
+      "score_at_bs_ood": 72.693333,
+      "max_acc_all": 75.314286,
+      "max_acc_id": 77.3,
+      "max_acc_ood": 72.666667,
+      "save_95bs_mean": 75.162857,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 3.8425,
+      "delta_aiq_vs_published_base": 3.841786,
+      "delta_aiq_vs_centered_emb": 3.754524,
+      "delta_aiq_vs_A_plain": 3.238334,
+      "delta_aiq_vs_C_svd160": 3.206072,
+      "delta_sbs_vs_replay_base": 0.778333,
+      "delta_sbs_vs_C_svd160": 0.784643,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "Step1_TF_Emb4B_T1",
+      "label": "Occam Step1_TF_Emb4B_T1 (Pure NW)",
+      "tier": "Standalone 7-Split Ref (Occam Step 1)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "training_free_nw_memory (fixed tau=0.08)",
+      "cost_model": "NW_Emb4B_Cost",
+      "n_units": 7,
+      "aiq_all": 71.932857,
+      "aiq_id": 74.2575,
+      "aiq_ood": 68.833333,
+      "score_at_bs_all": 74.79,
+      "score_at_bs_id": 76.4275,
+      "score_at_bs_ood": 72.606667,
+      "max_acc_all": 74.79,
+      "max_acc_id": 76.4275,
+      "max_acc_ood": 72.606667,
+      "save_95bs_mean": 59.294286,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 2.361071,
+      "delta_aiq_vs_published_base": 2.360357,
+      "delta_aiq_vs_centered_emb": 2.273095,
+      "delta_aiq_vs_A_plain": 1.756905,
+      "delta_aiq_vs_C_svd160": 1.724643,
+      "delta_sbs_vs_replay_base": 0.228333,
+      "delta_sbs_vs_C_svd160": 0.234643,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "Step1_TF_MoE_Plain_T1",
+      "label": "Occam Step1_TF_MoE_Plain_T1 (Pure NW)",
+      "tier": "Standalone 7-Split Ref (Occam Step 1)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "training_free_nw_memory (fixed tau=0.08)",
+      "cost_model": "NW_MoE_Plain_Cost",
+      "n_units": 7,
+      "aiq_all": 73.058571,
+      "aiq_id": 75.03,
+      "aiq_ood": 70.43,
+      "score_at_bs_all": 75.592857,
+      "score_at_bs_id": 77.0425,
+      "score_at_bs_ood": 73.66,
+      "max_acc_all": 75.592857,
+      "max_acc_id": 77.0425,
+      "max_acc_ood": 73.66,
+      "save_95bs_mean": 69.061429,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 3.486785,
+      "delta_aiq_vs_published_base": 3.486071,
+      "delta_aiq_vs_centered_emb": 3.398809,
+      "delta_aiq_vs_A_plain": 2.882619,
+      "delta_aiq_vs_C_svd160": 2.850357,
+      "delta_sbs_vs_replay_base": 1.03119,
+      "delta_sbs_vs_C_svd160": 1.0375,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    },
+    {
+      "method_key": "Step1_TF_MoE_IDF80_T1",
+      "label": "Occam Step1_TF_MoE_IDF80_T1 (Pure NW)",
+      "tier": "Standalone 7-Split Ref (Occam Step 1)",
+      "eval_granularity": "standalone_7_splits",
+      "supervision": "training_free_nw_memory (fixed tau=0.08)",
+      "cost_model": "NW_MoE_IDF80_Cost",
+      "n_units": 7,
+      "aiq_all": 73.218571,
+      "aiq_id": 75.1025,
+      "aiq_ood": 70.706667,
+      "score_at_bs_all": 75.748571,
+      "score_at_bs_id": 77.0575,
+      "score_at_bs_ood": 74.003333,
+      "max_acc_all": 75.748571,
+      "max_acc_id": 77.0575,
+      "max_acc_ood": 74.003333,
+      "save_95bs_mean": 71.564286,
+      "save_95bs_valid_n": 7,
+      "save_95bs_total_n": 7,
+      "delta_aiq_vs_replay_base": 3.646785,
+      "delta_aiq_vs_published_base": 3.646071,
+      "delta_aiq_vs_centered_emb": 3.558809,
+      "delta_aiq_vs_A_plain": 3.042619,
+      "delta_aiq_vs_C_svd160": 3.010357,
+      "delta_sbs_vs_replay_base": 1.186904,
+      "delta_sbs_vs_C_svd160": 1.193214,
+      "rtr12_wlt_vs_replay_base": null,
+      "rtr12_wlt_vs_published_base": null,
+      "cell84_wlt_vs_replay_base_2dp": null,
+      "cell84_wlt_vs_published_base_2dp": null
+    }
+  ],
+  "router_level_12_wlt_aiq_2dp": {
+    "vs_replay_base": {
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "12/0/0",
+      "hits_12_of_12": true,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [],
+      "tied_routers": [],
+      "losing_details": [],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.358571,
+          "mean_delta": 0.925714
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.534286,
+          "mean_delta": 0.82
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 69.64,
+          "mean_delta": 0.111429
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 68.948571,
+          "mean_delta": 0.595714
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 68.577143,
+          "mean_delta": 1.082857
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 69.932857,
+          "mean_delta": 0.911429
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 69.51,
+          "mean_delta": 0.697143
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 69.362857,
+          "mean_delta": 0.465714
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 69.468571,
+          "mean_delta": 1.355714
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 68.831429,
+          "mean_delta": 0.262857
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 70.318571,
+          "mean_delta": 0.894286
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.378571,
+          "mean_delta": 0.12
+        }
+      ]
+    },
+    "vs_published_base": {
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "12/0/0",
+      "hits_12_of_12": true,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [],
+      "tied_routers": [],
+      "losing_details": [],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.358571,
+          "mean_delta": 0.925714
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.534286,
+          "mean_delta": 0.82
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 69.64,
+          "mean_delta": 0.111429
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 68.948571,
+          "mean_delta": 0.595714
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 68.577143,
+          "mean_delta": 1.082857
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 69.932857,
+          "mean_delta": 0.911429
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 69.51,
+          "mean_delta": 0.697143
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 69.362857,
+          "mean_delta": 0.465714
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 69.477143,
+          "mean_delta": 1.347143
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 68.831429,
+          "mean_delta": 0.262857
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 70.318571,
+          "mean_delta": 0.894286
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.378571,
+          "mean_delta": 0.12
+        }
+      ]
+    },
+    "vs_centered_emb": {
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "12/0/0",
+      "hits_12_of_12": true,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [],
+      "tied_routers": [],
+      "losing_details": [],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.817143,
+          "mean_delta": 0.467143
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.364286,
+          "mean_delta": 0.99
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 69.737143,
+          "mean_delta": 0.014286
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 68.782857,
+          "mean_delta": 0.761429
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 68.615714,
+          "mean_delta": 1.044286
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 69.978571,
+          "mean_delta": 0.865714
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 69.64,
+          "mean_delta": 0.567143
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 69.758571,
+          "mean_delta": 0.07
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 69.454286,
+          "mean_delta": 1.37
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 69.007143,
+          "mean_delta": 0.087143
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 70.467143,
+          "mean_delta": 0.745714
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.294286,
+          "mean_delta": 0.204286
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 8,
+      "losses": 4,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "8/4/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)"
+      ],
+      "losing_routers": [
+        "IRT-Router (ACL'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 70.898571,
+          "mean_delta": -0.054286
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 71.154286,
+          "mean_delta": -0.33
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 70.058571,
+          "mean_delta": -0.964286
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.604286,
+          "mean_delta": -0.105714
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.605714,
+          "mean_delta": 0.678571
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.7,
+          "mean_delta": 0.654286
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 69.58,
+          "mean_delta": 0.171429
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 69.384286,
+          "mean_delta": 0.16
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 69.46,
+          "mean_delta": 0.2
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 70.001429,
+          "mean_delta": 0.205714
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 69.641429,
+          "mean_delta": 0.187143
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 71.022857,
+          "mean_delta": 0.19
+        }
+      ]
+    },
+    "vs_B_shift_ent": {
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "9/3/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "RouterBench MLP"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 70.37,
+          "mean_delta": -0.618571
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 70.718571,
+          "mean_delta": -0.89
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 69.344286,
+          "mean_delta": -0.25
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.921429,
+          "mean_delta": 0.362857
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.717143,
+          "mean_delta": 0.637143
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 69.284286,
+          "mean_delta": 0.26
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 69.004286,
+          "mean_delta": 0.655714
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 70.53,
+          "mean_delta": 0.314286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 69.605714,
+          "mean_delta": 0.601429
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 70.364286,
+          "mean_delta": 0.46
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 71.207143,
+          "mean_delta": 0.005714
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.467143,
+          "mean_delta": 0.031429
+        }
+      ]
+    },
+    "vs_C_svd160": {
+      "wins": 7,
+      "losses": 5,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "7/5/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)"
+      ],
+      "losing_routers": [
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 70.962857,
+          "mean_delta": -0.118571
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 70.217143,
+          "mean_delta": -0.01
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 71.231429,
+          "mean_delta": -0.407143
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 69.907143,
+          "mean_delta": -0.812857
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.544286,
+          "mean_delta": -0.045714
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.822857,
+          "mean_delta": 0.461429
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.8,
+          "mean_delta": 0.554286
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 69.708571,
+          "mean_delta": 0.042857
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 69.464286,
+          "mean_delta": 0.08
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 69.182857,
+          "mean_delta": 0.477143
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 69.61,
+          "mean_delta": 0.218571
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 71.047143,
+          "mean_delta": 0.165714
+        }
+      ]
+    },
+    "vs_D_shift_ent_svd160": {
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "9/3/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "RouterBench MLP"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.751429,
+          "mean_b": 70.394286,
+          "mean_delta": -0.642857
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.828571,
+          "mean_b": 70.62,
+          "mean_delta": -0.791429
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.094286,
+          "mean_b": 69.315714,
+          "mean_delta": -0.221429
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.284286,
+          "mean_b": 69.905714,
+          "mean_delta": 0.378571
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.354286,
+          "mean_b": 69.592857,
+          "mean_delta": 0.761429
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.544286,
+          "mean_b": 69.201429,
+          "mean_delta": 0.342857
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.66,
+          "mean_b": 68.738571,
+          "mean_delta": 0.921429
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.844286,
+          "mean_b": 70.56,
+          "mean_delta": 0.284286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.207143,
+          "mean_b": 69.678571,
+          "mean_delta": 0.528571
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.824286,
+          "mean_b": 70.427143,
+          "mean_delta": 0.397143
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.212857,
+          "mean_b": 71.101429,
+          "mean_delta": 0.111429
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.498571,
+          "mean_b": 71.434286,
+          "mean_delta": 0.064286
+        }
+      ]
+    }
+  },
+  "router_level_12_wlt_aiq_unrounded": {
+    "vs_replay_base": {
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "12/0/0",
+      "hits_12_of_12": true,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [],
+      "tied_routers": [],
+      "losing_details": [],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.3583546731,
+          "mean_delta": 0.9260784532
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.534603549,
+          "mean_delta": 0.8200869811
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 69.6380790195,
+          "mean_delta": 0.1140001811
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 68.9500106261,
+          "mean_delta": 0.5947297585
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 68.5771278298,
+          "mean_delta": 1.0820901569
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 69.9326386438,
+          "mean_delta": 0.9122555391
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 69.5074993294,
+          "mean_delta": 0.7006888255
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 69.3636778086,
+          "mean_delta": 0.4634016361
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 69.4671984246,
+          "mean_delta": 1.3592514347
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 68.8301762473,
+          "mean_delta": 0.2628417272
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 70.3188715996,
+          "mean_delta": 0.8945961823
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.378065103,
+          "mean_delta": 0.1215605718
+        }
+      ]
+    },
+    "vs_centered_emb": {
+      "wins": 12,
+      "losses": 0,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "12/0/0",
+      "hits_12_of_12": true,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [],
+      "tied_routers": [],
+      "losing_details": [],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.8161569708,
+          "mean_delta": 0.4682761555
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.3639320463,
+          "mean_delta": 0.9907584837
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 69.7362934752,
+          "mean_delta": 0.0157857253
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 68.7827138582,
+          "mean_delta": 0.7620265264
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 68.6153933266,
+          "mean_delta": 1.0438246601
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 69.9769408201,
+          "mean_delta": 0.8679533628
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 69.6398308126,
+          "mean_delta": 0.5683573423
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 69.7589733251,
+          "mean_delta": 0.0681061196
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 69.4536679756,
+          "mean_delta": 1.3727818837
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 69.0063404824,
+          "mean_delta": 0.0866774921
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 70.467894227,
+          "mean_delta": 0.745573555
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.2940255571,
+          "mean_delta": 0.2056001177
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 8,
+      "losses": 4,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "8/4/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)"
+      ],
+      "losing_routers": [
+        "IRT-Router (ACL'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 70.8970803151,
+          "mean_delta": -0.0521861322
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 71.1529322263,
+          "mean_delta": -0.326482367
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 70.0598146672,
+          "mean_delta": -0.9667966927
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.6037957547,
+          "mean_delta": -0.1041700799
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.6058275459,
+          "mean_delta": 0.6786055805
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.6980404922,
+          "mean_delta": 0.6566500378
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 69.579825527,
+          "mean_delta": 0.1722536735
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 69.3836883564,
+          "mean_delta": 0.1610520282
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 69.4610963757,
+          "mean_delta": 0.198121611
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 70.0021777418,
+          "mean_delta": 0.2060104131
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 69.639465236,
+          "mean_delta": 0.1876142087
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 71.0216163966,
+          "mean_delta": 0.1918513854
+        }
+      ]
+    },
+    "vs_B_shift_ent": {
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "9/3/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "RouterBench MLP"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 70.3689951647,
+          "mean_delta": -0.6169159641
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 70.7197956105,
+          "mean_delta": -0.8927161658
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 69.3427223188,
+          "mean_delta": -0.2497043443
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.9198759591,
+          "mean_delta": 0.3645571673
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.7164530995,
+          "mean_delta": 0.6382374305
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 69.283806762,
+          "mean_delta": 0.2609336225
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 69.0049146993,
+          "mean_delta": 0.6543032874
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 70.5274399077,
+          "mean_delta": 0.3174542752
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 69.6062588801,
+          "mean_delta": 0.6019292748
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 70.3648881048,
+          "mean_delta": 0.4615617545
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 71.2085099024,
+          "mean_delta": 0.0049578796
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.4675315236,
+          "mean_delta": 0.0320941512
+        }
+      ]
+    },
+    "vs_C_svd160": {
+      "wins": 7,
+      "losses": 5,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "7/5/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)"
+      ],
+      "losing_routers": [
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 70.9637100714,
+          "mean_delta": -0.1188158885
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 70.2180422961,
+          "mean_delta": -0.0098541412
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 71.2308363862,
+          "mean_delta": -0.4043865269
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 69.9047812429,
+          "mean_delta": -0.8117632684
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.5431215289,
+          "mean_delta": -0.0434958541
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.8224625616,
+          "mean_delta": 0.4619705648
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.8004856938,
+          "mean_delta": 0.5542048363
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 69.7076550685,
+          "mean_delta": 0.044424132
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 69.4628708511,
+          "mean_delta": 0.0818695334
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 69.1849204132,
+          "mean_delta": 0.4742975735
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 69.6093446206,
+          "mean_delta": 0.2177348241
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 71.0448054238,
+          "mean_delta": 0.1686623582
+        }
+      ]
+    },
+    "vs_D_shift_ent_svd160": {
+      "wins": 9,
+      "losses": 3,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "9/3/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "losing_routers": [
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "RouterBench MLP"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 69.7520792005,
+          "mean_b": 70.3932643371,
+          "mean_delta": -0.6411851366
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 69.8270794447,
+          "mean_b": 70.6215743273,
+          "mean_delta": -0.7944948826
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 69.0930179745,
+          "mean_b": 69.3161102815,
+          "mean_delta": -0.223092307
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 70.2844331263,
+          "mean_b": 69.9067191544,
+          "mean_delta": 0.377713972
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 70.3546905301,
+          "mean_b": 69.5931428592,
+          "mean_delta": 0.7615476709
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 69.5447403846,
+          "mean_b": 69.2033417747,
+          "mean_delta": 0.3413986099
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 69.6592179867,
+          "mean_b": 68.7396938259,
+          "mean_delta": 0.9195241608
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 70.8448941829,
+          "mean_b": 70.5627868116,
+          "mean_delta": 0.2821073713
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 70.2081881549,
+          "mean_b": 69.6779756914,
+          "mean_delta": 0.5302124635
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 70.8264498593,
+          "mean_b": 70.4284427165,
+          "mean_delta": 0.3980071428
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 71.2134677819,
+          "mean_b": 71.1016523457,
+          "mean_delta": 0.1118154362
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 71.4996256748,
+          "mean_b": 71.4355075488,
+          "mean_delta": 0.064118126
+        }
+      ]
+    }
+  },
+  "cell_level_84_wlt_aiq_2dp": {
+    "vs_replay_base": {
+      "wins": 56,
+      "losses": 27,
+      "ties": 1,
+      "total": 84,
+      "wlt_str": "56/27/1",
+      "exact_ties": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "a": 80.67,
+          "b": 80.67,
+          "a_raw": 80.6740816142,
+          "b_raw": 80.6687263957,
+          "delta_raw": 0.0053552185
+        }
+      ]
+    },
+    "vs_published_base": {
+      "wins": 56,
+      "losses": 27,
+      "ties": 1,
+      "total": 84,
+      "wlt_str": "56/27/1",
+      "exact_ties": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "a": 80.67,
+          "b": 80.67
+        }
+      ]
+    },
+    "vs_centered_emb": {
+      "wins": 58,
+      "losses": 25,
+      "ties": 1,
+      "total": 84,
+      "wlt_str": "58/25/1",
+      "exact_ties": [
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 71.25,
+          "b": 71.25,
+          "a_raw": 71.2495488073,
+          "b_raw": 71.2536883719,
+          "delta_raw": -0.0041395646
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 39,
+      "losses": 45,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "39/45/0",
+      "exact_ties": []
+    },
+    "vs_B_shift_ent": {
+      "wins": 44,
+      "losses": 40,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "44/40/0",
+      "exact_ties": []
+    },
+    "vs_C_svd160": {
+      "wins": 41,
+      "losses": 43,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "41/43/0",
+      "exact_ties": []
+    },
+    "vs_D_shift_ent_svd160": {
+      "wins": 43,
+      "losses": 40,
+      "ties": 1,
+      "total": 84,
+      "wlt_str": "43/40/1",
+      "exact_ties": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 80.64,
+          "b": 80.64,
+          "a_raw": 80.6396355279,
+          "b_raw": 80.6430183108,
+          "delta_raw": -0.0033827829
+        }
+      ]
+    }
+  },
+  "cell_level_84_wlt_aiq_unrounded": {
+    "vs_replay_base": {
+      "wins": 57,
+      "losses": 27,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "57/27/0"
+    },
+    "vs_centered_emb": {
+      "wins": 58,
+      "losses": 26,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "58/26/0"
+    },
+    "vs_A_plain": {
+      "wins": 39,
+      "losses": 45,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "39/45/0"
+    },
+    "vs_B_shift_ent": {
+      "wins": 44,
+      "losses": 40,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "44/40/0"
+    },
+    "vs_C_svd160": {
+      "wins": 41,
+      "losses": 43,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "41/43/0"
+    },
+    "vs_D_shift_ent_svd160": {
+      "wins": 43,
+      "losses": 41,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "43/41/0"
+    }
+  },
+  "router_level_12_wlt_sbs_2dp": {
+    "vs_replay_base": {
+      "wins": 6,
+      "losses": 6,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "6/6/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP"
+      ],
+      "losing_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 74.195714,
+          "mean_b": 74.485714,
+          "mean_delta": -0.29
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 74.577143,
+          "mean_b": 74.941429,
+          "mean_delta": -0.364286
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 73.455714,
+          "mean_b": 74.164286,
+          "mean_delta": -0.708571
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 73.401429,
+          "mean_b": 74.244286,
+          "mean_delta": -0.842857
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 75.182857,
+          "mean_b": 75.284286,
+          "mean_delta": -0.101429
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 74.877143,
+          "mean_b": 75.437143,
+          "mean_delta": -0.56
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 75.472857,
+          "mean_b": 75.02,
+          "mean_delta": 0.452857
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 75.515714,
+          "mean_b": 74.881429,
+          "mean_delta": 0.634286
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 74.962857,
+          "mean_b": 74.888571,
+          "mean_delta": 0.074286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 74.557143,
+          "mean_b": 74.362857,
+          "mean_delta": 0.194286
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 74.777143,
+          "mean_b": 74.405714,
+          "mean_delta": 0.371429
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 73.078571,
+          "mean_b": 72.624286,
+          "mean_delta": 0.454286
+        }
+      ]
+    },
+    "vs_published_base": {
+      "wins": 6,
+      "losses": 6,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "6/6/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP"
+      ],
+      "losing_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 74.195714,
+          "mean_b": 74.485714,
+          "mean_delta": -0.29
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 74.577143,
+          "mean_b": 74.941429,
+          "mean_delta": -0.364286
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 73.455714,
+          "mean_b": 74.164286,
+          "mean_delta": -0.708571
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 73.401429,
+          "mean_b": 74.244286,
+          "mean_delta": -0.842857
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 75.182857,
+          "mean_b": 75.284286,
+          "mean_delta": -0.101429
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 74.877143,
+          "mean_b": 75.437143,
+          "mean_delta": -0.56
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 75.472857,
+          "mean_b": 75.02,
+          "mean_delta": 0.452857
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 75.515714,
+          "mean_b": 74.881429,
+          "mean_delta": 0.634286
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 74.962857,
+          "mean_b": 74.888571,
+          "mean_delta": 0.074286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 74.557143,
+          "mean_b": 74.362857,
+          "mean_delta": 0.194286
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 74.777143,
+          "mean_b": 74.405714,
+          "mean_delta": 0.371429
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 73.078571,
+          "mean_b": 72.624286,
+          "mean_delta": 0.454286
+        }
+      ]
+    },
+    "vs_centered_emb": {
+      "wins": 5,
+      "losses": 7,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "5/7/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM"
+      ],
+      "losing_routers": [
+        "Avengers-Pro (minmax)",
+        "JiSi-Retrieval (kNN)",
+        "IRT-Router (ACL'25)",
+        "GraphRouter (ICLR'25)",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 74.195714,
+          "mean_b": 74.625714,
+          "mean_delta": -0.43
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 73.455714,
+          "mean_b": 74.294286,
+          "mean_delta": -0.838571
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 74.962857,
+          "mean_b": 74.981429,
+          "mean_delta": -0.018571
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 73.401429,
+          "mean_b": 74.577143,
+          "mean_delta": -1.175714
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 73.078571,
+          "mean_b": 73.221429,
+          "mean_delta": -0.142857
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 75.182857,
+          "mean_b": 75.215714,
+          "mean_delta": -0.032857
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 74.877143,
+          "mean_b": 75.095714,
+          "mean_delta": -0.218571
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 74.577143,
+          "mean_b": 74.332857,
+          "mean_delta": 0.244286
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 75.472857,
+          "mean_b": 74.501429,
+          "mean_delta": 0.971429
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 75.515714,
+          "mean_b": 74.871429,
+          "mean_delta": 0.644286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 74.557143,
+          "mean_b": 74.445714,
+          "mean_delta": 0.111429
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 74.777143,
+          "mean_b": 74.49,
+          "mean_delta": 0.287143
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 7,
+      "losses": 5,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "7/5/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "GraphRouter (ICLR'25)",
+        "UniRoute (ICLR'26)"
+      ],
+      "losing_routers": [
+        "JiSi-Retrieval (kNN)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 73.455714,
+          "mean_b": 73.71,
+          "mean_delta": -0.254286
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 74.557143,
+          "mean_b": 74.874286,
+          "mean_delta": -0.317143
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 74.777143,
+          "mean_b": 74.942857,
+          "mean_delta": -0.165714
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 73.078571,
+          "mean_b": 73.655714,
+          "mean_delta": -0.577143
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 74.877143,
+          "mean_b": 74.9,
+          "mean_delta": -0.022857
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 74.195714,
+          "mean_b": 73.488571,
+          "mean_delta": 0.707143
+        },
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 74.577143,
+          "mean_b": 74.385714,
+          "mean_delta": 0.191429
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 75.472857,
+          "mean_b": 75.07,
+          "mean_delta": 0.402857
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 75.515714,
+          "mean_b": 75.082857,
+          "mean_delta": 0.432857
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 74.962857,
+          "mean_b": 74.908571,
+          "mean_delta": 0.054286
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 73.401429,
+          "mean_b": 73.312857,
+          "mean_delta": 0.088571
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 75.182857,
+          "mean_b": 75.164286,
+          "mean_delta": 0.018571
+        }
+      ]
+    },
+    "vs_C_svd160": {
+      "wins": 3,
+      "losses": 9,
+      "ties": 0,
+      "total": 12,
+      "wlt_str": "3/9/0",
+      "hits_12_of_12": false,
+      "winning_routers": [
+        "Avengers-Pro (raw)",
+        "RouterDC (Contrast.)",
+        "GraphRouter (ICLR'25)"
+      ],
+      "losing_routers": [
+        "Avengers-Pro (minmax)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "tied_routers": [],
+      "losing_details": [
+        {
+          "router_idx": 0,
+          "router_name": "Avengers-Pro (minmax)",
+          "mean_a": 74.195714,
+          "mean_b": 74.301429,
+          "mean_delta": -0.105714
+        },
+        {
+          "router_idx": 2,
+          "router_name": "JiSi-Retrieval (kNN)",
+          "mean_a": 73.455714,
+          "mean_b": 73.672857,
+          "mean_delta": -0.217143
+        },
+        {
+          "router_idx": 3,
+          "router_name": "RouteLLM (Pairwise)",
+          "mean_a": 75.472857,
+          "mean_b": 75.521429,
+          "mean_delta": -0.048571
+        },
+        {
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "mean_a": 74.962857,
+          "mean_b": 74.982857,
+          "mean_delta": -0.02
+        },
+        {
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "mean_a": 74.557143,
+          "mean_b": 74.922857,
+          "mean_delta": -0.365714
+        },
+        {
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "mean_a": 74.777143,
+          "mean_b": 74.842857,
+          "mean_delta": -0.065714
+        },
+        {
+          "router_idx": 9,
+          "router_name": "RouterBench MLP",
+          "mean_a": 73.078571,
+          "mean_b": 73.398571,
+          "mean_delta": -0.32
+        },
+        {
+          "router_idx": 10,
+          "router_name": "UniRoute (ICLR'26)",
+          "mean_a": 75.182857,
+          "mean_b": 75.31,
+          "mean_delta": -0.127143
+        },
+        {
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "mean_a": 74.877143,
+          "mean_b": 74.905714,
+          "mean_delta": -0.028571
+        }
+      ],
+      "winning_details": [
+        {
+          "router_idx": 1,
+          "router_name": "Avengers-Pro (raw)",
+          "mean_a": 74.577143,
+          "mean_b": 74.384286,
+          "mean_delta": 0.192857
+        },
+        {
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "mean_a": 75.515714,
+          "mean_b": 75.115714,
+          "mean_delta": 0.4
+        },
+        {
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "mean_a": 73.401429,
+          "mean_b": 73.305714,
+          "mean_delta": 0.095714
+        }
+      ]
+    }
+  },
+  "cell_level_84_wlt_sbs_2dp": {
+    "vs_replay_base": {
+      "wins": 36,
+      "losses": 46,
+      "ties": 2,
+      "total": 84,
+      "wlt_str": "36/46/2",
+      "exact_ties": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "a": 81.85,
+          "b": 81.85,
+          "a_raw": 81.845841747,
+          "b_raw": 81.8516371674,
+          "delta_raw": -0.0057954204
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "a": 78.47,
+          "b": 78.47,
+          "a_raw": 78.4673958153,
+          "b_raw": 78.4710982626,
+          "delta_raw": -0.0037024473
+        }
+      ]
+    },
+    "vs_published_base": {
+      "wins": 36,
+      "losses": 46,
+      "ties": 2,
+      "total": 84,
+      "wlt_str": "36/46/2",
+      "exact_ties": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "a": 81.85,
+          "b": 81.85
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 6,
+          "router_name": "EmbedLLM (ICLR'25)",
+          "a": 78.47,
+          "b": 78.47
+        }
+      ]
+    },
+    "vs_centered_emb": {
+      "wins": 43,
+      "losses": 38,
+      "ties": 3,
+      "total": 84,
+      "wlt_str": "43/38/3",
+      "exact_ties": [
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "a": 74.1,
+          "b": 74.1,
+          "a_raw": 74.1025,
+          "b_raw": 74.1025,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 7,
+          "router_name": "GraphRouter (ICLR'25)",
+          "a": 77.38,
+          "b": 77.38,
+          "a_raw": 77.3806765943,
+          "b_raw": 77.3818377321,
+          "delta_raw": -0.0011611378
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.35,
+          "b": 77.35,
+          "a_raw": 77.3493298595,
+          "b_raw": 77.3493298595,
+          "delta_raw": 0.0
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 40,
+      "losses": 41,
+      "ties": 3,
+      "total": 84,
+      "wlt_str": "40/41/3",
+      "exact_ties": [
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 70.32,
+          "b": 70.32,
+          "a_raw": 70.3191489362,
+          "b_raw": 70.3191489362,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 74.16,
+          "b": 74.16,
+          "a_raw": 74.1625,
+          "b_raw": 74.1625,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.35,
+          "b": 77.35,
+          "a_raw": 77.3493298595,
+          "b_raw": 77.3493298595,
+          "delta_raw": 0.0
+        }
+      ]
+    },
+    "vs_C_svd160": {
+      "wins": 36,
+      "losses": 42,
+      "ties": 6,
+      "total": 84,
+      "wlt_str": "36/42/6",
+      "exact_ties": [
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "a": 70.21,
+          "b": 70.21,
+          "a_raw": 70.2127659574,
+          "b_raw": 70.2127659574,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 70.32,
+          "b": 70.32,
+          "a_raw": 70.3191489362,
+          "b_raw": 70.3191489362,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 74.16,
+          "b": 74.16,
+          "a_raw": 74.1625,
+          "b_raw": 74.1625,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 5,
+          "router_name": "IRT-Router (ACL'25)",
+          "a": 82.09,
+          "b": 82.09,
+          "a_raw": 82.0921471661,
+          "b_raw": 82.0892494538,
+          "delta_raw": 0.0028977123
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 80.54,
+          "b": 80.54,
+          "a_raw": 80.5393125442,
+          "b_raw": 80.5393125442,
+          "delta_raw": 0.0
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.35,
+          "b": 77.35,
+          "a_raw": 77.3493298595,
+          "b_raw": 77.3493298595,
+          "delta_raw": 0.0
+        }
+      ]
+    }
+  },
+  "cell_level_84_wlt_sbs_unrounded": {
+    "vs_replay_base": {
+      "wins": 36,
+      "losses": 48,
+      "ties": 0,
+      "total": 84,
+      "wlt_str": "36/48/0"
+    },
+    "vs_centered_emb": {
+      "wins": 43,
+      "losses": 39,
+      "ties": 2,
+      "total": 84,
+      "wlt_str": "43/39/2",
+      "exact_ties": [
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "a": 74.1025,
+          "b": 74.1025
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.3493298595,
+          "b": 77.3493298595
+        }
+      ]
+    },
+    "vs_A_plain": {
+      "wins": 40,
+      "losses": 41,
+      "ties": 3,
+      "total": 84,
+      "wlt_str": "40/41/3",
+      "exact_ties": [
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 70.3191489362,
+          "b": 70.3191489362
+        },
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 74.1625,
+          "b": 74.1625
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.3493298595,
+          "b": 77.3493298595
+        }
+      ]
+    },
+    "vs_C_svd160": {
+      "wins": 37,
+      "losses": 42,
+      "ties": 5,
+      "total": 84,
+      "wlt_str": "37/42/5",
+      "exact_ties": [
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "a": 70.2127659574,
+          "b": 70.2127659574
+        },
+        {
+          "split_key": "openspec_OOD",
+          "router_idx": 11,
+          "router_name": "EquiRouter (NeurIPS'26)",
+          "a": 70.3191489362,
+          "b": 70.3191489362
+        },
+        {
+          "split_key": "rb2k_full6_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 74.1625,
+          "b": 74.1625
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 80.5393125442,
+          "b": 80.5393125442
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 4,
+          "router_name": "RouterDC (Contrast.)",
+          "a": 77.3493298595,
+          "b": 77.3493298595
+        }
+      ]
+    }
+  },
+  "selection_diagnostics": {
+    "diagnostic_note": "Fold-level outer AIQ columns (`aux_fold_*`) evaluate each fold separately purely to diagnose which selected (features, rank) choices helped or hurt; all official split, router, and 12x7 metrics are computed on concatenated split predictions.",
+    "overall_counts_42": {
+      "features": {
+        "draft_only": 11,
+        "prefill_only": 9,
+        "prefill_75": 8,
+        "light_extra": 5,
+        "scale08": 5,
+        "plain": 4
+      },
+      "ranks": {
+        "48": 14,
+        "96": 13,
+        "160": 15
+      },
+      "pairs": {
+        "draft_only@r48": 4,
+        "draft_only@r96": 4,
+        "prefill_only@r160": 4,
+        "prefill_only@r48": 4,
+        "draft_only@r160": 3,
+        "prefill_75@r160": 3,
+        "prefill_75@r48": 3,
+        "light_extra@r48": 2,
+        "light_extra@r96": 2,
+        "plain@r160": 2,
+        "plain@r96": 2,
+        "prefill_75@r96": 2,
+        "scale08@r160": 2,
+        "scale08@r96": 2,
+        "light_extra@r160": 1,
+        "prefill_only@r96": 1,
+        "scale08@r48": 1
+      },
+      "distinct_features_selected": 6,
+      "distinct_ranks_selected": 3,
+      "distinct_pairs_selected": 17,
+      "plain_160_selected_count": 2,
+      "single_stream_selected_count": 20,
+      "single_stream_pct": 47.62
+    },
+    "id_vs_ood_counts": {
+      "id_n_folds": 16,
+      "ood_n_folds": 26,
+      "id_features": {
+        "prefill_only": 6,
+        "prefill_75": 4,
+        "draft_only": 2,
+        "plain": 2,
+        "scale08": 2
+      },
+      "ood_features": {
+        "draft_only": 9,
+        "light_extra": 5,
+        "prefill_75": 4,
+        "prefill_only": 3,
+        "scale08": 3,
+        "plain": 2
+      },
+      "id_ranks": {
+        "48": 6,
+        "96": 4,
+        "160": 6
+      },
+      "ood_ranks": {
+        "48": 8,
+        "96": 9,
+        "160": 9
+      }
+    },
+    "proxy_margin_stats_42": {
+      "mean_margin_over_plain_160": 0.7046,
+      "median_margin_over_plain_160": 0.6225,
+      "mean_margin_over_2nd_best": 0.1067,
+      "median_margin_over_2nd_best": 0.0875,
+      "mean_plain_160_rank_in_18": 10.0
+    },
+    "proxy_vs_nonproxy_official_84": {
+      "proxy_2_routers": [
+        "JiSi-Retrieval (kNN)",
+        "EmbedLLM (ICLR'25)"
+      ],
+      "proxy_2_mean_delta_R1_vs_C_svd160_aiq": 0.016429,
+      "proxy_2_mean_delta_R1_vs_A_plain_aiq": 0.188571,
+      "proxy_2_mean_delta_R1_vs_base_aiq": 0.404286,
+      "other_10_mean_delta_R1_vs_C_svd160_aiq": 0.057286,
+      "other_10_mean_delta_R1_vs_A_plain_aiq": 0.061571,
+      "other_10_mean_delta_R1_vs_base_aiq": 0.743429,
+      "proxy_2_mean_delta_R1_vs_C_svd160_sbs": -0.291429,
+      "other_10_mean_delta_R1_vs_C_svd160_sbs": -0.002714
+    },
+    "by_selected_feature_aux_fold": {
+      "plain": {
+        "count": 4,
+        "pct_of_42": 9.52,
+        "mean_proxy_margin_over_plain_160": 0.08,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.1076,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.3617,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.0568,
+        "folds_beating_c_svd160_12rtr": 0
+      },
+      "prefill_75": {
+        "count": 8,
+        "pct_of_42": 19.05,
+        "mean_proxy_margin_over_plain_160": 0.7356,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.4677,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.5699,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.4473,
+        "folds_beating_c_svd160_12rtr": 1
+      },
+      "light_extra": {
+        "count": 5,
+        "pct_of_42": 11.9,
+        "mean_proxy_margin_over_plain_160": 0.672,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.8615,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.8016,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.8735,
+        "folds_beating_c_svd160_12rtr": 1
+      },
+      "scale08": {
+        "count": 5,
+        "pct_of_42": 11.9,
+        "mean_proxy_margin_over_plain_160": 0.584,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.2596,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.0378,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.304,
+        "folds_beating_c_svd160_12rtr": 4
+      },
+      "prefill_only": {
+        "count": 9,
+        "pct_of_42": 21.43,
+        "mean_proxy_margin_over_plain_160": 0.8022,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.3752,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.4768,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.3549,
+        "folds_beating_c_svd160_12rtr": 4
+      },
+      "draft_only": {
+        "count": 11,
+        "pct_of_42": 26.19,
+        "mean_proxy_margin_over_plain_160": 0.8991,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": 0.3328,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": 0.8419,
+        "mean_aux_fold_delta_other10_vs_c_svd160": 0.2309,
+        "folds_beating_c_svd160_12rtr": 7
+      }
+    },
+    "by_selected_rank_aux_fold": {
+      "48": {
+        "count": 14,
+        "pct_of_42": 33.33,
+        "mean_proxy_margin_over_plain_160": 1.015,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.3468,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": 0.0912,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.4343,
+        "folds_beating_c_svd160_12rtr": 7
+      },
+      "96": {
+        "count": 13,
+        "pct_of_42": 30.95,
+        "mean_proxy_margin_over_plain_160": 0.5377,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.1005,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.2303,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.0746,
+        "folds_beating_c_svd160_12rtr": 5
+      },
+      "160": {
+        "count": 15,
+        "pct_of_42": 35.71,
+        "mean_proxy_margin_over_plain_160": 0.5597,
+        "mean_aux_fold_delta_12rtr_vs_c_svd160": -0.2222,
+        "mean_aux_fold_delta_proxy2_vs_c_svd160": -0.2343,
+        "mean_aux_fold_delta_other10_vs_c_svd160": -0.2198,
+        "folds_beating_c_svd160_12rtr": 5
+      }
+    },
+    "per_split_selection": {
+      "openspec_ID": {
+        "n_folds": 5,
+        "regime": "ID",
+        "n_tr_mean": 752.0,
+        "n_tune_train_mean": 564.0,
+        "n_tune_val_mean": 188.0,
+        "distinct_features": 3,
+        "distinct_ranks": 3,
+        "distinct_pairs": 5,
+        "pair_entropy_norm": 1.0,
+        "feature_counts": {
+          "prefill_75": 2,
+          "prefill_only": 2,
+          "plain": 1
+        },
+        "rank_counts": {
+          "48": 2,
+          "96": 2,
+          "160": 1
+        },
+        "pair_counts": {
+          "plain@r96": 1,
+          "prefill_75@r48": 1,
+          "prefill_75@r96": 1,
+          "prefill_only@r160": 1,
+          "prefill_only@r48": 1
+        },
+        "mean_proxy_margin_over_plain_160": 0.814,
+        "mean_proxy_margin_over_2nd_best": 0.14,
+        "official_split_delta_R1_vs_C_svd160_aiq": -0.324167,
+        "official_split_delta_R1_vs_base_aiq": 0.824167,
+        "official_split_delta_R1_vs_C_svd160_sbs": 0.089167
+      },
+      "openspec_OOD": {
+        "n_folds": 5,
+        "regime": "OOD",
+        "n_tr_mean": 752.0,
+        "n_tune_train_mean": 564.0,
+        "n_tune_val_mean": 188.0,
+        "distinct_features": 4,
+        "distinct_ranks": 2,
+        "distinct_pairs": 5,
+        "pair_entropy_norm": 1.0,
+        "feature_counts": {
+          "light_extra": 2,
+          "draft_only": 1,
+          "plain": 1,
+          "prefill_only": 1
+        },
+        "rank_counts": {
+          "48": 1,
+          "96": 4
+        },
+        "pair_counts": {
+          "draft_only@r96": 1,
+          "light_extra@r48": 1,
+          "light_extra@r96": 1,
+          "plain@r96": 1,
+          "prefill_only@r96": 1
+        },
+        "mean_proxy_margin_over_plain_160": 0.603,
+        "mean_proxy_margin_over_2nd_best": 0.09,
+        "official_split_delta_R1_vs_C_svd160_aiq": 0.215,
+        "official_split_delta_R1_vs_base_aiq": 0.911667,
+        "official_split_delta_R1_vs_C_svd160_sbs": 0.16
+      },
+      "rb2k_full6_ID": {
+        "n_folds": 5,
+        "regime": "ID",
+        "n_tr_mean": 1600.0,
+        "n_tune_train_mean": 1200.0,
+        "n_tune_val_mean": 400.0,
+        "distinct_features": 3,
+        "distinct_ranks": 3,
+        "distinct_pairs": 4,
+        "pair_entropy_norm": 0.827729,
+        "feature_counts": {
+          "draft_only": 2,
+          "prefill_only": 2,
+          "scale08": 1
+        },
+        "rank_counts": {
+          "48": 2,
+          "96": 1,
+          "160": 2
+        },
+        "pair_counts": {
+          "prefill_only@r160": 2,
+          "draft_only@r48": 1,
+          "draft_only@r96": 1,
+          "scale08@r48": 1
+        },
+        "mean_proxy_margin_over_plain_160": 1.187,
+        "mean_proxy_margin_over_2nd_best": 0.036,
+        "official_split_delta_R1_vs_C_svd160_aiq": -0.143333,
+        "official_split_delta_R1_vs_base_aiq": 0.4,
+        "official_split_delta_R1_vs_C_svd160_sbs": -0.06
+      },
+      "rb2k_full6_OOD": {
+        "n_folds": 8,
+        "regime": "OOD",
+        "n_tr_mean": 1750.0,
+        "n_tune_train_mean": 1312.9,
+        "n_tune_val_mean": 437.1,
+        "distinct_features": 3,
+        "distinct_ranks": 3,
+        "distinct_pairs": 5,
+        "pair_entropy_norm": 0.75,
+        "feature_counts": {
+          "draft_only": 6,
+          "light_extra": 1,
+          "prefill_75": 1
+        },
+        "rank_counts": {
+          "48": 4,
+          "96": 2,
+          "160": 2
+        },
+        "pair_counts": {
+          "draft_only@r160": 2,
+          "draft_only@r48": 2,
+          "draft_only@r96": 2,
+          "light_extra@r48": 1,
+          "prefill_75@r48": 1
+        },
+        "mean_proxy_margin_over_plain_160": 1.0,
+        "mean_proxy_margin_over_2nd_best": 0.175,
+        "official_split_delta_R1_vs_C_svd160_aiq": 1.1,
+        "official_split_delta_R1_vs_base_aiq": 1.903333,
+        "official_split_delta_R1_vs_C_svd160_sbs": 0.006667
+      },
+      "sprout_hard_ID": {
+        "n_folds": 5,
+        "regime": "ID",
+        "n_tr_mean": 2760.8,
+        "n_tune_train_mean": 1500.0,
+        "n_tune_val_mean": 560.0,
+        "distinct_features": 4,
+        "distinct_ranks": 3,
+        "distinct_pairs": 4,
+        "pair_entropy_norm": 0.827729,
+        "feature_counts": {
+          "prefill_only": 2,
+          "plain": 1,
+          "prefill_75": 1,
+          "scale08": 1
+        },
+        "rank_counts": {
+          "48": 2,
+          "96": 1,
+          "160": 2
+        },
+        "pair_counts": {
+          "prefill_only@r48": 2,
+          "plain@r160": 1,
+          "prefill_75@r160": 1,
+          "scale08@r96": 1
+        },
+        "mean_proxy_margin_over_plain_160": 0.402,
+        "mean_proxy_margin_over_2nd_best": 0.094,
+        "official_split_delta_R1_vs_C_svd160_aiq": 0.131667,
+        "official_split_delta_R1_vs_base_aiq": 0.37,
+        "official_split_delta_R1_vs_C_svd160_sbs": 0.139167
+      },
+      "xrb_ID": {
+        "n_folds": 1,
+        "regime": "ID",
+        "n_tr_mean": 4488.0,
+        "n_tune_train_mean": 1500.0,
+        "n_tune_val_mean": 560.0,
+        "distinct_features": 1,
+        "distinct_ranks": 1,
+        "distinct_pairs": 1,
+        "pair_entropy_norm": 0.0,
+        "feature_counts": {
+          "prefill_75": 1
+        },
+        "rank_counts": {
+          "160": 1
+        },
+        "pair_counts": {
+          "prefill_75@r160": 1
+        },
+        "mean_proxy_margin_over_plain_160": 0.575,
+        "mean_proxy_margin_over_2nd_best": 0.265,
+        "official_split_delta_R1_vs_C_svd160_aiq": -0.079167,
+        "official_split_delta_R1_vs_base_aiq": 0.353333,
+        "official_split_delta_R1_vs_C_svd160_sbs": -0.3275
+      },
+      "xrb_OOD": {
+        "n_folds": 13,
+        "regime": "OOD",
+        "n_tr_mean": 7584.9,
+        "n_tune_train_mean": 1500.0,
+        "n_tune_val_mean": 560.0,
+        "distinct_features": 6,
+        "distinct_ranks": 3,
+        "distinct_pairs": 12,
+        "pair_entropy_norm": 0.958425,
+        "feature_counts": {
+          "prefill_75": 3,
+          "scale08": 3,
+          "draft_only": 2,
+          "light_extra": 2,
+          "prefill_only": 2,
+          "plain": 1
+        },
+        "rank_counts": {
+          "48": 3,
+          "96": 3,
+          "160": 7
+        },
+        "pair_counts": {
+          "scale08@r160": 2,
+          "draft_only@r160": 1,
+          "draft_only@r48": 1,
+          "light_extra@r160": 1,
+          "light_extra@r96": 1,
+          "plain@r160": 1,
+          "prefill_75@r160": 1,
+          "prefill_75@r48": 1,
+          "prefill_75@r96": 1,
+          "prefill_only@r160": 1,
+          "prefill_only@r48": 1,
+          "scale08@r96": 1
+        },
+        "mean_proxy_margin_over_plain_160": 0.4608,
+        "mean_proxy_margin_over_2nd_best": 0.0781,
+        "official_split_delta_R1_vs_C_svd160_aiq": -0.546667,
+        "official_split_delta_R1_vs_base_aiq": 0.045833,
+        "official_split_delta_R1_vs_C_svd160_sbs": -0.363333
+      }
+    },
+    "proxy_grid_leaderboard_18": [
+      {
+        "features": "prefill_75",
+        "rank": 160,
+        "pair": "prefill_75@r160",
+        "times_selected_42": 3,
+        "mean_proxy_aiq_42": 72.302,
+        "mean_proxy_knn_42": 71.8293,
+        "mean_proxy_ridge_42": 72.7748,
+        "mean_proxy_aiq_id": 71.9472,
+        "mean_proxy_aiq_ood": 72.5204
+      },
+      {
+        "features": "draft_only",
+        "rank": 96,
+        "pair": "draft_only@r96",
+        "times_selected_42": 4,
+        "mean_proxy_aiq_42": 72.282,
+        "mean_proxy_knn_42": 72.1969,
+        "mean_proxy_ridge_42": 72.3671,
+        "mean_proxy_aiq_id": 71.7878,
+        "mean_proxy_aiq_ood": 72.5862
+      },
+      {
+        "features": "draft_only",
+        "rank": 48,
+        "pair": "draft_only@r48",
+        "times_selected_42": 4,
+        "mean_proxy_aiq_42": 72.2815,
+        "mean_proxy_knn_42": 72.2133,
+        "mean_proxy_ridge_42": 72.3498,
+        "mean_proxy_aiq_id": 71.7916,
+        "mean_proxy_aiq_ood": 72.5831
+      },
+      {
+        "features": "scale08",
+        "rank": 96,
+        "pair": "scale08@r96",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.2556,
+        "mean_proxy_knn_42": 71.7733,
+        "mean_proxy_ridge_42": 72.7379,
+        "mean_proxy_aiq_id": 71.7188,
+        "mean_proxy_aiq_ood": 72.586
+      },
+      {
+        "features": "draft_only",
+        "rank": 160,
+        "pair": "draft_only@r160",
+        "times_selected_42": 3,
+        "mean_proxy_aiq_42": 72.2526,
+        "mean_proxy_knn_42": 72.1112,
+        "mean_proxy_ridge_42": 72.394,
+        "mean_proxy_aiq_id": 71.7256,
+        "mean_proxy_aiq_ood": 72.5769
+      },
+      {
+        "features": "prefill_75",
+        "rank": 96,
+        "pair": "prefill_75@r96",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.2287,
+        "mean_proxy_knn_42": 71.7602,
+        "mean_proxy_ridge_42": 72.6971,
+        "mean_proxy_aiq_id": 71.8766,
+        "mean_proxy_aiq_ood": 72.4454
+      },
+      {
+        "features": "prefill_only",
+        "rank": 96,
+        "pair": "prefill_only@r96",
+        "times_selected_42": 1,
+        "mean_proxy_aiq_42": 72.2265,
+        "mean_proxy_knn_42": 71.6776,
+        "mean_proxy_ridge_42": 72.7755,
+        "mean_proxy_aiq_id": 71.9028,
+        "mean_proxy_aiq_ood": 72.4258
+      },
+      {
+        "features": "prefill_only",
+        "rank": 160,
+        "pair": "prefill_only@r160",
+        "times_selected_42": 4,
+        "mean_proxy_aiq_42": 72.2224,
+        "mean_proxy_knn_42": 71.6657,
+        "mean_proxy_ridge_42": 72.779,
+        "mean_proxy_aiq_id": 71.9016,
+        "mean_proxy_aiq_ood": 72.4198
+      },
+      {
+        "features": "prefill_75",
+        "rank": 48,
+        "pair": "prefill_75@r48",
+        "times_selected_42": 3,
+        "mean_proxy_aiq_42": 72.1854,
+        "mean_proxy_knn_42": 71.8169,
+        "mean_proxy_ridge_42": 72.5538,
+        "mean_proxy_aiq_id": 71.8234,
+        "mean_proxy_aiq_ood": 72.4081
+      },
+      {
+        "features": "prefill_only",
+        "rank": 48,
+        "pair": "prefill_only@r48",
+        "times_selected_42": 4,
+        "mean_proxy_aiq_42": 72.1821,
+        "mean_proxy_knn_42": 71.609,
+        "mean_proxy_ridge_42": 72.7552,
+        "mean_proxy_aiq_id": 71.8353,
+        "mean_proxy_aiq_ood": 72.3956
+      },
+      {
+        "features": "plain",
+        "rank": 96,
+        "pair": "plain@r96",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.1792,
+        "mean_proxy_knn_42": 71.8483,
+        "mean_proxy_ridge_42": 72.51,
+        "mean_proxy_aiq_id": 71.7091,
+        "mean_proxy_aiq_ood": 72.4685
+      },
+      {
+        "features": "scale08",
+        "rank": 160,
+        "pair": "scale08@r160",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.1718,
+        "mean_proxy_knn_42": 71.7512,
+        "mean_proxy_ridge_42": 72.5924,
+        "mean_proxy_aiq_id": 71.7669,
+        "mean_proxy_aiq_ood": 72.421
+      },
+      {
+        "features": "scale08",
+        "rank": 48,
+        "pair": "scale08@r48",
+        "times_selected_42": 1,
+        "mean_proxy_aiq_42": 72.1651,
+        "mean_proxy_knn_42": 71.741,
+        "mean_proxy_ridge_42": 72.5893,
+        "mean_proxy_aiq_id": 71.7091,
+        "mean_proxy_aiq_ood": 72.4458
+      },
+      {
+        "features": "plain",
+        "rank": 160,
+        "pair": "plain@r160",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.132,
+        "mean_proxy_knn_42": 71.8021,
+        "mean_proxy_ridge_42": 72.4619,
+        "mean_proxy_aiq_id": 71.6897,
+        "mean_proxy_aiq_ood": 72.4042
+      },
+      {
+        "features": "light_extra",
+        "rank": 96,
+        "pair": "light_extra@r96",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.0996,
+        "mean_proxy_knn_42": 71.7324,
+        "mean_proxy_ridge_42": 72.4669,
+        "mean_proxy_aiq_id": 71.5384,
+        "mean_proxy_aiq_ood": 72.445
+      },
+      {
+        "features": "light_extra",
+        "rank": 160,
+        "pair": "light_extra@r160",
+        "times_selected_42": 1,
+        "mean_proxy_aiq_42": 72.08,
+        "mean_proxy_knn_42": 71.7729,
+        "mean_proxy_ridge_42": 72.3871,
+        "mean_proxy_aiq_id": 71.5278,
+        "mean_proxy_aiq_ood": 72.4198
+      },
+      {
+        "features": "plain",
+        "rank": 48,
+        "pair": "plain@r48",
+        "times_selected_42": 0,
+        "mean_proxy_aiq_42": 72.0692,
+        "mean_proxy_knn_42": 71.7205,
+        "mean_proxy_ridge_42": 72.4179,
+        "mean_proxy_aiq_id": 71.6269,
+        "mean_proxy_aiq_ood": 72.3413
+      },
+      {
+        "features": "light_extra",
+        "rank": 48,
+        "pair": "light_extra@r48",
+        "times_selected_42": 2,
+        "mean_proxy_aiq_42": 72.0496,
+        "mean_proxy_knn_42": 71.6476,
+        "mean_proxy_ridge_42": 72.4517,
+        "mean_proxy_aiq_id": 71.525,
+        "mean_proxy_aiq_ood": 72.3725
+      }
+    ]
+  },
+  "strong_references": {
+    "sources": {
+      "pub_10router": "results/expert_mapping/moer_capmap_v3_10router_plugin_results.json",
+      "pub_sota2026": "results/expert_mapping/sota_2026_bases_plugin_results.json",
+      "occam_step1": "results/expert_mapping/occams_razor_moer_results.json"
+    },
+    "router_level_12x7": {
+      "published_base": {
+        "method_key": "published_base",
+        "label": "Published Base (Emb-4B)",
+        "tier": "Baseline (ConstC)",
+        "eval_granularity": "12_routers_x_7_splits (84 cells)",
+        "supervision": "standard_router_train_only",
+        "cost_model": "C_const",
+        "n_units": 84,
+        "aiq_all": 69.5725,
+        "aiq_id": 72.078542,
+        "aiq_ood": 66.231111,
+        "score_at_bs_all": 74.561667,
+        "score_at_bs_id": 75.982292,
+        "score_at_bs_ood": 72.6675,
+        "max_acc_all": 74.480357,
+        "max_acc_id": 75.874375,
+        "max_acc_ood": 72.621667,
+        "save_95bs_mean": 40.90012,
+        "save_95bs_valid_n": 83,
+        "save_95bs_total_n": 84,
+        "delta_aiq_vs_replay_base": 0.000714,
+        "delta_aiq_vs_published_base": 0.0,
+        "delta_aiq_vs_centered_emb": -0.087262,
+        "delta_aiq_vs_A_plain": -0.603452,
+        "delta_aiq_vs_C_svd160": -0.635714,
+        "delta_sbs_vs_replay_base": 0.0,
+        "delta_sbs_vs_C_svd160": 0.00631,
+        "rtr12_wlt_vs_replay_base": "1/0/11",
+        "rtr12_wlt_vs_published_base": "0/0/12",
+        "cell84_wlt_vs_replay_base_2dp": "2/1/81",
+        "cell84_wlt_vs_published_base_2dp": "0/0/84"
+      },
+      "ctrl_emb_jenc": {
+        "method_key": "ctrl_emb_jenc",
+        "label": "Table7 Ctrl-EmbPredC-Jensen",
+        "tier": "Published Plug-In Ref (Table 7)",
+        "eval_granularity": "12_routers_x_7_splits (84 cells)",
+        "supervision": "supervised_cost_head_jensen",
+        "cost_model": "Emb4B_Jensen_Cost",
+        "n_units": 84,
+        "aiq_all": 71.1375,
+        "aiq_id": 73.083958,
+        "aiq_ood": 68.542222,
+        "score_at_bs_all": 74.575714,
+        "score_at_bs_id": 76.007917,
+        "score_at_bs_ood": 72.666111,
+        "max_acc_all": 74.480357,
+        "max_acc_id": 75.874375,
+        "max_acc_ood": 72.621667,
+        "save_95bs_mean": 52.639398,
+        "save_95bs_valid_n": 83,
+        "save_95bs_total_n": 84,
+        "delta_aiq_vs_replay_base": 1.565714,
+        "delta_aiq_vs_published_base": 1.565,
+        "delta_aiq_vs_centered_emb": 1.477738,
+        "delta_aiq_vs_A_plain": 0.961548,
+        "delta_aiq_vs_C_svd160": 0.929286,
+        "delta_sbs_vs_replay_base": 0.014048,
+        "delta_sbs_vs_C_svd160": 0.020357,
+        "rtr12_wlt_vs_replay_base": "12/0/0",
+        "rtr12_wlt_vs_published_base": "12/0/0",
+        "cell84_wlt_vs_replay_base_2dp": "68/16/0",
+        "cell84_wlt_vs_published_base_2dp": "68/16/0"
+      },
+      "plugin_m1_v3_0emb": {
+        "method_key": "plugin_m1_v3_0emb",
+        "label": "Table7 M1 CapMap-v3 (0-Emb)",
+        "tier": "Published Plug-In Ref (Table 7)",
+        "eval_granularity": "12_routers_x_7_splits (84 cells)",
+        "supervision": "supervised_capmap_v3_soup",
+        "cost_model": "MoE_Jensen_Cost",
+        "n_units": 84,
+        "aiq_all": 71.794643,
+        "aiq_id": 73.687917,
+        "aiq_ood": 69.270278,
+        "score_at_bs_all": 74.810952,
+        "score_at_bs_id": 76.09625,
+        "score_at_bs_ood": 73.097222,
+        "max_acc_all": 74.76881,
+        "max_acc_id": 76.046458,
+        "max_acc_ood": 73.065278,
+        "save_95bs_mean": 58.617805,
+        "save_95bs_valid_n": 82,
+        "save_95bs_total_n": 84,
+        "delta_aiq_vs_replay_base": 2.222857,
+        "delta_aiq_vs_published_base": 2.222143,
+        "delta_aiq_vs_centered_emb": 2.134881,
+        "delta_aiq_vs_A_plain": 1.61869,
+        "delta_aiq_vs_C_svd160": 1.586429,
+        "delta_sbs_vs_replay_base": 0.249286,
+        "delta_sbs_vs_C_svd160": 0.255595,
+        "rtr12_wlt_vs_replay_base": "12/0/0",
+        "rtr12_wlt_vs_published_base": "12/0/0",
+        "cell84_wlt_vs_replay_base_2dp": "71/13/0",
+        "cell84_wlt_vs_published_base_2dp": "71/13/0"
+      },
+      "plugin_m2_v3_1moe": {
+        "method_key": "plugin_m2_v3_1moe",
+        "label": "Table7 M2 CapMap-v3 (1-MoE + Base)",
+        "tier": "Published Plug-In Ref (Table 7)",
+        "eval_granularity": "12_routers_x_7_splits (84 cells)",
+        "supervision": "supervised_capmap_v3_soup",
+        "cost_model": "MoE_Jensen_Cost",
+        "n_units": 84,
+        "aiq_all": 72.859048,
+        "aiq_id": 75.022708,
+        "aiq_ood": 69.974167,
+        "score_at_bs_all": 75.280714,
+        "score_at_bs_id": 77.027917,
+        "score_at_bs_ood": 72.951111,
+        "max_acc_all": 75.256548,
+        "max_acc_id": 76.996667,
+        "max_acc_ood": 72.936389,
+        "save_95bs_mean": 67.706667,
+        "save_95bs_valid_n": 84,
+        "save_95bs_total_n": 84,
+        "delta_aiq_vs_replay_base": 3.287262,
+        "delta_aiq_vs_published_base": 3.286548,
+        "delta_aiq_vs_centered_emb": 3.199286,
+        "delta_aiq_vs_A_plain": 2.683095,
+        "delta_aiq_vs_C_svd160": 2.650833,
+        "delta_sbs_vs_replay_base": 0.719048,
+        "delta_sbs_vs_C_svd160": 0.725357,
+        "rtr12_wlt_vs_replay_base": "12/0/0",
+        "rtr12_wlt_vs_published_base": "12/0/0",
+        "cell84_wlt_vs_replay_base_2dp": "79/5/0",
+        "cell84_wlt_vs_published_base_2dp": "79/5/0"
+      },
+      "plugin_m2_v3_dualmoe": {
+        "method_key": "plugin_m2_v3_dualmoe",
+        "label": "Table7 M2 CapMap-v3 (Dual-MoE + Base)",
+        "tier": "Published Plug-In Ref (Table 7)",
+        "eval_granularity": "12_routers_x_7_splits (84 cells)",
+        "supervision": "supervised_capmap_v3_soup",
+        "cost_model": "DualMoE_Jensen_Cost",
+        "n_units": 84,
+        "aiq_all": 72.978929,
+        "aiq_id": 75.190625,
+        "aiq_ood": 70.03,
+        "score_at_bs_all": 75.461667,
+        "score_at_bs_id": 77.251667,
+        "score_at_bs_ood": 73.075,
+        "max_acc_all": 75.39869,
+        "max_acc_id": 77.170625,
+        "max_acc_ood": 73.036111,
+        "save_95bs_mean": 67.312143,
+        "save_95bs_valid_n": 84,
+        "save_95bs_total_n": 84,
+        "delta_aiq_vs_replay_base": 3.407143,
+        "delta_aiq_vs_published_base": 3.406429,
+        "delta_aiq_vs_centered_emb": 3.319167,
+        "delta_aiq_vs_A_plain": 2.802976,
+        "delta_aiq_vs_C_svd160": 2.770714,
+        "delta_sbs_vs_replay_base": 0.9,
+        "delta_sbs_vs_C_svd160": 0.90631,
+        "rtr12_wlt_vs_replay_base": "12/0/0",
+        "rtr12_wlt_vs_published_base": "12/0/0",
+        "cell84_wlt_vs_replay_base_2dp": "78/6/0",
+        "cell84_wlt_vs_published_base_2dp": "78/6/0"
+      }
+    },
+    "standalone_7_splits": {
+      "Emb4B_RBF_JenC": {
+        "method_key": "Emb4B_RBF_JenC",
+        "label": "Standalone Emb4B_RBF_JenC",
+        "tier": "Standalone 7-Split Ref (CapMap-v3)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "supervised_rbf_jenc",
+        "cost_model": "Emb4B_Jensen_Cost",
+        "n_units": 7,
+        "aiq_all": 72.33,
+        "aiq_id": 74.6925,
+        "aiq_ood": 69.18,
+        "score_at_bs_all": 75.051429,
+        "score_at_bs_id": 76.86,
+        "score_at_bs_ood": 72.64,
+        "max_acc_all": 74.952857,
+        "max_acc_id": 76.715,
+        "max_acc_ood": 72.603333,
+        "save_95bs_mean": 62.267143,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 2.758214,
+        "delta_aiq_vs_published_base": 2.7575,
+        "delta_aiq_vs_centered_emb": 2.670238,
+        "delta_aiq_vs_A_plain": 2.154048,
+        "delta_aiq_vs_C_svd160": 2.121786,
+        "delta_sbs_vs_replay_base": 0.489762,
+        "delta_sbs_vs_C_svd160": 0.496072,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "CapMap_MoER_v3_1MoE": {
+        "method_key": "CapMap_MoER_v3_1MoE",
+        "label": "Standalone CapMap_MoER_v3_1MoE",
+        "tier": "Standalone 7-Split Ref (CapMap-v3)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "supervised_capmap_v3_soup",
+        "cost_model": "MoE_Jensen_Cost",
+        "n_units": 7,
+        "aiq_all": 72.661429,
+        "aiq_id": 74.8525,
+        "aiq_ood": 69.74,
+        "score_at_bs_all": 75.012857,
+        "score_at_bs_id": 76.8225,
+        "score_at_bs_ood": 72.6,
+        "max_acc_all": 75.002857,
+        "max_acc_id": 76.8075,
+        "max_acc_ood": 72.596667,
+        "save_95bs_mean": 66.298571,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 3.089643,
+        "delta_aiq_vs_published_base": 3.088929,
+        "delta_aiq_vs_centered_emb": 3.001667,
+        "delta_aiq_vs_A_plain": 2.485477,
+        "delta_aiq_vs_C_svd160": 2.453215,
+        "delta_sbs_vs_replay_base": 0.45119,
+        "delta_sbs_vs_C_svd160": 0.4575,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "CapMap_MoER_v3_DualMoE": {
+        "method_key": "CapMap_MoER_v3_DualMoE",
+        "label": "Standalone CapMap_MoER_v3_DualMoE",
+        "tier": "Standalone 7-Split Ref (CapMap-v3)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "supervised_capmap_v3_soup",
+        "cost_model": "DualMoE_Jensen_Cost",
+        "n_units": 7,
+        "aiq_all": 72.868571,
+        "aiq_id": 75.0925,
+        "aiq_ood": 69.903333,
+        "score_at_bs_all": 75.38,
+        "score_at_bs_id": 77.17,
+        "score_at_bs_ood": 72.993333,
+        "max_acc_all": 75.338571,
+        "max_acc_id": 77.14,
+        "max_acc_ood": 72.936667,
+        "save_95bs_mean": 66.421429,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 3.296785,
+        "delta_aiq_vs_published_base": 3.296071,
+        "delta_aiq_vs_centered_emb": 3.208809,
+        "delta_aiq_vs_A_plain": 2.692619,
+        "delta_aiq_vs_C_svd160": 2.660357,
+        "delta_sbs_vs_replay_base": 0.818333,
+        "delta_sbs_vs_C_svd160": 0.824643,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "SameFwd_Dense_k4": {
+        "method_key": "SameFwd_Dense_k4",
+        "label": "Standalone SameFwd_Dense_k4 (Upper-Ref)",
+        "tier": "Standalone 7-Split Ref (CapMap-v3)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "supervised_capmap_v3_dense",
+        "cost_model": "Dense_Jensen_Cost",
+        "n_units": 7,
+        "aiq_all": 73.414286,
+        "aiq_id": 75.3925,
+        "aiq_ood": 70.776667,
+        "score_at_bs_all": 75.34,
+        "score_at_bs_id": 77.325,
+        "score_at_bs_ood": 72.693333,
+        "max_acc_all": 75.314286,
+        "max_acc_id": 77.3,
+        "max_acc_ood": 72.666667,
+        "save_95bs_mean": 75.162857,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 3.8425,
+        "delta_aiq_vs_published_base": 3.841786,
+        "delta_aiq_vs_centered_emb": 3.754524,
+        "delta_aiq_vs_A_plain": 3.238334,
+        "delta_aiq_vs_C_svd160": 3.206072,
+        "delta_sbs_vs_replay_base": 0.778333,
+        "delta_sbs_vs_C_svd160": 0.784643,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "Step1_TF_Emb4B_T1": {
+        "method_key": "Step1_TF_Emb4B_T1",
+        "label": "Occam Step1_TF_Emb4B_T1 (Pure NW)",
+        "tier": "Standalone 7-Split Ref (Occam Step 1)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "training_free_nw_memory (fixed tau=0.08)",
+        "cost_model": "NW_Emb4B_Cost",
+        "n_units": 7,
+        "aiq_all": 71.932857,
+        "aiq_id": 74.2575,
+        "aiq_ood": 68.833333,
+        "score_at_bs_all": 74.79,
+        "score_at_bs_id": 76.4275,
+        "score_at_bs_ood": 72.606667,
+        "max_acc_all": 74.79,
+        "max_acc_id": 76.4275,
+        "max_acc_ood": 72.606667,
+        "save_95bs_mean": 59.294286,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 2.361071,
+        "delta_aiq_vs_published_base": 2.360357,
+        "delta_aiq_vs_centered_emb": 2.273095,
+        "delta_aiq_vs_A_plain": 1.756905,
+        "delta_aiq_vs_C_svd160": 1.724643,
+        "delta_sbs_vs_replay_base": 0.228333,
+        "delta_sbs_vs_C_svd160": 0.234643,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "Step1_TF_MoE_Plain_T1": {
+        "method_key": "Step1_TF_MoE_Plain_T1",
+        "label": "Occam Step1_TF_MoE_Plain_T1 (Pure NW)",
+        "tier": "Standalone 7-Split Ref (Occam Step 1)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "training_free_nw_memory (fixed tau=0.08)",
+        "cost_model": "NW_MoE_Plain_Cost",
+        "n_units": 7,
+        "aiq_all": 73.058571,
+        "aiq_id": 75.03,
+        "aiq_ood": 70.43,
+        "score_at_bs_all": 75.592857,
+        "score_at_bs_id": 77.0425,
+        "score_at_bs_ood": 73.66,
+        "max_acc_all": 75.592857,
+        "max_acc_id": 77.0425,
+        "max_acc_ood": 73.66,
+        "save_95bs_mean": 69.061429,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 3.486785,
+        "delta_aiq_vs_published_base": 3.486071,
+        "delta_aiq_vs_centered_emb": 3.398809,
+        "delta_aiq_vs_A_plain": 2.882619,
+        "delta_aiq_vs_C_svd160": 2.850357,
+        "delta_sbs_vs_replay_base": 1.03119,
+        "delta_sbs_vs_C_svd160": 1.0375,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      },
+      "Step1_TF_MoE_IDF80_T1": {
+        "method_key": "Step1_TF_MoE_IDF80_T1",
+        "label": "Occam Step1_TF_MoE_IDF80_T1 (Pure NW)",
+        "tier": "Standalone 7-Split Ref (Occam Step 1)",
+        "eval_granularity": "standalone_7_splits",
+        "supervision": "training_free_nw_memory (fixed tau=0.08)",
+        "cost_model": "NW_MoE_IDF80_Cost",
+        "n_units": 7,
+        "aiq_all": 73.218571,
+        "aiq_id": 75.1025,
+        "aiq_ood": 70.706667,
+        "score_at_bs_all": 75.748571,
+        "score_at_bs_id": 77.0575,
+        "score_at_bs_ood": 74.003333,
+        "max_acc_all": 75.748571,
+        "max_acc_id": 77.0575,
+        "max_acc_ood": 74.003333,
+        "save_95bs_mean": 71.564286,
+        "save_95bs_valid_n": 7,
+        "save_95bs_total_n": 7,
+        "delta_aiq_vs_replay_base": 3.646785,
+        "delta_aiq_vs_published_base": 3.646071,
+        "delta_aiq_vs_centered_emb": 3.558809,
+        "delta_aiq_vs_A_plain": 3.042619,
+        "delta_aiq_vs_C_svd160": 3.010357,
+        "delta_sbs_vs_replay_base": 1.186904,
+        "delta_sbs_vs_C_svd160": 1.193214,
+        "rtr12_wlt_vs_replay_base": null,
+        "rtr12_wlt_vs_published_base": null,
+        "cell84_wlt_vs_replay_base_2dp": null,
+        "cell84_wlt_vs_published_base_2dp": null
+      }
+    },
+    "standalone_per_split": {
+      "openspec_ID": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 71.68,
+          "acc_at_bs_cost": 72.98,
+          "max_acc": 72.87,
+          "save_95bs": 93.19,
+          "save_98bs": 83.84,
+          "save_100bs": 78.95
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 70.46,
+          "acc_at_bs_cost": 71.28,
+          "max_acc": 71.28,
+          "save_95bs": 90.46,
+          "save_98bs": 79.84,
+          "save_100bs": 69.91
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 70.83,
+          "acc_at_bs_cost": 71.81,
+          "max_acc": 71.81,
+          "save_95bs": 89.11,
+          "save_98bs": 83.32,
+          "save_100bs": 77.35
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 72.21,
+          "acc_at_bs_cost": 73.19,
+          "max_acc": 73.09,
+          "save_95bs": 92.88,
+          "save_98bs": 89.1,
+          "save_100bs": 83.36
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 70.99,
+          "acc_at_bs_cost": 72.02,
+          "max_acc": 72.02,
+          "save_95bs": 88.07,
+          "save_98bs": 79.43,
+          "save_100bs": 73.9,
+          "ver_auc": 75.96
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 71.8,
+          "acc_at_bs_cost": 73.19,
+          "max_acc": 73.19,
+          "save_95bs": 92.55,
+          "save_98bs": 85.72,
+          "save_100bs": 79.44,
+          "ver_auc": 78.06
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 71.75,
+          "acc_at_bs_cost": 72.98,
+          "max_acc": 72.98,
+          "save_95bs": 92.82,
+          "save_98bs": 84.71,
+          "save_100bs": 77.99,
+          "ver_auc": 78.38
+        }
+      },
+      "openspec_OOD": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 68.13,
+          "acc_at_bs_cost": 70.21,
+          "max_acc": 70.11,
+          "save_95bs": 63.29,
+          "save_98bs": 40.41,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 66.83,
+          "acc_at_bs_cost": 69.89,
+          "max_acc": 69.89,
+          "save_95bs": 29.99,
+          "save_98bs": 15.38,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 67.18,
+          "acc_at_bs_cost": 69.89,
+          "max_acc": 69.79,
+          "save_95bs": 30.4,
+          "save_98bs": 23.37,
+          "save_100bs": null
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 68.12,
+          "acc_at_bs_cost": 69.47,
+          "max_acc": 69.47,
+          "save_95bs": 66.87,
+          "save_98bs": 52.76,
+          "save_100bs": null
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 65.62,
+          "acc_at_bs_cost": 68.51,
+          "max_acc": 68.51,
+          "save_95bs": 33.77,
+          "save_98bs": null,
+          "save_100bs": null,
+          "ver_auc": 46.67
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 67.35,
+          "acc_at_bs_cost": 70.64,
+          "max_acc": 70.64,
+          "save_95bs": 40.5,
+          "save_98bs": 23.69,
+          "save_100bs": 11.17,
+          "ver_auc": 50.64
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 68.05,
+          "acc_at_bs_cost": 71.6,
+          "max_acc": 71.6,
+          "save_95bs": 49.73,
+          "save_98bs": 22.15,
+          "save_100bs": 16.41,
+          "ver_auc": 50.74
+        }
+      },
+      "rb2k_full6_ID": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 73.09,
+          "acc_at_bs_cost": 74.66,
+          "max_acc": 74.49,
+          "save_95bs": 89.57,
+          "save_98bs": 77.35,
+          "save_100bs": 39.96
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 73.67,
+          "acc_at_bs_cost": 75.02,
+          "max_acc": 75.02,
+          "save_95bs": 90.45,
+          "save_98bs": 85.03,
+          "save_100bs": 60.19
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 73.55,
+          "acc_at_bs_cost": 74.74,
+          "max_acc": 74.73,
+          "save_95bs": 90.45,
+          "save_98bs": 85.73,
+          "save_100bs": 56.0
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 73.1,
+          "acc_at_bs_cost": 74.29,
+          "max_acc": 74.29,
+          "save_95bs": 90.26,
+          "save_98bs": 78.34,
+          "save_100bs": 22.42
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 72.23,
+          "acc_at_bs_cost": 74.22,
+          "max_acc": 74.22,
+          "save_95bs": 83.52,
+          "save_98bs": 55.33,
+          "save_100bs": 22.42,
+          "ver_auc": 71.81
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 73.4,
+          "acc_at_bs_cost": 74.36,
+          "max_acc": 74.36,
+          "save_95bs": 90.21,
+          "save_98bs": 86.02,
+          "save_100bs": 57.68,
+          "ver_auc": 75.15
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 73.44,
+          "acc_at_bs_cost": 74.44,
+          "max_acc": 74.44,
+          "save_95bs": 90.14,
+          "save_98bs": 84.88,
+          "save_100bs": 61.51,
+          "ver_auc": 75.84
+        }
+      },
+      "rb2k_full6_OOD": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 69.22,
+          "acc_at_bs_cost": 74.11,
+          "max_acc": 74.11,
+          "save_95bs": 42.43,
+          "save_98bs": 17.48,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 71.02,
+          "acc_at_bs_cost": 73.49,
+          "max_acc": 73.49,
+          "save_95bs": 74.62,
+          "save_98bs": 31.56,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 71.2,
+          "acc_at_bs_cost": 74.1,
+          "max_acc": 74.1,
+          "save_95bs": 75.04,
+          "save_98bs": 42.26,
+          "save_100bs": null
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 72.09,
+          "acc_at_bs_cost": 73.99,
+          "max_acc": 73.91,
+          "save_95bs": 82.95,
+          "save_98bs": 66.41,
+          "save_100bs": null
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 69.48,
+          "acc_at_bs_cost": 73.35,
+          "max_acc": 73.35,
+          "save_95bs": 48.82,
+          "save_98bs": 18.1,
+          "save_100bs": null,
+          "ver_auc": 51.12
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 71.75,
+          "acc_at_bs_cost": 73.88,
+          "max_acc": 73.88,
+          "save_95bs": 82.03,
+          "save_98bs": 75.65,
+          "save_100bs": null,
+          "ver_auc": 51.44
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 71.94,
+          "acc_at_bs_cost": 74.07,
+          "max_acc": 74.07,
+          "save_95bs": 82.29,
+          "save_98bs": 72.89,
+          "save_100bs": null,
+          "ver_auc": 55.44
+        }
+      },
+      "sprout_hard_ID": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 80.65,
+          "acc_at_bs_cost": 81.76,
+          "max_acc": 81.52,
+          "save_95bs": 92.05,
+          "save_98bs": 90.95,
+          "save_100bs": 88.49
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 80.99,
+          "acc_at_bs_cost": 82.09,
+          "max_acc": 82.03,
+          "save_95bs": 92.52,
+          "save_98bs": 91.53,
+          "save_100bs": 89.15
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 81.42,
+          "acc_at_bs_cost": 82.65,
+          "max_acc": 82.54,
+          "save_95bs": 92.7,
+          "save_98bs": 91.64,
+          "save_100bs": 88.7
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 81.16,
+          "acc_at_bs_cost": 82.34,
+          "max_acc": 82.34,
+          "save_95bs": 92.72,
+          "save_98bs": 91.59,
+          "save_100bs": 89.67
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 80.74,
+          "acc_at_bs_cost": 82.07,
+          "max_acc": 82.07,
+          "save_95bs": 92.05,
+          "save_98bs": 89.77,
+          "save_100bs": 85.74,
+          "ver_auc": 70.24
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 80.99,
+          "acc_at_bs_cost": 82.23,
+          "max_acc": 82.23,
+          "save_95bs": 92.12,
+          "save_98bs": 91.35,
+          "save_100bs": 88.24,
+          "ver_auc": 72.79
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 81.05,
+          "acc_at_bs_cost": 82.28,
+          "max_acc": 82.28,
+          "save_95bs": 92.11,
+          "save_98bs": 91.3,
+          "save_100bs": 88.46,
+          "ver_auc": 73.05
+        }
+      },
+      "xrb_ID": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 73.35,
+          "acc_at_bs_cost": 78.04,
+          "max_acc": 77.98,
+          "save_95bs": 34.52,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 74.29,
+          "acc_at_bs_cost": 78.9,
+          "max_acc": 78.9,
+          "save_95bs": 44.7,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 74.57,
+          "acc_at_bs_cost": 79.48,
+          "max_acc": 79.48,
+          "save_95bs": 48.4,
+          "save_98bs": 23.58,
+          "save_100bs": null
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 75.1,
+          "acc_at_bs_cost": 79.48,
+          "max_acc": 79.48,
+          "save_95bs": 53.81,
+          "save_98bs": 32.23,
+          "save_100bs": null
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 73.07,
+          "acc_at_bs_cost": 77.4,
+          "max_acc": 77.4,
+          "save_95bs": 36.81,
+          "save_98bs": null,
+          "save_100bs": null,
+          "ver_auc": 73.72
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 73.93,
+          "acc_at_bs_cost": 78.39,
+          "max_acc": 78.39,
+          "save_95bs": 38.84,
+          "save_98bs": null,
+          "save_100bs": null,
+          "ver_auc": 76.03
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 74.17,
+          "acc_at_bs_cost": 78.53,
+          "max_acc": 78.53,
+          "save_95bs": 43.41,
+          "save_98bs": null,
+          "save_100bs": null,
+          "ver_auc": 76.76
+        }
+      },
+      "xrb_OOD": {
+        "Emb4B_RBF_JenC": {
+          "aiq_bs": 70.19,
+          "acc_at_bs_cost": 73.6,
+          "max_acc": 73.59,
+          "save_95bs": 20.82,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_1MoE": {
+          "aiq_bs": 71.37,
+          "acc_at_bs_cost": 74.42,
+          "max_acc": 74.41,
+          "save_95bs": 41.35,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "CapMap_MoER_v3_DualMoE": {
+          "aiq_bs": 71.33,
+          "acc_at_bs_cost": 74.99,
+          "max_acc": 74.92,
+          "save_95bs": 38.85,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "SameFwd_Dense_k4": {
+          "aiq_bs": 72.12,
+          "acc_at_bs_cost": 74.62,
+          "max_acc": 74.62,
+          "save_95bs": 46.65,
+          "save_98bs": null,
+          "save_100bs": null
+        },
+        "Step1_TF_Emb4B_T1": {
+          "aiq_bs": 71.4,
+          "acc_at_bs_cost": 75.96,
+          "max_acc": 75.96,
+          "save_95bs": 32.02,
+          "save_98bs": 10.59,
+          "save_100bs": null,
+          "ver_auc": 61.71
+        },
+        "Step1_TF_MoE_Plain_T1": {
+          "aiq_bs": 72.19,
+          "acc_at_bs_cost": 76.46,
+          "max_acc": 76.46,
+          "save_95bs": 47.18,
+          "save_98bs": 14.27,
+          "save_100bs": null,
+          "ver_auc": 65.74
+        },
+        "Step1_TF_MoE_IDF80_T1": {
+          "aiq_bs": 72.13,
+          "acc_at_bs_cost": 76.34,
+          "max_acc": 76.34,
+          "save_95bs": 50.45,
+          "save_98bs": 14.75,
+          "save_100bs": null,
+          "ver_auc": 65.4
+        }
+      }
+    }
+  },
+  "per_split_summary": [
+    {
+      "split_key": "openspec_ID",
+      "benchmark": "openspec",
+      "benchmark_name": "OpenSpec-940",
+      "regime": "ID",
+      "n_eval": 940,
+      "n_models": 5,
+      "n_folds": 5,
+      "aiq_published_base": 66.303333,
+      "aiq_replay_base": 66.303333,
+      "aiq_centered_emb": 67.228333,
+      "aiq_A_plain": 67.309167,
+      "aiq_B_shift_ent": 67.051667,
+      "aiq_C_svd160": 67.451667,
+      "aiq_D_shift_ent_svd160": 67.193333,
+      "aiq_R1_Tuned_Feat": 67.1275,
+      "delta_R1_vs_base_aiq": 0.824167,
+      "delta_R1_vs_A_plain_aiq": -0.181667,
+      "delta_R1_vs_C_svd160_aiq": -0.324167,
+      "sbs_replay_base": 69.743333,
+      "sbs_A_plain": 69.619167,
+      "sbs_C_svd160": 69.645,
+      "sbs_R1_Tuned_Feat": 69.734167,
+      "aiq_ctrl_emb_jenc": 66.82,
+      "aiq_plugin_m1_v3_0emb": 68.275,
+      "aiq_plugin_m2_v3_1moe": 71.024167,
+      "aiq_plugin_m2_v3_dualmoe": 71.163333,
+      "sbs_plugin_m1_v3_0emb": 70.070833,
+      "sbs_plugin_m2_v3_1moe": 72.144167,
+      "sbs_plugin_m2_v3_dualmoe": 72.100833,
+      "aiq_Emb4B_RBF_JenC": 71.68,
+      "aiq_CapMap_MoER_v3_1MoE": 70.46,
+      "aiq_CapMap_MoER_v3_DualMoE": 70.83,
+      "aiq_Step1_TF_Emb4B_T1": 70.99,
+      "aiq_Step1_TF_MoE_Plain_T1": 71.8,
+      "aiq_Step1_TF_MoE_IDF80_T1": 71.75,
+      "sbs_Step1_TF_Emb4B_T1": 72.02,
+      "sbs_Step1_TF_MoE_Plain_T1": 73.19,
+      "sbs_Step1_TF_MoE_IDF80_T1": 72.98
+    },
+    {
+      "split_key": "openspec_OOD",
+      "benchmark": "openspec",
+      "benchmark_name": "OpenSpec-940",
+      "regime": "OOD",
+      "n_eval": 940,
+      "n_models": 5,
+      "n_folds": 5,
+      "aiq_published_base": 64.780833,
+      "aiq_replay_base": 64.780833,
+      "aiq_centered_emb": 64.3,
+      "aiq_A_plain": 65.286667,
+      "aiq_B_shift_ent": 65.166667,
+      "aiq_C_svd160": 65.4775,
+      "aiq_D_shift_ent_svd160": 64.76,
+      "aiq_R1_Tuned_Feat": 65.6925,
+      "delta_R1_vs_base_aiq": 0.911667,
+      "delta_R1_vs_A_plain_aiq": 0.405833,
+      "delta_R1_vs_C_svd160_aiq": 0.215,
+      "sbs_replay_base": 69.504167,
+      "sbs_A_plain": 68.988333,
+      "sbs_C_svd160": 69.246667,
+      "sbs_R1_Tuned_Feat": 69.406667,
+      "aiq_ctrl_emb_jenc": 65.448333,
+      "aiq_plugin_m1_v3_0emb": 65.986667,
+      "aiq_plugin_m2_v3_1moe": 67.081667,
+      "aiq_plugin_m2_v3_dualmoe": 67.2325,
+      "sbs_plugin_m1_v3_0emb": 70.4,
+      "sbs_plugin_m2_v3_1moe": 70.106667,
+      "sbs_plugin_m2_v3_dualmoe": 69.901667,
+      "aiq_Emb4B_RBF_JenC": 68.13,
+      "aiq_CapMap_MoER_v3_1MoE": 66.83,
+      "aiq_CapMap_MoER_v3_DualMoE": 67.18,
+      "aiq_Step1_TF_Emb4B_T1": 65.62,
+      "aiq_Step1_TF_MoE_Plain_T1": 67.35,
+      "aiq_Step1_TF_MoE_IDF80_T1": 68.05,
+      "sbs_Step1_TF_Emb4B_T1": 68.51,
+      "sbs_Step1_TF_MoE_Plain_T1": 70.64,
+      "sbs_Step1_TF_MoE_IDF80_T1": 71.6
+    },
+    {
+      "split_key": "rb2k_full6_ID",
+      "benchmark": "rb2k_full6",
+      "benchmark_name": "RB-2000 Full-6 (w/ GPT-4)",
+      "regime": "ID",
+      "n_eval": 2000,
+      "n_models": 6,
+      "n_folds": 5,
+      "aiq_published_base": 69.5875,
+      "aiq_replay_base": 69.5875,
+      "aiq_centered_emb": 69.833333,
+      "aiq_A_plain": 70.310833,
+      "aiq_B_shift_ent": 70.005833,
+      "aiq_C_svd160": 70.130833,
+      "aiq_D_shift_ent_svd160": 70.0075,
+      "aiq_R1_Tuned_Feat": 69.9875,
+      "delta_R1_vs_base_aiq": 0.4,
+      "delta_R1_vs_A_plain_aiq": -0.323333,
+      "delta_R1_vs_C_svd160_aiq": -0.143333,
+      "sbs_replay_base": 74.0825,
+      "sbs_A_plain": 73.936667,
+      "sbs_C_svd160": 73.998333,
+      "sbs_R1_Tuned_Feat": 73.938333,
+      "aiq_ctrl_emb_jenc": 72.478333,
+      "aiq_plugin_m1_v3_0emb": 72.196667,
+      "aiq_plugin_m2_v3_1moe": 73.626667,
+      "aiq_plugin_m2_v3_dualmoe": 73.5625,
+      "sbs_plugin_m1_v3_0emb": 73.7475,
+      "sbs_plugin_m2_v3_1moe": 74.786667,
+      "sbs_plugin_m2_v3_dualmoe": 74.781667,
+      "aiq_Emb4B_RBF_JenC": 73.09,
+      "aiq_CapMap_MoER_v3_1MoE": 73.67,
+      "aiq_CapMap_MoER_v3_DualMoE": 73.55,
+      "aiq_Step1_TF_Emb4B_T1": 72.23,
+      "aiq_Step1_TF_MoE_Plain_T1": 73.4,
+      "aiq_Step1_TF_MoE_IDF80_T1": 73.44,
+      "sbs_Step1_TF_Emb4B_T1": 74.22,
+      "sbs_Step1_TF_MoE_Plain_T1": 74.36,
+      "sbs_Step1_TF_MoE_IDF80_T1": 74.44
+    },
+    {
+      "split_key": "rb2k_full6_OOD",
+      "benchmark": "rb2k_full6",
+      "benchmark_name": "RB-2000 Full-6 (w/ GPT-4)",
+      "regime": "OOD",
+      "n_eval": 2000,
+      "n_models": 6,
+      "n_folds": 8,
+      "aiq_published_base": 62.760833,
+      "aiq_replay_base": 62.760833,
+      "aiq_centered_emb": 62.666667,
+      "aiq_A_plain": 63.506667,
+      "aiq_B_shift_ent": 63.8625,
+      "aiq_C_svd160": 63.564167,
+      "aiq_D_shift_ent_svd160": 63.8,
+      "aiq_R1_Tuned_Feat": 64.664167,
+      "delta_R1_vs_base_aiq": 1.903333,
+      "delta_R1_vs_A_plain_aiq": 1.1575,
+      "delta_R1_vs_C_svd160_aiq": 1.1,
+      "sbs_replay_base": 73.580833,
+      "sbs_A_plain": 73.725833,
+      "sbs_C_svd160": 73.679167,
+      "sbs_R1_Tuned_Feat": 73.685833,
+      "aiq_ctrl_emb_jenc": 69.364167,
+      "aiq_plugin_m1_v3_0emb": 70.453333,
+      "aiq_plugin_m2_v3_1moe": 71.266667,
+      "aiq_plugin_m2_v3_dualmoe": 71.386667,
+      "sbs_plugin_m1_v3_0emb": 73.564167,
+      "sbs_plugin_m2_v3_1moe": 73.905,
+      "sbs_plugin_m2_v3_dualmoe": 74.141667,
+      "aiq_Emb4B_RBF_JenC": 69.22,
+      "aiq_CapMap_MoER_v3_1MoE": 71.02,
+      "aiq_CapMap_MoER_v3_DualMoE": 71.2,
+      "aiq_Step1_TF_Emb4B_T1": 69.48,
+      "aiq_Step1_TF_MoE_Plain_T1": 71.75,
+      "aiq_Step1_TF_MoE_IDF80_T1": 71.94,
+      "sbs_Step1_TF_Emb4B_T1": 73.35,
+      "sbs_Step1_TF_MoE_Plain_T1": 73.88,
+      "sbs_Step1_TF_MoE_IDF80_T1": 74.07
+    },
+    {
+      "split_key": "sprout_hard_ID",
+      "benchmark": "sprout_hard",
+      "benchmark_name": "SPROUT-Hard",
+      "regime": "ID",
+      "n_eval": 3451,
+      "n_models": 6,
+      "n_folds": 5,
+      "aiq_published_base": 80.1,
+      "aiq_replay_base": 80.100833,
+      "aiq_centered_emb": 80.165833,
+      "aiq_A_plain": 80.365833,
+      "aiq_B_shift_ent": 80.1475,
+      "aiq_C_svd160": 80.339167,
+      "aiq_D_shift_ent_svd160": 80.225833,
+      "aiq_R1_Tuned_Feat": 80.470833,
+      "delta_R1_vs_base_aiq": 0.37,
+      "delta_R1_vs_A_plain_aiq": 0.105,
+      "delta_R1_vs_C_svd160_aiq": 0.131667,
+      "sbs_replay_base": 81.650833,
+      "sbs_A_plain": 81.83,
+      "sbs_C_svd160": 81.811667,
+      "sbs_R1_Tuned_Feat": 81.950833,
+      "aiq_ctrl_emb_jenc": 80.604167,
+      "aiq_plugin_m1_v3_0emb": 80.816667,
+      "aiq_plugin_m2_v3_1moe": 81.1075,
+      "aiq_plugin_m2_v3_dualmoe": 81.410833,
+      "sbs_plugin_m1_v3_0emb": 82.135833,
+      "sbs_plugin_m2_v3_1moe": 82.289167,
+      "sbs_plugin_m2_v3_dualmoe": 82.661667,
+      "aiq_Emb4B_RBF_JenC": 80.65,
+      "aiq_CapMap_MoER_v3_1MoE": 80.99,
+      "aiq_CapMap_MoER_v3_DualMoE": 81.42,
+      "aiq_Step1_TF_Emb4B_T1": 80.74,
+      "aiq_Step1_TF_MoE_Plain_T1": 80.99,
+      "aiq_Step1_TF_MoE_IDF80_T1": 81.05,
+      "sbs_Step1_TF_Emb4B_T1": 82.07,
+      "sbs_Step1_TF_MoE_Plain_T1": 82.23,
+      "sbs_Step1_TF_MoE_IDF80_T1": 82.28
+    },
+    {
+      "split_key": "xrb_ID",
+      "benchmark": "xrb",
+      "benchmark_name": "xRouteBench-8.2K",
+      "regime": "ID",
+      "n_eval": 3729,
+      "n_models": 6,
+      "n_folds": 1,
+      "aiq_published_base": 72.323333,
+      "aiq_replay_base": 72.318333,
+      "aiq_centered_emb": 72.249167,
+      "aiq_A_plain": 72.8125,
+      "aiq_B_shift_ent": 72.956667,
+      "aiq_C_svd160": 72.750833,
+      "aiq_D_shift_ent_svd160": 72.9275,
+      "aiq_R1_Tuned_Feat": 72.671667,
+      "delta_R1_vs_base_aiq": 0.353333,
+      "delta_R1_vs_A_plain_aiq": -0.140833,
+      "delta_R1_vs_C_svd160_aiq": -0.079167,
+      "sbs_replay_base": 78.454167,
+      "sbs_A_plain": 78.123333,
+      "sbs_C_svd160": 78.434167,
+      "sbs_R1_Tuned_Feat": 78.106667,
+      "aiq_ctrl_emb_jenc": 72.433333,
+      "aiq_plugin_m1_v3_0emb": 73.463333,
+      "aiq_plugin_m2_v3_1moe": 74.3325,
+      "aiq_plugin_m2_v3_dualmoe": 74.625833,
+      "sbs_plugin_m1_v3_0emb": 78.430833,
+      "sbs_plugin_m2_v3_1moe": 78.891667,
+      "sbs_plugin_m2_v3_dualmoe": 79.4625,
+      "aiq_Emb4B_RBF_JenC": 73.35,
+      "aiq_CapMap_MoER_v3_1MoE": 74.29,
+      "aiq_CapMap_MoER_v3_DualMoE": 74.57,
+      "aiq_Step1_TF_Emb4B_T1": 73.07,
+      "aiq_Step1_TF_MoE_Plain_T1": 73.93,
+      "aiq_Step1_TF_MoE_IDF80_T1": 74.17,
+      "sbs_Step1_TF_Emb4B_T1": 77.4,
+      "sbs_Step1_TF_MoE_Plain_T1": 78.39,
+      "sbs_Step1_TF_MoE_IDF80_T1": 78.53
+    },
+    {
+      "split_key": "xrb_OOD",
+      "benchmark": "xrb",
+      "benchmark_name": "xRouteBench-8.2K",
+      "regime": "OOD",
+      "n_eval": 8217,
+      "n_models": 6,
+      "n_folds": 13,
+      "aiq_published_base": 71.151667,
+      "aiq_replay_base": 71.150833,
+      "aiq_centered_emb": 71.175,
+      "aiq_A_plain": 71.64,
+      "aiq_B_shift_ent": 71.704167,
+      "aiq_C_svd160": 71.743333,
+      "aiq_D_shift_ent_svd160": 71.651667,
+      "aiq_R1_Tuned_Feat": 71.196667,
+      "delta_R1_vs_base_aiq": 0.045833,
+      "delta_R1_vs_A_plain_aiq": -0.443333,
+      "delta_R1_vs_C_svd160_aiq": -0.546667,
+      "sbs_replay_base": 74.915833,
+      "sbs_A_plain": 74.9825,
+      "sbs_C_svd160": 75.0725,
+      "sbs_R1_Tuned_Feat": 74.709167,
+      "aiq_ctrl_emb_jenc": 70.814167,
+      "aiq_plugin_m1_v3_0emb": 71.370833,
+      "aiq_plugin_m2_v3_1moe": 71.574167,
+      "aiq_plugin_m2_v3_dualmoe": 71.470833,
+      "sbs_plugin_m1_v3_0emb": 75.3275,
+      "sbs_plugin_m2_v3_1moe": 74.841667,
+      "sbs_plugin_m2_v3_dualmoe": 75.181667,
+      "aiq_Emb4B_RBF_JenC": 70.19,
+      "aiq_CapMap_MoER_v3_1MoE": 71.37,
+      "aiq_CapMap_MoER_v3_DualMoE": 71.33,
+      "aiq_Step1_TF_Emb4B_T1": 71.4,
+      "aiq_Step1_TF_MoE_Plain_T1": 72.19,
+      "aiq_Step1_TF_MoE_IDF80_T1": 72.13,
+      "sbs_Step1_TF_Emb4B_T1": 75.96,
+      "sbs_Step1_TF_MoE_Plain_T1": 76.46,
+      "sbs_Step1_TF_MoE_IDF80_T1": 76.34
+    }
+  ],
+  "per_router_summary": [
+    {
+      "router_idx": 0,
+      "router_name": "Avengers-Pro (minmax)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.358571,
+      "aiq_replay_base": 69.358571,
+      "aiq_centered_emb": 69.817143,
+      "aiq_A_plain": 69.605714,
+      "aiq_B_shift_ent": 69.921429,
+      "aiq_C_svd160": 69.822857,
+      "aiq_D_shift_ent_svd160": 69.905714,
+      "aiq_R1_Tuned_Feat": 70.284286,
+      "aiq_ctrl_emb_jenc": 70.907143,
+      "aiq_plugin_m1_v3_0emb": 71.805714,
+      "aiq_plugin_m2_v3_1moe": 72.871429,
+      "aiq_plugin_m2_v3_dualmoe": 72.932857,
+      "delta_R1_vs_replay_base_aiq": 0.925714,
+      "delta_R1_vs_published_base_aiq": 0.925714,
+      "delta_R1_vs_centered_emb_aiq": 0.467143,
+      "delta_R1_vs_A_plain_aiq": 0.678571,
+      "delta_R1_vs_C_svd160_aiq": 0.461429,
+      "id_aiq_replay_base": 71.9075,
+      "id_aiq_C_svd160": 72.3875,
+      "id_aiq_R1_Tuned_Feat": 72.2025,
+      "id_delta_R1_vs_base_aiq": 0.295,
+      "id_delta_R1_vs_C_aiq": -0.185,
+      "ood_aiq_replay_base": 65.96,
+      "ood_aiq_C_svd160": 66.403333,
+      "ood_aiq_R1_Tuned_Feat": 67.726667,
+      "ood_delta_R1_vs_base_aiq": 1.766667,
+      "ood_delta_R1_vs_C_aiq": 1.323333,
+      "sbs_replay_base": 74.485714,
+      "sbs_centered_emb": 74.625714,
+      "sbs_A_plain": 73.488571,
+      "sbs_C_svd160": 74.301429,
+      "sbs_R1_Tuned_Feat": 74.195714,
+      "delta_R1_vs_replay_base_sbs": -0.29,
+      "delta_R1_vs_C_svd160_sbs": -0.105714,
+      "max_acc_replay_base": 74.41,
+      "max_acc_C_svd160": 74.268571,
+      "max_acc_R1_Tuned_Feat": 74.151429,
+      "save_95bs_replay_base": 37.46,
+      "save_95bs_C_svd160": 42.644286,
+      "save_95bs_R1_Tuned_Feat": 48.212857,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "4/3/0",
+      "wlt_R1_vs_published": "4/3/0",
+      "wlt_R1_vs_centered": "4/3/0",
+      "wlt_R1_vs_A_plain": "4/3/0",
+      "wlt_R1_vs_C_svd160": "3/4/0"
+    },
+    {
+      "router_idx": 1,
+      "router_name": "Avengers-Pro (raw)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.534286,
+      "aiq_replay_base": 69.534286,
+      "aiq_centered_emb": 69.364286,
+      "aiq_A_plain": 69.7,
+      "aiq_B_shift_ent": 69.717143,
+      "aiq_C_svd160": 69.8,
+      "aiq_D_shift_ent_svd160": 69.592857,
+      "aiq_R1_Tuned_Feat": 70.354286,
+      "aiq_ctrl_emb_jenc": 71.174286,
+      "aiq_plugin_m1_v3_0emb": 72.031429,
+      "aiq_plugin_m2_v3_1moe": 72.868571,
+      "aiq_plugin_m2_v3_dualmoe": 72.951429,
+      "delta_R1_vs_replay_base_aiq": 0.82,
+      "delta_R1_vs_published_base_aiq": 0.82,
+      "delta_R1_vs_centered_emb_aiq": 0.99,
+      "delta_R1_vs_A_plain_aiq": 0.654286,
+      "delta_R1_vs_C_svd160_aiq": 0.554286,
+      "id_aiq_replay_base": 72.2525,
+      "id_aiq_C_svd160": 72.2675,
+      "id_aiq_R1_Tuned_Feat": 72.3825,
+      "id_delta_R1_vs_base_aiq": 0.13,
+      "id_delta_R1_vs_C_aiq": 0.115,
+      "ood_aiq_replay_base": 65.91,
+      "ood_aiq_C_svd160": 66.51,
+      "ood_aiq_R1_Tuned_Feat": 67.65,
+      "ood_delta_R1_vs_base_aiq": 1.74,
+      "ood_delta_R1_vs_C_aiq": 1.14,
+      "sbs_replay_base": 74.941429,
+      "sbs_centered_emb": 74.332857,
+      "sbs_A_plain": 74.385714,
+      "sbs_C_svd160": 74.384286,
+      "sbs_R1_Tuned_Feat": 74.577143,
+      "delta_R1_vs_replay_base_sbs": -0.364286,
+      "delta_R1_vs_C_svd160_sbs": 0.192857,
+      "max_acc_replay_base": 74.792857,
+      "max_acc_C_svd160": 74.375714,
+      "max_acc_R1_Tuned_Feat": 74.488571,
+      "save_95bs_replay_base": 39.91,
+      "save_95bs_C_svd160": 37.657143,
+      "save_95bs_R1_Tuned_Feat": 43.865714,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "5/2/0",
+      "wlt_R1_vs_published": "5/2/0",
+      "wlt_R1_vs_centered": "5/2/0",
+      "wlt_R1_vs_A_plain": "6/1/0",
+      "wlt_R1_vs_C_svd160": "5/2/0"
+    },
+    {
+      "router_idx": 2,
+      "router_name": "JiSi-Retrieval (kNN)",
+      "in_r1_proxy": true,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.64,
+      "aiq_replay_base": 69.64,
+      "aiq_centered_emb": 69.737143,
+      "aiq_A_plain": 69.58,
+      "aiq_B_shift_ent": 70.37,
+      "aiq_C_svd160": 69.708571,
+      "aiq_D_shift_ent_svd160": 70.394286,
+      "aiq_R1_Tuned_Feat": 69.751429,
+      "aiq_ctrl_emb_jenc": 70.978571,
+      "aiq_plugin_m1_v3_0emb": 71.612857,
+      "aiq_plugin_m2_v3_1moe": 72.872857,
+      "aiq_plugin_m2_v3_dualmoe": 73.065714,
+      "delta_R1_vs_replay_base_aiq": 0.111429,
+      "delta_R1_vs_published_base_aiq": 0.111429,
+      "delta_R1_vs_centered_emb_aiq": 0.014286,
+      "delta_R1_vs_A_plain_aiq": 0.171429,
+      "delta_R1_vs_C_svd160_aiq": 0.042857,
+      "id_aiq_replay_base": 72.225,
+      "id_aiq_C_svd160": 72.0525,
+      "id_aiq_R1_Tuned_Feat": 72.1625,
+      "id_delta_R1_vs_base_aiq": -0.0625,
+      "id_delta_R1_vs_C_aiq": 0.11,
+      "ood_aiq_replay_base": 66.193333,
+      "ood_aiq_C_svd160": 66.583333,
+      "ood_aiq_R1_Tuned_Feat": 66.536667,
+      "ood_delta_R1_vs_base_aiq": 0.343333,
+      "ood_delta_R1_vs_C_aiq": -0.046667,
+      "sbs_replay_base": 74.164286,
+      "sbs_centered_emb": 74.294286,
+      "sbs_A_plain": 73.71,
+      "sbs_C_svd160": 73.672857,
+      "sbs_R1_Tuned_Feat": 73.455714,
+      "delta_R1_vs_replay_base_sbs": -0.708571,
+      "delta_R1_vs_C_svd160_sbs": -0.217143,
+      "max_acc_replay_base": 74.062857,
+      "max_acc_C_svd160": 73.615714,
+      "max_acc_R1_Tuned_Feat": 73.428571,
+      "save_95bs_replay_base": 36.981429,
+      "save_95bs_C_svd160": 40.807143,
+      "save_95bs_R1_Tuned_Feat": 44.746667,
+      "save_95bs_R1_valid_n": 6,
+      "wlt_R1_vs_base": "4/3/0",
+      "wlt_R1_vs_published": "4/3/0",
+      "wlt_R1_vs_centered": "4/3/0",
+      "wlt_R1_vs_A_plain": "5/2/0",
+      "wlt_R1_vs_C_svd160": "4/3/0"
+    },
+    {
+      "router_idx": 3,
+      "router_name": "RouteLLM (Pairwise)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 68.948571,
+      "aiq_replay_base": 68.948571,
+      "aiq_centered_emb": 68.782857,
+      "aiq_A_plain": 69.384286,
+      "aiq_B_shift_ent": 69.284286,
+      "aiq_C_svd160": 69.464286,
+      "aiq_D_shift_ent_svd160": 69.201429,
+      "aiq_R1_Tuned_Feat": 69.544286,
+      "aiq_ctrl_emb_jenc": 70.982857,
+      "aiq_plugin_m1_v3_0emb": 71.054286,
+      "aiq_plugin_m2_v3_1moe": 72.86,
+      "aiq_plugin_m2_v3_dualmoe": 72.964286,
+      "delta_R1_vs_replay_base_aiq": 0.595714,
+      "delta_R1_vs_published_base_aiq": 0.595714,
+      "delta_R1_vs_centered_emb_aiq": 0.761429,
+      "delta_R1_vs_A_plain_aiq": 0.16,
+      "delta_R1_vs_C_svd160_aiq": 0.08,
+      "id_aiq_replay_base": 71.43,
+      "id_aiq_C_svd160": 72.0075,
+      "id_aiq_R1_Tuned_Feat": 71.775,
+      "id_delta_R1_vs_base_aiq": 0.345,
+      "id_delta_R1_vs_C_aiq": -0.2325,
+      "ood_aiq_replay_base": 65.64,
+      "ood_aiq_C_svd160": 66.073333,
+      "ood_aiq_R1_Tuned_Feat": 66.57,
+      "ood_delta_R1_vs_base_aiq": 0.93,
+      "ood_delta_R1_vs_C_aiq": 0.496667,
+      "sbs_replay_base": 75.02,
+      "sbs_centered_emb": 74.501429,
+      "sbs_A_plain": 75.07,
+      "sbs_C_svd160": 75.521429,
+      "sbs_R1_Tuned_Feat": 75.472857,
+      "delta_R1_vs_replay_base_sbs": 0.452857,
+      "delta_R1_vs_C_svd160_sbs": -0.048571,
+      "max_acc_replay_base": 74.935714,
+      "max_acc_C_svd160": 75.502857,
+      "max_acc_R1_Tuned_Feat": 75.365714,
+      "save_95bs_replay_base": 39.958571,
+      "save_95bs_C_svd160": 45.574286,
+      "save_95bs_R1_Tuned_Feat": 45.634286,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "4/3/0",
+      "wlt_R1_vs_published": "4/3/0",
+      "wlt_R1_vs_centered": "3/4/0",
+      "wlt_R1_vs_A_plain": "2/5/0",
+      "wlt_R1_vs_C_svd160": "2/5/0"
+    },
+    {
+      "router_idx": 4,
+      "router_name": "RouterDC (Contrast.)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 68.577143,
+      "aiq_replay_base": 68.577143,
+      "aiq_centered_emb": 68.615714,
+      "aiq_A_plain": 69.46,
+      "aiq_B_shift_ent": 69.004286,
+      "aiq_C_svd160": 69.182857,
+      "aiq_D_shift_ent_svd160": 68.738571,
+      "aiq_R1_Tuned_Feat": 69.66,
+      "aiq_ctrl_emb_jenc": 70.967143,
+      "aiq_plugin_m1_v3_0emb": 71.238571,
+      "aiq_plugin_m2_v3_1moe": 72.847143,
+      "aiq_plugin_m2_v3_dualmoe": 72.974286,
+      "delta_R1_vs_replay_base_aiq": 1.082857,
+      "delta_R1_vs_published_base_aiq": 1.082857,
+      "delta_R1_vs_centered_emb_aiq": 1.044286,
+      "delta_R1_vs_A_plain_aiq": 0.2,
+      "delta_R1_vs_C_svd160_aiq": 0.477143,
+      "id_aiq_replay_base": 70.6625,
+      "id_aiq_C_svd160": 71.525,
+      "id_aiq_R1_Tuned_Feat": 71.9625,
+      "id_delta_R1_vs_base_aiq": 1.3,
+      "id_delta_R1_vs_C_aiq": 0.4375,
+      "ood_aiq_replay_base": 65.796667,
+      "ood_aiq_C_svd160": 66.06,
+      "ood_aiq_R1_Tuned_Feat": 66.59,
+      "ood_delta_R1_vs_base_aiq": 0.793333,
+      "ood_delta_R1_vs_C_aiq": 0.53,
+      "sbs_replay_base": 74.881429,
+      "sbs_centered_emb": 74.871429,
+      "sbs_A_plain": 75.082857,
+      "sbs_C_svd160": 75.115714,
+      "sbs_R1_Tuned_Feat": 75.515714,
+      "delta_R1_vs_replay_base_sbs": 0.634286,
+      "delta_R1_vs_C_svd160_sbs": 0.4,
+      "max_acc_replay_base": 74.841429,
+      "max_acc_C_svd160": 75.055714,
+      "max_acc_R1_Tuned_Feat": 75.45,
+      "save_95bs_replay_base": 34.781429,
+      "save_95bs_C_svd160": 37.055714,
+      "save_95bs_R1_Tuned_Feat": 40.995714,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "6/1/0",
+      "wlt_R1_vs_published": "6/1/0",
+      "wlt_R1_vs_centered": "7/0/0",
+      "wlt_R1_vs_A_plain": "4/3/0",
+      "wlt_R1_vs_C_svd160": "6/1/0"
+    },
+    {
+      "router_idx": 5,
+      "router_name": "IRT-Router (ACL'25)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.932857,
+      "aiq_replay_base": 69.932857,
+      "aiq_centered_emb": 69.978571,
+      "aiq_A_plain": 70.898571,
+      "aiq_B_shift_ent": 70.53,
+      "aiq_C_svd160": 70.962857,
+      "aiq_D_shift_ent_svd160": 70.56,
+      "aiq_R1_Tuned_Feat": 70.844286,
+      "aiq_ctrl_emb_jenc": 71.321429,
+      "aiq_plugin_m1_v3_0emb": 72.184286,
+      "aiq_plugin_m2_v3_1moe": 72.877143,
+      "aiq_plugin_m2_v3_dualmoe": 72.967143,
+      "delta_R1_vs_replay_base_aiq": 0.911429,
+      "delta_R1_vs_published_base_aiq": 0.911429,
+      "delta_R1_vs_centered_emb_aiq": 0.865714,
+      "delta_R1_vs_A_plain_aiq": -0.054286,
+      "delta_R1_vs_C_svd160_aiq": -0.118571,
+      "id_aiq_replay_base": 72.4925,
+      "id_aiq_C_svd160": 73.4375,
+      "id_aiq_R1_Tuned_Feat": 73.2,
+      "id_delta_R1_vs_base_aiq": 0.7075,
+      "id_delta_R1_vs_C_aiq": -0.2375,
+      "ood_aiq_replay_base": 66.52,
+      "ood_aiq_C_svd160": 67.663333,
+      "ood_aiq_R1_Tuned_Feat": 67.703333,
+      "ood_delta_R1_vs_base_aiq": 1.183333,
+      "ood_delta_R1_vs_C_aiq": 0.04,
+      "sbs_replay_base": 74.888571,
+      "sbs_centered_emb": 74.981429,
+      "sbs_A_plain": 74.908571,
+      "sbs_C_svd160": 74.982857,
+      "sbs_R1_Tuned_Feat": 74.962857,
+      "delta_R1_vs_replay_base_sbs": 0.074286,
+      "delta_R1_vs_C_svd160_sbs": -0.02,
+      "max_acc_replay_base": 74.858571,
+      "max_acc_C_svd160": 74.931429,
+      "max_acc_R1_Tuned_Feat": 74.861429,
+      "save_95bs_replay_base": 42.247143,
+      "save_95bs_C_svd160": 51.015714,
+      "save_95bs_R1_Tuned_Feat": 48.062857,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "5/1/1",
+      "wlt_R1_vs_published": "5/1/1",
+      "wlt_R1_vs_centered": "6/1/0",
+      "wlt_R1_vs_A_plain": "3/4/0",
+      "wlt_R1_vs_C_svd160": "2/5/0"
+    },
+    {
+      "router_idx": 6,
+      "router_name": "EmbedLLM (ICLR'25)",
+      "in_r1_proxy": true,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.51,
+      "aiq_replay_base": 69.51,
+      "aiq_centered_emb": 69.64,
+      "aiq_A_plain": 70.001429,
+      "aiq_B_shift_ent": 69.605714,
+      "aiq_C_svd160": 70.217143,
+      "aiq_D_shift_ent_svd160": 69.678571,
+      "aiq_R1_Tuned_Feat": 70.207143,
+      "aiq_ctrl_emb_jenc": 70.868571,
+      "aiq_plugin_m1_v3_0emb": 71.884286,
+      "aiq_plugin_m2_v3_1moe": 72.862857,
+      "aiq_plugin_m2_v3_dualmoe": 72.972857,
+      "delta_R1_vs_replay_base_aiq": 0.697143,
+      "delta_R1_vs_published_base_aiq": 0.697143,
+      "delta_R1_vs_centered_emb_aiq": 0.567143,
+      "delta_R1_vs_A_plain_aiq": 0.205714,
+      "delta_R1_vs_C_svd160_aiq": -0.01,
+      "id_aiq_replay_base": 71.8375,
+      "id_aiq_C_svd160": 72.4975,
+      "id_aiq_R1_Tuned_Feat": 72.3925,
+      "id_delta_R1_vs_base_aiq": 0.555,
+      "id_delta_R1_vs_C_aiq": -0.105,
+      "ood_aiq_replay_base": 66.406667,
+      "ood_aiq_C_svd160": 67.176667,
+      "ood_aiq_R1_Tuned_Feat": 67.293333,
+      "ood_delta_R1_vs_base_aiq": 0.886667,
+      "ood_delta_R1_vs_C_aiq": 0.116667,
+      "sbs_replay_base": 74.362857,
+      "sbs_centered_emb": 74.445714,
+      "sbs_A_plain": 74.874286,
+      "sbs_C_svd160": 74.922857,
+      "sbs_R1_Tuned_Feat": 74.557143,
+      "delta_R1_vs_replay_base_sbs": 0.194286,
+      "delta_R1_vs_C_svd160_sbs": -0.365714,
+      "max_acc_replay_base": 74.311429,
+      "max_acc_C_svd160": 74.888571,
+      "max_acc_R1_Tuned_Feat": 74.541429,
+      "save_95bs_replay_base": 42.507143,
+      "save_95bs_C_svd160": 42.538571,
+      "save_95bs_R1_Tuned_Feat": 45.81,
+      "save_95bs_R1_valid_n": 6,
+      "wlt_R1_vs_base": "5/2/0",
+      "wlt_R1_vs_published": "5/2/0",
+      "wlt_R1_vs_centered": "4/3/0",
+      "wlt_R1_vs_A_plain": "4/3/0",
+      "wlt_R1_vs_C_svd160": "3/4/0"
+    },
+    {
+      "router_idx": 7,
+      "router_name": "GraphRouter (ICLR'25)",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.362857,
+      "aiq_replay_base": 69.362857,
+      "aiq_centered_emb": 69.758571,
+      "aiq_A_plain": 69.641429,
+      "aiq_B_shift_ent": 70.718571,
+      "aiq_C_svd160": 69.61,
+      "aiq_D_shift_ent_svd160": 70.62,
+      "aiq_R1_Tuned_Feat": 69.828571,
+      "aiq_ctrl_emb_jenc": 71.084286,
+      "aiq_plugin_m1_v3_0emb": 71.804286,
+      "aiq_plugin_m2_v3_1moe": 72.921429,
+      "aiq_plugin_m2_v3_dualmoe": 73.045714,
+      "delta_R1_vs_replay_base_aiq": 0.465714,
+      "delta_R1_vs_published_base_aiq": 0.465714,
+      "delta_R1_vs_centered_emb_aiq": 0.07,
+      "delta_R1_vs_A_plain_aiq": 0.187143,
+      "delta_R1_vs_C_svd160_aiq": 0.218571,
+      "id_aiq_replay_base": 71.76,
+      "id_aiq_C_svd160": 72.2125,
+      "id_aiq_R1_Tuned_Feat": 72.5025,
+      "id_delta_R1_vs_base_aiq": 0.7425,
+      "id_delta_R1_vs_C_aiq": 0.29,
+      "ood_aiq_replay_base": 66.166667,
+      "ood_aiq_C_svd160": 66.14,
+      "ood_aiq_R1_Tuned_Feat": 66.263333,
+      "ood_delta_R1_vs_base_aiq": 0.096667,
+      "ood_delta_R1_vs_C_aiq": 0.123333,
+      "sbs_replay_base": 74.244286,
+      "sbs_centered_emb": 74.577143,
+      "sbs_A_plain": 73.312857,
+      "sbs_C_svd160": 73.305714,
+      "sbs_R1_Tuned_Feat": 73.401429,
+      "delta_R1_vs_replay_base_sbs": -0.842857,
+      "delta_R1_vs_C_svd160_sbs": 0.095714,
+      "max_acc_replay_base": 74.22,
+      "max_acc_C_svd160": 73.272857,
+      "max_acc_R1_Tuned_Feat": 73.35,
+      "save_95bs_replay_base": 34.654286,
+      "save_95bs_C_svd160": 50.5925,
+      "save_95bs_R1_Tuned_Feat": 45.458,
+      "save_95bs_R1_valid_n": 5,
+      "wlt_R1_vs_base": "6/1/0",
+      "wlt_R1_vs_published": "6/1/0",
+      "wlt_R1_vs_centered": "5/2/0",
+      "wlt_R1_vs_A_plain": "4/3/0",
+      "wlt_R1_vs_C_svd160": "4/3/0"
+    },
+    {
+      "router_idx": 8,
+      "router_name": "CARROT / HybridLLM",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 69.477143,
+      "aiq_replay_base": 69.468571,
+      "aiq_centered_emb": 69.454286,
+      "aiq_A_plain": 71.154286,
+      "aiq_B_shift_ent": 70.364286,
+      "aiq_C_svd160": 71.231429,
+      "aiq_D_shift_ent_svd160": 70.427143,
+      "aiq_R1_Tuned_Feat": 70.824286,
+      "aiq_ctrl_emb_jenc": 70.722857,
+      "aiq_plugin_m1_v3_0emb": 72.255714,
+      "aiq_plugin_m2_v3_1moe": 72.821429,
+      "aiq_plugin_m2_v3_dualmoe": 72.97,
+      "delta_R1_vs_replay_base_aiq": 1.355714,
+      "delta_R1_vs_published_base_aiq": 1.347143,
+      "delta_R1_vs_centered_emb_aiq": 1.37,
+      "delta_R1_vs_A_plain_aiq": -0.33,
+      "delta_R1_vs_C_svd160_aiq": -0.407143,
+      "id_aiq_replay_base": 72.275,
+      "id_aiq_C_svd160": 73.5625,
+      "id_aiq_R1_Tuned_Feat": 73.14,
+      "id_delta_R1_vs_base_aiq": 0.865,
+      "id_delta_R1_vs_C_aiq": -0.4225,
+      "ood_aiq_replay_base": 65.726667,
+      "ood_aiq_C_svd160": 68.123333,
+      "ood_aiq_R1_Tuned_Feat": 67.736667,
+      "ood_delta_R1_vs_base_aiq": 2.01,
+      "ood_delta_R1_vs_C_aiq": -0.386667,
+      "sbs_replay_base": 74.405714,
+      "sbs_centered_emb": 74.49,
+      "sbs_A_plain": 74.942857,
+      "sbs_C_svd160": 74.842857,
+      "sbs_R1_Tuned_Feat": 74.777143,
+      "delta_R1_vs_replay_base_sbs": 0.371429,
+      "delta_R1_vs_C_svd160_sbs": -0.065714,
+      "max_acc_replay_base": 74.392857,
+      "max_acc_C_svd160": 74.821429,
+      "max_acc_R1_Tuned_Feat": 74.751429,
+      "save_95bs_replay_base": 41.467143,
+      "save_95bs_C_svd160": 54.091429,
+      "save_95bs_R1_Tuned_Feat": 46.354286,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "6/1/0",
+      "wlt_R1_vs_published": "6/1/0",
+      "wlt_R1_vs_centered": "7/0/0",
+      "wlt_R1_vs_A_plain": "3/4/0",
+      "wlt_R1_vs_C_svd160": "3/4/0"
+    },
+    {
+      "router_idx": 9,
+      "router_name": "RouterBench MLP",
+      "in_r1_proxy": false,
+      "published_source": "moer_capmap_v3_10router",
+      "aiq_published_base": 68.831429,
+      "aiq_replay_base": 68.831429,
+      "aiq_centered_emb": 69.007143,
+      "aiq_A_plain": 70.058571,
+      "aiq_B_shift_ent": 69.344286,
+      "aiq_C_svd160": 69.907143,
+      "aiq_D_shift_ent_svd160": 69.315714,
+      "aiq_R1_Tuned_Feat": 69.094286,
+      "aiq_ctrl_emb_jenc": 70.055714,
+      "aiq_plugin_m1_v3_0emb": 70.77,
+      "aiq_plugin_m2_v3_1moe": 72.83,
+      "aiq_plugin_m2_v3_dualmoe": 72.99,
+      "delta_R1_vs_replay_base_aiq": 0.262857,
+      "delta_R1_vs_published_base_aiq": 0.262857,
+      "delta_R1_vs_centered_emb_aiq": 0.087143,
+      "delta_R1_vs_A_plain_aiq": -0.964286,
+      "delta_R1_vs_C_svd160_aiq": -0.812857,
+      "id_aiq_replay_base": 71.5075,
+      "id_aiq_C_svd160": 72.5725,
+      "id_aiq_R1_Tuned_Feat": 71.7125,
+      "id_delta_R1_vs_base_aiq": 0.205,
+      "id_delta_R1_vs_C_aiq": -0.86,
+      "ood_aiq_replay_base": 65.263333,
+      "ood_aiq_C_svd160": 66.353333,
+      "ood_aiq_R1_Tuned_Feat": 65.603333,
+      "ood_delta_R1_vs_base_aiq": 0.34,
+      "ood_delta_R1_vs_C_aiq": -0.75,
+      "sbs_replay_base": 72.624286,
+      "sbs_centered_emb": 73.221429,
+      "sbs_A_plain": 73.655714,
+      "sbs_C_svd160": 73.398571,
+      "sbs_R1_Tuned_Feat": 73.078571,
+      "delta_R1_vs_replay_base_sbs": 0.454286,
+      "delta_R1_vs_C_svd160_sbs": -0.32,
+      "max_acc_replay_base": 72.46,
+      "max_acc_C_svd160": 73.36,
+      "max_acc_R1_Tuned_Feat": 73.028571,
+      "save_95bs_replay_base": 40.541667,
+      "save_95bs_C_svd160": 51.278333,
+      "save_95bs_R1_Tuned_Feat": 45.228333,
+      "save_95bs_R1_valid_n": 6,
+      "wlt_R1_vs_base": "4/3/0",
+      "wlt_R1_vs_published": "4/3/0",
+      "wlt_R1_vs_centered": "5/2/0",
+      "wlt_R1_vs_A_plain": "0/7/0",
+      "wlt_R1_vs_C_svd160": "2/5/0"
+    },
+    {
+      "router_idx": 10,
+      "router_name": "UniRoute (ICLR'26)",
+      "in_r1_proxy": false,
+      "published_source": "sota_2026_bases",
+      "aiq_published_base": 70.318571,
+      "aiq_replay_base": 70.318571,
+      "aiq_centered_emb": 70.467143,
+      "aiq_A_plain": 71.022857,
+      "aiq_B_shift_ent": 71.207143,
+      "aiq_C_svd160": 71.047143,
+      "aiq_D_shift_ent_svd160": 71.101429,
+      "aiq_R1_Tuned_Feat": 71.212857,
+      "aiq_ctrl_emb_jenc": 72.034286,
+      "aiq_plugin_m1_v3_0emb": 72.388571,
+      "aiq_plugin_m2_v3_1moe": 72.847143,
+      "aiq_plugin_m2_v3_dualmoe": 72.961429,
+      "delta_R1_vs_replay_base_aiq": 0.894286,
+      "delta_R1_vs_published_base_aiq": 0.894286,
+      "delta_R1_vs_centered_emb_aiq": 0.745714,
+      "delta_R1_vs_A_plain_aiq": 0.19,
+      "delta_R1_vs_C_svd160_aiq": 0.165714,
+      "id_aiq_replay_base": 72.7425,
+      "id_aiq_C_svd160": 73.6875,
+      "id_aiq_R1_Tuned_Feat": 73.7325,
+      "id_delta_R1_vs_base_aiq": 0.99,
+      "id_delta_R1_vs_C_aiq": 0.045,
+      "ood_aiq_replay_base": 67.086667,
+      "ood_aiq_C_svd160": 67.526667,
+      "ood_aiq_R1_Tuned_Feat": 67.853333,
+      "ood_delta_R1_vs_base_aiq": 0.766667,
+      "ood_delta_R1_vs_C_aiq": 0.326667,
+      "sbs_replay_base": 75.284286,
+      "sbs_centered_emb": 75.215714,
+      "sbs_A_plain": 75.164286,
+      "sbs_C_svd160": 75.31,
+      "sbs_R1_Tuned_Feat": 75.182857,
+      "delta_R1_vs_replay_base_sbs": -0.101429,
+      "delta_R1_vs_C_svd160_sbs": -0.127143,
+      "max_acc_replay_base": 75.177143,
+      "max_acc_C_svd160": 75.108571,
+      "max_acc_R1_Tuned_Feat": 74.921429,
+      "save_95bs_replay_base": 45.885714,
+      "save_95bs_C_svd160": 53.798571,
+      "save_95bs_R1_Tuned_Feat": 59.224286,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "5/2/0",
+      "wlt_R1_vs_published": "5/2/0",
+      "wlt_R1_vs_centered": "5/2/0",
+      "wlt_R1_vs_A_plain": "3/4/0",
+      "wlt_R1_vs_C_svd160": "5/2/0"
+    },
+    {
+      "router_idx": 11,
+      "router_name": "EquiRouter (NeurIPS'26)",
+      "in_r1_proxy": false,
+      "published_source": "sota_2026_bases",
+      "aiq_published_base": 71.378571,
+      "aiq_replay_base": 71.378571,
+      "aiq_centered_emb": 71.294286,
+      "aiq_A_plain": 71.604286,
+      "aiq_B_shift_ent": 71.467143,
+      "aiq_C_svd160": 71.544286,
+      "aiq_D_shift_ent_svd160": 71.434286,
+      "aiq_R1_Tuned_Feat": 71.498571,
+      "aiq_ctrl_emb_jenc": 72.552857,
+      "aiq_plugin_m1_v3_0emb": 72.505714,
+      "aiq_plugin_m2_v3_1moe": 72.828571,
+      "aiq_plugin_m2_v3_dualmoe": 72.951429,
+      "delta_R1_vs_replay_base_aiq": 0.12,
+      "delta_R1_vs_published_base_aiq": 0.12,
+      "delta_R1_vs_centered_emb_aiq": 0.204286,
+      "delta_R1_vs_A_plain_aiq": -0.105714,
+      "delta_R1_vs_C_svd160_aiq": -0.045714,
+      "id_aiq_replay_base": 73.8375,
+      "id_aiq_C_svd160": 73.8075,
+      "id_aiq_R1_Tuned_Feat": 73.6075,
+      "id_delta_R1_vs_base_aiq": -0.23,
+      "id_delta_R1_vs_C_aiq": -0.2,
+      "ood_aiq_replay_base": 68.1,
+      "ood_aiq_C_svd160": 68.526667,
+      "ood_aiq_R1_Tuned_Feat": 68.686667,
+      "ood_delta_R1_vs_base_aiq": 0.586667,
+      "ood_delta_R1_vs_C_aiq": 0.16,
+      "sbs_replay_base": 75.437143,
+      "sbs_centered_emb": 75.095714,
+      "sbs_A_plain": 74.9,
+      "sbs_C_svd160": 74.905714,
+      "sbs_R1_Tuned_Feat": 74.877143,
+      "delta_R1_vs_replay_base_sbs": -0.56,
+      "delta_R1_vs_C_svd160_sbs": -0.028571,
+      "max_acc_replay_base": 75.298571,
+      "max_acc_C_svd160": 74.874286,
+      "max_acc_R1_Tuned_Feat": 74.757143,
+      "save_95bs_replay_base": 54.361429,
+      "save_95bs_C_svd160": 57.032857,
+      "save_95bs_R1_Tuned_Feat": 54.922857,
+      "save_95bs_R1_valid_n": 7,
+      "wlt_R1_vs_base": "2/5/0",
+      "wlt_R1_vs_published": "2/5/0",
+      "wlt_R1_vs_centered": "3/3/1",
+      "wlt_R1_vs_A_plain": "1/6/0",
+      "wlt_R1_vs_C_svd160": "2/5/0"
+    }
+  ]
+}

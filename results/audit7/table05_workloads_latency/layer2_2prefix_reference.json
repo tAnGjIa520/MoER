@@ -1,0 +1,42 @@
+{
+  "source_file": "results/phase3/latency_layer2_2prefix.json",
+  "source_sha256": "b60a95deecb1218bc539d2bc5f734b3ec05eb062459ff9f05bef0d45161e52a9",
+  "provenance": "original_log",
+  "note": "Auxiliary reference only (NOT Table 5 middle rows): Layer-2 2-prefix batched prefill timing.",
+  "qwen3_b16_32seq": [
+    {
+      "batch_queries": 16,
+      "batch_sequences": 32,
+      "batch_timings_ms": [
+        [
+          190.4001007080078,
+          190.4260292649269,
+          196.83809950947762
+        ],
+        [
+          186.82981872558594,
+          186.8568006902933,
+          192.61004030704498
+        ],
+        [
+          168.3942108154297,
+          168.42331737279892,
+          174.5657306164503
+        ],
+        [
+          165.3673553466797,
+          165.39357416331768,
+          170.85297964513302
+        ]
+      ],
+      "cuda_ms_per_query": 11.109241962432861,
+      "end_to_end_ms_per_query": 11.482294532470405,
+      "equiv_max_abs_diff": null,
+      "equivalence": "full-depth reference",
+      "exit_layer": null,
+      "model": "qwen3_30b_a3b",
+      "revision": "61082d4deaa4785f64943b443cbc2b5de7524fad",
+      "wall_ms_per_query": 11.110933148302138
+    }
+  ]
+}

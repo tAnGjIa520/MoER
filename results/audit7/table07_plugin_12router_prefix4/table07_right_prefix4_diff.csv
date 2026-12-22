@@ -1,0 +1,12 @@
+router,provenance,source_file,n_configs,ref_emb4_delta_pp,paper_emb4_delta_pp,diff_emb4,ref_dense7b_delta_pp,paper_dense7b_delta_pp,diff_dense7b,ref_moe4_delta_pp,paper_moe4_delta_pp,diff_moe4
+Avengers-Pro (minmax),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.61,0.61,0.0,1.98,1.98,0.0,2.31,2.31,0.0
+Avengers-Pro (raw),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.42,0.42,0.0,1.78,1.78,0.0,2.55,2.55,0.0
+JiSi-Retrieval (kNN),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.3,0.3,0.0,1.82,1.82,0.0,2.69,2.69,0.0
+RouteLLM (Pairwise),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.4,0.4,0.0,1.6,1.6,0.0,1.89,1.89,0.0
+RouterDC (Contrast.),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.19,0.19,0.0,0.91,0.91,0.0,1.88,1.88,0.0
+IRT-Router (ACL'25),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.57,0.57,0.0,1.94,1.94,0.0,2.41,2.41,0.0
+EmbedLLM (ICLR'25),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.54,0.54,0.0,2.06,2.06,0.0,2.44,2.44,0.0
+GraphRouter (ICLR'25),summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.25,0.25,0.0,1.94,1.94,0.0,2.69,2.69,0.0
+CARROT / HybridLLM,summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.35,0.35,0.0,1.88,1.88,0.0,2.3,2.3,0.0
+RouterBench MLP,summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv),results/v2_grand_slam/grand_slam_results.json,6,0.86,0.86,0.0,2.03,2.03,0.0,2.83,2.83,0.0
+10-Router Macro Mean,summary_only,results/v2_grand_slam/grand_slam_results.json,60,0.45,0.45,0.0,1.79,1.79,0.0,2.4,2.4,0.0

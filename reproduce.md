@@ -1,6 +1,6 @@
 # Reproducing MoER 1.1 by figure and table
 
-[Main paper](#main-paper) · [Appendix](#appendix) · [Evidence and limits](#evidence-and-limits) · [Original run excerpts](logs/runs/) · [First 20 decisions](logs/sample/first_20.jsonl) · [Download traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0)
+[Main paper](#main-paper) · [Appendix](#appendix) · [Evidence and limits](#evidence-and-limits) · [Tables 2/5/7–11 audit report](logs/audit7_report.md) · [Original run excerpts](logs/runs/) · [First 20 decisions](logs/sample/first_20.jsonl) · [v1.1.0 traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) · [v1.2.0 audit traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0)
 
 This guide follows the **revision with eight splits in Table 1**, in PDF reading order. The [arXiv v1](https://arxiv.org/abs/2612.18311v1) paper has different numbering and evaluation sets. For a first check, go to [Table 1](#table-1) and run the offline example.
 
@@ -23,6 +23,8 @@ python -m pytest -q
 ```
 
 **Replay** computes metrics from saved predictions. **Refit** estimates parameters again from archived features and training grades. **Summary** reads or aggregates saved results. **Redraw** renders a plot from those results. **Partial** identifies missing inputs or unresolved discrepancies.
+
+For **Tables 2, 5, 7, 8, 9, 10, and 11**, the `v1.2.0` audit supplement adds compact sanitized records under [`results/audit7/`](results/audit7/), a SHA-256 manifest ([`logs/audit7_assets.json`](logs/audit7_assets.json), [`logs/audit7_SHA256SUMS`](logs/audit7_SHA256SUMS)), an [audit report](logs/audit7_report.md), and [`scripts/verify_audit7_tables.py`](scripts/verify_audit7_tables.py). Every cell uses one of four provenance labels: `original_log`, `recomputed_from_archived_features`, `summary_only`, or `billing_assumption`. Release `v1.1.0` is untouched; optional full trace recomputation downloads four `.tar.gz` archives (`48.16 MB` compressed) from **`v1.2.0`**.
 
 ## Main paper
 
@@ -155,13 +157,15 @@ The first script reconstructs the query vector from prefill and draft distributi
 
 ### Table 2
 
-**Key ablations · Seven-split summary.** This table retains RouterBench-2K and SPROUT-Hard ID only. Use the [historical suite](results/occam_final_paper_results.json) and compare the T=3 rows with their ablations. The reader prints the T=2 and T=3 references in its historical Table 1 block and the variants in its following block.
+**Key ablations · Seven-split (`tab:exp-ablation`) · `recomputed_from_archived_features`.** This table retains RouterBench-2K and SPROUT-Hard ID only (`42/42` folds: `openspec` 5+5, `rb2k_full6` 5+8, `sprout_hard` 5 ID, `xrb` 1+13; `Qwen3.6-35B-A3B` is not shown in Tables 2, 8, 9, or 10). Check the compact diff table offline or pass `--download` to fetch `audit7_occam_per_query_traces.tar.gz` (`23.13 MB`) from [`v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0) and recompute VerAUC directly from `per_query_traces/*.npz`.
 
 ```bash
+python scripts/verify_audit7_tables.py --table 2
+python scripts/verify_audit7_tables.py --table 2 --download --data out/audit7_data
 python scripts/reproduce_tables.py
 ```
 
-Look for **75.01 AIQ, 78.38 S@BS, 79.8 Sav95 and 84.95 VerAUC** for Multi-MoE T=3. Removing ending tokens gives **74.55 AIQ**. [Table 8](#table-8) lists the other comparisons. This command reads archived evaluations without refitting the ablations.
+Look for **75.01 AIQ, 78.38 S@BS, 79.8 Sav95 and 84.95 VerAUC** for Multi-MoE T=3 (4/7 rows match `0.00` exact against [`results/occam_final_paper_results.json`](results/occam_final_paper_results.json) and the paper). Preserved verbatim tiny diffs in [`table02_exp_ablation_diff.csv`](results/audit7/tables02_08_09_10_occam/table02_exp_ablation_diff.csv): `CheapFirst_Occam_1MoE` (`Sav95 67.3 vs 67.6`, `-0.3 pp`), `MoER_MultiMoE_O2_NoZCA` (`AIQ 74.65 vs 74.67`, `OOD 71.95 vs 72.00`, `Sav95 77.9 vs 78.9`, `-1.0 pp`), and `MoER_SingleMoE_O2` (`OOD 72.48 vs 72.47`, `S@BS 77.93 vs 77.94`). `scripts/reproduce_tables.py` prints the historical JSON summary. *(The revision labels Table 2 `tab:exp-ablation`, not `tab:cascade-ablation`.)*
 
 ### Figure 6
 
@@ -216,20 +220,14 @@ The **100,062 evaluation rows across 44 folds** include repeated questions acros
 
 ### Table 5
 
-**Measured workloads · Partial.** The [timing archive](results/sprint11a_latency.json) includes 32 OpenSpec cases per backbone. Inspect `mean_ms` with the batch and stream count. The [suite configuration](results/occam_final_paper_results.json) records billing inputs for the query and solo verifier stages. It cannot recover all original RouterBench timing samples.
+**Measured workloads (`tab:app-workloads`) · `original_log` (8 rows) + `billing_assumption` (3 rows).** Sanitized raw timing excerpts and the full provenance ledger live under [`results/audit7/table05_workloads_latency/`](results/audit7/table05_workloads_latency/) (`phase3_latency_excerpt.json`, `sprint11a_latency_excerpt.json`, `layer2_2prefix_reference.json`, and `table05_provenance_and_diff.csv`).
 
 ```bash
-python - <<'PY'
-import json
-for model, data in json.load(open("results/sprint11a_latency.json"))["models"].items():
-    for r in data["rows"]:
-        print(model, r["mode"], r["batch"], r["streams"], round(r["mean_ms"], 1))
-cfg = json.load(open("results/occam_final_paper_results.json"))["config"]
-print(cfg["cq_moer_usd_h200_ms"], cfg["cq_emb_usd_h200_ms"], cfg["scout_costs"])
-PY
+python scripts/verify_audit7_tables.py --table 5
 ```
 
-Batch-one solo means are **99.6 ms** for Qwen3.6 and **68.4 ms** for Gemma-4. The four-stream `decisive2` rows supply the pair timings in [Table 13](#table-13).
+- **Top 4 & bottom 4 rows (`original_log`)**: match the original RouterBench-64 (`phase3/latency.json`, SHA-256 `1c63dd79...`) and OpenSpec-32 (`sprint11a_latency.json`, SHA-256 `d5317cb7...`, historical GPU log) timings to **`0.0` 1-dp diff** (`9.8/22.5, 15.3/43.4, 25.3/184.1, 35.2/328.4 ms`; `20.9/29.8, 99.6/68.4, 299.5/231.9 ms, 10.5/9.6 s`). Top-4 `calc_usd_x1e5` in the CSV uses 1-dp-rounded `paper_b16_ms`; raw `e2e_ms` at `$3.50/hr` yields `0.9524 / 1.4859 / 2.4639 / 3.4202` (identical 2-dp paper USD: `0.95 / 1.49 / 2.46 / 3.42`).
+- **Middle 3 rows (`billing_assumption`)**: **`6.0 ms`** (Emb-4B 64-tok solo verifier), **`10.3 ms`** (Qwen3-30B-A3B 1024-tok solo), and **`10.3 + 10.8 = 21.1 ms`** (Multi-MoE solo) have **no recoverable raw benchmark timing logs**. They are hardcoded billing constants (`$3.50/3600` per second) in the legacy cascade scripts; one legacy code comment overclaimed `"exact measured H200 10.8 ms"` without an underlying timing JSON. The four-stream `decisive2` rows supply the pair timings in [Table 13](#table-13).
 
 ### Figure 7
 
@@ -261,97 +259,63 @@ PY
 
 ### Table 7
 
-**Historical plug-in and Prefix-4 · Summary.** For the left block, average each router over seven settings in the [first ten routers](results/moer_capmap_v3_10router_plugin_results.json) and [two additional routers](results/sota_2026_bases_plugin_results.json). The `0-Emb` column uses `plugin_m1_v3_0emb`. Table 1 evaluates a different retrieval plug-in. The right block uses [Prefix-4](results/grand_slam_results.json) on ten routers and six settings.
+**Historical plug-in and Prefix-4 (`tab:exp-plugin`) · Mixed: `original_log` + `recomputed_from_archived_features` + `summary_only`.** Compact diffs and macro tables live under [`results/audit7/table07_plugin_12router_prefix4/`](results/audit7/table07_plugin_12router_prefix4/), reusing [`results/grand_slam_results.json`](results/grand_slam_results.json) (SHA-256 `3b9e7580...`). Optional `--download` fetches `audit7_table07_per_query_12router.tar.gz` (`8.97 MB`, 5 split NPZs) and `audit7_table07_retained_plain_swap_base.tar.gz` (`15.12 MB`, 84 retained NPZs) from [`v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0).
 
 ```bash
-python - <<'PY'
-import json
-from statistics import mean
-for file in ("moer_capmap_v3_10router_plugin_results", "sota_2026_bases_plugin_results"):
-    data = json.load(open(f"results/{file}.json"))
-    splits = [s["routers"] for b in data.values() for s in b["splits"].values()]
-    assert len(splits) == 7
-    for name in splits[0]:
-        for arm in ("base", "ctrl_emb_jenc", "plugin_m1_v3_0emb"):
-            rows = [s[name][arm] for s in splits]
-            savings = [r["save_95bs"] for r in rows if r["save_95bs"] is not None]
-            print(name, arm, round(mean(r["aiq_bs"] for r in rows), 2),
-                  round(mean(r["macro_auroc"] for r in rows), 2),
-                  round(mean(savings), 2) if savings else None, f"{len(savings)}/7")
-p = json.load(open("results/grand_slam_results.json"))["global_60_summary"]
-print(p["pfx_moe_wins"], p["total_configs"], p["pfx_moe_mean_delta_pp"])
-PY
+python scripts/verify_audit7_tables.py --table 7
+python scripts/verify_audit7_tables.py --table 7 --download --data out/audit7_data
 ```
 
-The last column gives Sav95 coverage. Unreachable savings are excluded from the mean. Expect **58/60** Prefix-4 wins and a mean gain of **2.40 pp**. Small rounding differences can arise when averaging the stored per-split values.
+- **Left block (12 predictive routers × 7 splits = 84 cells; Table 1 evaluates a different retrieval plug-in)**: `84/84` retained `plain_swap/base` NPZs (`original_log`, `81/84` exact `0.00 pp`, 3 `CARROT / HybridLLM` cells `0.01–0.06 pp`); **`60/84`** full `Base/Ctrl/0-Emb` cells recomputed (`openspec`, `xrb`, `sprout_hard`: deterministic routers match `0.00–0.05 pp`; stochastic/KMeans drift preserved verbatim in [`table07_left_84cells_diff.csv`](results/audit7/table07_plugin_12router_prefix4/table07_left_84cells_diff.csv) — `RouterDC` max `-1.09/+0.72 pp`, `UniRoute` max `+0.91/+0.84 pp`, `Avengers-Pro (raw)` max `+0.61 pp`); **`24/84`** (`rb2k_full6` Ctrl/0-Emb) are **`summary_only`** (multi-GB local-only `phase3` shards). Note: revision prose cites `Sav95%` gains of `+10.2..+22.5 pp`, while subtracting printed rounded Table 7 cells gives `+10.1..+22.4 pp`.
+- **Right block (Prefix-4, 60 configs, `45,638` unique queries = `940 + 36,481 + 8,217`; split eval sum `55,779`)**: historical summary matches `grand_slam_results.json` `0.00 pp` (`Emb-4B +0.45`, `Dense-7B +1.79`, `MoE-4 +2.40`, **`58/60` wins**). OpenSpec replay (**`20/60`** configs in [`table07_right_prefix4_openspec_recomp_diff.csv`](results/audit7/table07_plugin_12router_prefix4/table07_right_prefix4_openspec_recomp_diff.csv)) matches `0.00–0.11 pp` on 8/10 deterministic routers (`JiSi openspec_id d25 +0.21`), while `RouterDC openspec_ood` recomputes to **`+2.66 pp`** vs historical `-0.21 pp` (20/20 vs 19/20 wins) and `RouterBench MLP` shifts `-1.07` (`emb4`) / `-0.75` (`moe4`). The remaining **`40/60`** (`rb36k`/`xrb`) configs are **`summary_only`** (local-only ~5.2 GB Prefix-4 caches).
 
 ### Table 8
 
-**Full ablations · Seven-split summary.** Extract the `cascade_macro` entries in the [suite](results/occam_final_paper_results.json). Use `per_split` for individual settings. This prints the available T=1, cheap-first, T=2 and T=3 controls, including the variants shown in [Table 2](#table-2).
+**Full ablations (`tab:app-ablation`) · Seven-split · `recomputed_from_archived_features`.** Rebuilt from the same 42/42 per-query traces as [Table 2](#table-2). See [`table08_app_ablation_diff.csv`](results/audit7/tables02_08_09_10_occam/table08_app_ablation_diff.csv).
 
 ```bash
-python - <<'PY'
-import json
-rows = json.load(open("results/occam_final_paper_results.json"))["cascade_macro"]
-fields = ("ver_auc", "aiq_bs", "ood_aiq_bs", "acc_at_bs_cost", "sav95_mean", "ge_bs_n")
-for method, policies in rows.items():
-    for policy in ("T1", "CheapFirst_T3", "ProgConf_T2", "ProgConf_T3"):
-        if policy in policies:
-            print(method, policy, *(policies[policy][k] for k in fields))
-PY
+python scripts/verify_audit7_tables.py --table 8
+python scripts/verify_audit7_tables.py --table 8 --download --data out/audit7_data
 ```
+
+**11/15 rows match `0.00` exact**; the same three tiny diffs from [Table 2](#table-2) appear plus `MoER_MultiMoE_O3_Linear` (`VerAUC 84.45 vs 84.42`, `+0.03 pp`; `AIQ 74.90 vs 74.91`, `-0.01 pp`). All 15 rows' VerAUCs recomputed from `per_query_traces/*.npz` (2-dp per split before 7-split mean) match the delivered CSV to `0.000000 pp`.
 
 ### Table 9
 
-**Frozen policies and paired intervals · Seven-split summary.** Read `prospective` for each split in the [historical suite](results/occam_final_paper_results.json). This retrieves the saved bootstrap intervals. Repeating the bootstrap requires the original per-example outcomes.
+**Frozen policies and paired intervals (`tab:app-prospective`) · Seven-split · `recomputed_from_archived_features`.** Offline checks inspect [`table09_app_prospective_diff.csv`](results/audit7/tables02_08_09_10_occam/table09_app_prospective_diff.csv), [`table09_app_prospective_macro.csv`](results/audit7/tables02_08_09_10_occam/table09_app_prospective_macro.csv), and [`table09_paired_bootstrap_cis.json`](results/audit7/tables02_08_09_10_occam/table09_paired_bootstrap_cis.json). Passing `--download --data out/audit7_data` recomputes all frozen scores and all **126 paired bootstrap 95% CIs** (`2,000` resamples, `seed=42`) directly from `prosp__*` arrays in `audit7_occam_per_query_traces.tar.gz` (`v1.2.0`).
 
 ```bash
-python - <<'PY'
-import json
-d = json.load(open("results/occam_final_paper_results.json"))
-for split, row in d["per_split"].items():
-    for target in ("50bs", "100bs"):
-        p = row["prospective"][target]
-        name = "MoER_SingleMoE_O2_T3"
-        print(split, target, p["methods"][name], p["paired_cis"][name])
-PY
+python scripts/verify_audit7_tables.py --table 9
+python scripts/verify_audit7_tables.py --table 9 --download --data out/audit7_data
 ```
 
-For OpenSpec ID at the 50% target, the estimated gain over Best-Single is **3.72 pp** with a **[1.28, 6.06]** interval. For eight-split deployment results, go to [Table 14](#table-14).
+- **12/14 rows match `0.00` exact** and **`t95` macro matches exact** (`1M 68.54%@11.4% 3/7`, `MM 68.46%@11.5% 2/7`, `Emb_RBF 68.73%@15.9% 3/7`). From-scratch float64 recomputation matches delivered CSV metrics to `0.000000 pp` and **125/126** bootstrap CIs to `0.00` (1 IEEE-754 exact-half tie: `100bs rb2k_full6_ID MM vs_BestSingle` upper `1.955000002` rounds to `1.96` vs JSON `1.95`).
+- **Verbatim boundary flips**: `50bs sprout_hard_ID 1M` gives `83.52%@48.6%` vs `83.55%@49.2%` (`esc2/esc3 74.4/28.1` vs `75.8/28.4`, `Adap_vs_Rand [2.24, 1.82, 2.70]` vs `[2.21, 1.80, 2.65]`), shifting the `50bs 1M` macro row to `76.3702%@57.34%` (`e2=56.67`, `e3=22.92`, `d_bs=+1.1351`, `d_emb=+2.4131`) vs paper `57.4%`, `56.9/23.0`, `+1.14`, `+2.42`. `100bs xrb_OOD 1M` gives `77.92` vs `77.93` (`vs_BS [0.57, 0.02, 1.12]` vs `[0.58, 0.02, 1.13]`, `Adap_vs_Rand [2.05, 1.74, 2.38]` vs `[2.07, 1.75, 2.39]`). Negative CIs vs Best-Single (`rb2k_full6_OOD`, `xrb_ID 50bs`, `xrb_OOD 50bs`) and non-significant `openspec_OOD 100bs Adap_vs_Rand [-0.13, +0.94]` are preserved verbatim. For eight-split deployment results, see [Table 14](#table-14).
 
 ### Table 10
 
-**End-to-end costs and attribution · Seven-split summary.** Panel A uses `cend_macro` in the [suite](results/occam_final_paper_results.json). Read break-even query overhead from the Single-MoE entry. Panel B uses `ctrl64_macro` for matched token budgets and `cascade_macro` for query-only variants.
+**End-to-end costs and attribution (`tab:app-cend`) · Seven-split · `recomputed_from_archived_features`.** Compact tables live in [`table10_panelA_cend_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelA_cend_diff.csv) and [`table10_panelB_controls_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelB_controls_diff.csv).
 
 ```bash
-python - <<'PY'
-import json
-d = json.load(open("results/occam_final_paper_results.json"))
-for key in ("Emb4B_v2_QueryOnly", "MoER_SingleMoE_O2_T3", "MoER_MultiMoE_O2_T3"):
-    print(key, d["cend_macro"][key]["sav95_cend_mean"])
-for name, row in d["ctrl64_macro"]["T3"].items():
-    print(name, row["ver_auc"], row["aiq_bs"], row["acc_at_bs_cost"], row["sav95_mean"])
-PY
+python scripts/verify_audit7_tables.py --table 10
+python scripts/verify_audit7_tables.py --table 10 --download --data out/audit7_data
 ```
 
-Including query cost gives **60.8%, 77.2% and 77.3%** savings, respectively.
+- **Panel A (`C_end`)**: `0.0%` exact across all 7 splits + `MEAN_7` (**`60.8%` Emb-4B Query-Only, `77.2%` Single-MoE, `77.3%` Multi-MoE**; prose `59.4%` matches `Emb4B_Occam_O2_T3` `C_end`), and `frac_ans_gt_64tok_pct` matches `57.5, 33.5, 51.7, 45.1, 92.1`. **Forensic catch #1**: the printed `Break-Even C_q` column displays **`MoER_SingleMoE_O2_T3` (`1M`)** (`9.7x–188.7x`), not `Multi-MoE` (`9.9x–188.7x`). Note: the CSV's `breakeven_note` states `"matches occam 1M exactly"`, though `xrb_ID` is **`247 ms`** recomputed vs **`246 ms`** in `occam_final_paper_results.json` (`+1 ms` rounding). `Emb4B_v2_QueryOnly` has no saved prediction array inside `per_query_traces/*.npz`.
+- **Panel B (64-tok & Query-Only controls)**: **Forensic catch #2**: the printed `Emb-4B (64-tok, 2560d)` row corresponds to **`Ctrl64_Emb4B_Diff`** (`VerAUC 70.37 vs 70.36`, `AIQ 73.33`, `S@BS 75.90`, `Sav95 74.1`), **not** `Ctrl64_Emb4B_Resp` (`68.98`, `73.33`, `76.02`, `74.0`). Both rows are retained verbatim. Passing `--data` recomputes Panel B VerAUCs and `ans_tok > 64` fractions directly from the `v1.2.0` traces.
 
 ### Table 11
 
-**Leave-one-model-out onboarding · Four-split summary.** Use [the newcomer study](results/moer_lomo_v2_results.json) for Gemma-3-27B on OpenSpec and GPT-4 on RouterBench-2K Full-6. Graded peers remain available. The newcomer contributes unlabeled probes. Divide the pooled peer gain by the pooled supervised gain.
+**Leave-one-model-out onboarding (`tab:app-lomo`) · Four splits · `recomputed_from_archived_features` + `summary_only` (RB-2K `Dense Blend`).** Compact summaries live under [`results/audit7/table11_lomo_onboarding/`](results/audit7/table11_lomo_onboarding/); passing `--download` fetches `audit7_table11_per_query.tar.gz` (`0.95 MB`, 6 NPZs) from [`v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0) to recompute all held-out accuracies and recovery rates from per-query arrays.
 
 ```bash
-python - <<'PY'
-import json
-d = json.load(open("results/moer_lomo_v2_results.json"))
-rows = [d[b]["splits"][s] for b in ("openspec", "rb2k_full6") for s in ("ID", "OOD")]
-peer = sum(r["methods"]["MoE_2Fam_v2_Peer"]["strongest_acc"] - r["no_new_strongest"] for r in rows)
-sup = sum(r["oracle"] - r["no_new_strongest"] for r in rows)
-print(f"{100 * peer / sup:.1f}%")
-PY
+python scripts/verify_audit7_tables.py --table 11
+python scripts/verify_audit7_tables.py --table 11 --download --data out/audit7_data
 ```
 
-Expected recovery is **87.2%**. [Figure 6a](#figure-6) shows the individual settings.
+- **OpenSpec ID/OOD (Gemma-3-27B)**: **8/8 columns exact `0.00 pp`** (including `Dense Blend 70.74%` ID / `68.19%` OOD, `cal_au 96.10%/96.08%`).
+- **RB-2K Full-6 ID/OOD (GPT-4)**: **7/8 columns recomputed** (`NoNew`, `Alw-New`, `Sup.`, `Peer-Mean`, `Emb Blend`, `MoER Peer` exact `0.00 pp`; `MoER Blend` `-0.05 pp` on ID `70.93 vs 70.98` and OOD `67.92 vs 67.97`, preserved verbatim). `Dense Blend` is **`summary_only`** (requires local-only `3.0 GB` `rb2k_dense_solo_*.npz`).
+- **Recovery rate & rounding note**: Unrounded `MEAN_4` gives `NoNew=63.3268`, `Alw=72.3472`, `Sup=71.5579`, `Peer-Mean=63.4040`, `EmbB=63.5556`, `MoER_B=69.6042`, `MoER_P=70.5096`, pooled recovery **`87.27%`** (paper **`87.2%`**), and mean-of-ratios **`91.90%`** (paper `91.9%`). Mixing 2-dp-rounded `MoER_Peer` with unrounded `no_new`/`sup_acc` produced `openspec_ID` `106.5%` (unrounded `106.38% -> 106.4%`) and `rb2k_full6_ID` `76.5%` (unrounded `76.56% -> 76.6%`). [Figure 6a](#figure-6) plots the individual settings.
 
 ### Table 12
 

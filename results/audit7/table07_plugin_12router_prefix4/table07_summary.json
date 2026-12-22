@@ -1,0 +1,674 @@
+{
+  "global_60_summary": {
+    "dual_moe_mean_delta_pp": 2.2396841100936737,
+    "dual_moe_wins": 53,
+    "pfx_dense_qwen25_mean_delta_pp": 1.7934681568158373,
+    "pfx_dense_qwen3_mean_delta_pp": 2.7458970885191047,
+    "pfx_emb4_mean_delta_pp": 0.4504830535407665,
+    "pfx_joint_beats_emb4": 60,
+    "pfx_joint_mean_delta_pp": 2.7351843371538593,
+    "pfx_joint_sig_p05": 58,
+    "pfx_joint_wins": 60,
+    "pfx_moe_beats_emb4": 57,
+    "pfx_moe_mean_delta_pp": 2.3989125630962107,
+    "pfx_moe_sig_p05": 56,
+    "pfx_moe_wins": 58,
+    "total_configs": 60,
+    "total_unique_queries": 45638
+  },
+  "plain_swap_audit": {
+    "hard_audit_passed": true,
+    "all_replay_matches_published_aiq": false,
+    "all_replay_matches_published_pareto": false,
+    "all_passed_including_published_parity": false,
+    "dry_run_partial": false,
+    "hard_errors": [],
+    "file_inventory": {
+      "plain_folds": {
+        "expected_count": 42,
+        "found_count": 42,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "complete_and_clean": true
+      },
+      "plain_json_exists": true,
+      "base_cells": {
+        "expected_count": 84,
+        "found_count": 84,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "complete_and_clean": true
+      },
+      "centered_cells": {
+        "expected_count": 84,
+        "found_count": 84,
+        "missing": [],
+        "extra": [],
+        "temp_files": [],
+        "complete_and_clean": true
+      }
+    },
+    "array_integrity": {
+      "all_arrays_finite": true,
+      "plain_fold_train_test_disjoint": true,
+      "plain_concat_test_unique": true,
+      "plain_fingerprint_consistent_by_tag": true,
+      "plain_fingerprints": {
+        "openspec": [
+          "d06fd3639aaca0d4da562be9d31dae79523b9ec21fa2b7bd63b4eeefcf2ff76a"
+        ],
+        "rb2k_full6": [
+          "704c59398ed725fa92ad33e354c91fad1191ed12be234ef826ad3027f46a486c"
+        ],
+        "sprout_hard": [
+          "b5a3d09f49cb5a22452131fce1ab859e01e6145bf480e366f76e48bd9cc72ca3"
+        ],
+        "xrb": [
+          "f19d81450d3be3f4746f96f37f44a255c779976ed69b954f4d99b27ec338bc28"
+        ]
+      },
+      "plain_ridge_checks": {
+        "openspec_ID_00": 1.6653345369377348e-15
+      },
+      "plain_json_n_eval_mismatches": []
+    },
+    "alignment_across_conditions": {
+      "n_cells_checked": 84,
+      "test_idx_exact_equal_all": true,
+      "Y_exact_equal_all": true,
+      "C_exact_equal_all": true,
+      "cost_hat_exact_equal_all": true,
+      "cost_hat_aligned_within_tol_all": true,
+      "cost_hat_tol": 1e-12,
+      "cost_hat_max_abs_diff_plain_vs_base": 0.0,
+      "cost_hat_max_abs_diff_plain_vs_centered": 0.0,
+      "cost_hat_max_abs_diff_base_vs_centered": 0.0
+    },
+    "router_ordering_and_names": {
+      "canonical_matches_expected": true,
+      "expected_routers": [
+        "Avengers-Pro (minmax)",
+        "Avengers-Pro (raw)",
+        "JiSi-Retrieval (kNN)",
+        "RouteLLM (Pairwise)",
+        "RouterDC (Contrast.)",
+        "IRT-Router (ACL'25)",
+        "EmbedLLM (ICLR'25)",
+        "GraphRouter (ICLR'25)",
+        "CARROT / HybridLLM",
+        "RouterBench MLP",
+        "UniRoute (ICLR'26)",
+        "EquiRouter (NeurIPS'26)"
+      ],
+      "mismatches": [],
+      "all_aligned": true
+    },
+    "plain_recomputation_vs_plain_json": {
+      "n_cells_checked": 84,
+      "exact_match_all": true,
+      "max_abs_diff_by_metric": {
+        "aiq_bs": 0.0,
+        "aiq_full": 0.0,
+        "max_acc": 0.0,
+        "acc_at_bs_cost": 0.0,
+        "save_95bs": 0.0,
+        "save_98bs": 0.0,
+        "save_100bs": 0.0
+      },
+      "discrepancies": [],
+      "multilabel_finite_in_plain_json": true,
+      "multilabel_rechecked": false,
+      "multilabel_recheck_discrepancies": []
+    },
+    "replay_internal_consistency": {
+      "base_metrics_recompute_exact": true,
+      "centered_metrics_recompute_exact": true,
+      "saved_ref_matches_published_exact": true,
+      "raw_vs_rounded_aiq_exact": true,
+      "base_discrepancies": [],
+      "centered_discrepancies": [],
+      "ref_discrepancies": [],
+      "raw_round_discrepancies": []
+    },
+    "replay_base_vs_published": {
+      "n_cells_checked": 84,
+      "aiq_bs_exact_matches": 81,
+      "all_pareto_exact_matches": 81,
+      "aiq_bs_max_abs_diff": 0.06,
+      "max_abs_diff_by_metric": {
+        "aiq_bs": 0.06,
+        "aiq_full": 0.06,
+        "max_acc": 0.02,
+        "acc_at_bs_cost": 0.02,
+        "save_95bs": 0.08,
+        "save_98bs": 0.01,
+        "save_100bs": 0.09
+      },
+      "discrepancies": [
+        {
+          "split_key": "sprout_hard_ID",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "diffs": [
+            {
+              "metric": "aiq_bs",
+              "lhs": 80.43,
+              "rhs": 80.42,
+              "diff": 0.01,
+              "abs_diff": 0.01
+            },
+            {
+              "metric": "aiq_full",
+              "lhs": 80.6,
+              "rhs": 80.59,
+              "diff": 0.01,
+              "abs_diff": 0.01
+            },
+            {
+              "metric": "save_98bs",
+              "lhs": 90.74,
+              "rhs": 90.73,
+              "diff": 0.01,
+              "abs_diff": 0.01
+            },
+            {
+              "metric": "save_100bs",
+              "lhs": 81.29,
+              "rhs": 81.2,
+              "diff": 0.09,
+              "abs_diff": 0.09
+            }
+          ]
+        },
+        {
+          "split_key": "xrb_ID",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "diffs": [
+            {
+              "metric": "aiq_bs",
+              "lhs": 73.02,
+              "rhs": 73.08,
+              "diff": -0.06,
+              "abs_diff": 0.06
+            },
+            {
+              "metric": "aiq_full",
+              "lhs": 73.02,
+              "rhs": 73.08,
+              "diff": -0.06,
+              "abs_diff": 0.06
+            },
+            {
+              "metric": "acc_at_bs_cost",
+              "lhs": 78.28,
+              "rhs": 78.26,
+              "diff": 0.02,
+              "abs_diff": 0.02
+            },
+            {
+              "metric": "save_95bs",
+              "lhs": 38.5,
+              "rhs": 38.42,
+              "diff": 0.08,
+              "abs_diff": 0.08
+            }
+          ]
+        },
+        {
+          "split_key": "xrb_OOD",
+          "router_idx": 8,
+          "router_name": "CARROT / HybridLLM",
+          "diffs": [
+            {
+              "metric": "aiq_bs",
+              "lhs": 71.06,
+              "rhs": 71.07,
+              "diff": -0.01,
+              "abs_diff": 0.01
+            },
+            {
+              "metric": "aiq_full",
+              "lhs": 71.06,
+              "rhs": 71.07,
+              "diff": -0.01,
+              "abs_diff": 0.01
+            },
+            {
+              "metric": "max_acc",
+              "lhs": 74.73,
+              "rhs": 74.75,
+              "diff": -0.02,
+              "abs_diff": 0.02
+            },
+            {
+              "metric": "acc_at_bs_cost",
+              "lhs": 74.73,
+              "rhs": 74.75,
+              "diff": -0.02,
+              "abs_diff": 0.02
+            },
+            {
+              "metric": "save_95bs",
+              "lhs": 28.25,
+              "rhs": 28.29,
+              "diff": -0.04,
+              "abs_diff": 0.04
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "left_macro": [
+    {
+      "router": "Avengers-Pro (minmax)",
+      "recomp_base_aiq_7sp": 69.39,
+      "paper_base_aiq": 69.36,
+      "recomp_ctrl_aiq_hybrid7": 70.93,
+      "paper_ctrl_aiq": 70.91,
+      "recomp_0emb_aiq_hybrid7": 71.82,
+      "paper_0emb_aiq": 71.81,
+      "recomp_base_auc_5sp": 48.9,
+      "paper_base_auc_7sp": 49.62,
+      "recomp_0emb_auc_hybrid7": 54.53,
+      "paper_0emb_auc": 54.74,
+      "recomp_base_sav95_7sp": 38.6,
+      "paper_base_sav95": 37.5,
+      "recomp_0emb_sav95_hybrid7": 59.6,
+      "paper_0emb_sav95": 59.9,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "Avengers-Pro (raw)",
+      "recomp_base_aiq_7sp": 69.7,
+      "paper_base_aiq": 69.53,
+      "recomp_ctrl_aiq_hybrid7": 71.33,
+      "paper_ctrl_aiq": 71.17,
+      "recomp_0emb_aiq_hybrid7": 72.08,
+      "paper_0emb_aiq": 72.03,
+      "recomp_base_auc_5sp": 56.1,
+      "paper_base_auc_7sp": 56.88,
+      "recomp_0emb_auc_hybrid7": 64.67,
+      "paper_0emb_auc": 64.7,
+      "recomp_base_sav95_7sp": 42.5,
+      "paper_base_sav95": 39.9,
+      "recomp_0emb_sav95_hybrid7": 59.8,
+      "paper_0emb_sav95": 58.7,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "JiSi-Retrieval (kNN)",
+      "recomp_base_aiq_7sp": 69.64,
+      "paper_base_aiq": 69.64,
+      "recomp_ctrl_aiq_hybrid7": 70.98,
+      "paper_ctrl_aiq": 70.98,
+      "recomp_0emb_aiq_hybrid7": 71.61,
+      "paper_0emb_aiq": 71.61,
+      "recomp_base_auc_5sp": 58.67,
+      "paper_base_auc_7sp": 59.45,
+      "recomp_0emb_auc_hybrid7": 66.33,
+      "paper_0emb_auc": 66.33,
+      "recomp_base_sav95_7sp": 37.1,
+      "paper_base_sav95": 37.0,
+      "recomp_0emb_sav95_hybrid7": 53.0,
+      "paper_0emb_sav95": 53.0,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "RouteLLM (Pairwise)",
+      "recomp_base_aiq_7sp": 68.95,
+      "paper_base_aiq": 68.95,
+      "recomp_ctrl_aiq_hybrid7": 70.98,
+      "paper_ctrl_aiq": 70.98,
+      "recomp_0emb_aiq_hybrid7": 71.05,
+      "paper_0emb_aiq": 71.05,
+      "recomp_base_auc_5sp": 48.2,
+      "paper_base_auc_7sp": 48.53,
+      "recomp_0emb_auc_hybrid7": 51.04,
+      "paper_0emb_auc": 51.04,
+      "recomp_base_sav95_7sp": 40.0,
+      "paper_base_sav95": 40.0,
+      "recomp_0emb_sav95_hybrid7": 56.4,
+      "paper_0emb_sav95": 56.4,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "RouterDC (Contrast.)",
+      "recomp_base_aiq_7sp": 68.46,
+      "paper_base_aiq": 68.58,
+      "recomp_ctrl_aiq_hybrid7": 70.94,
+      "paper_ctrl_aiq": 70.97,
+      "recomp_0emb_aiq_hybrid7": 71.38,
+      "paper_0emb_aiq": 71.24,
+      "recomp_base_auc_5sp": 46.93,
+      "paper_base_auc_7sp": 47.72,
+      "recomp_0emb_auc_hybrid7": 57.58,
+      "paper_0emb_auc": 58.03,
+      "recomp_base_sav95_7sp": 31.5,
+      "paper_base_sav95": 34.8,
+      "recomp_0emb_sav95_hybrid7": 55.2,
+      "paper_0emb_sav95": 54.3,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "IRT-Router (ACL'25)",
+      "recomp_base_aiq_7sp": 69.93,
+      "paper_base_aiq": 69.93,
+      "recomp_ctrl_aiq_hybrid7": 71.32,
+      "paper_ctrl_aiq": 71.32,
+      "recomp_0emb_aiq_hybrid7": 72.19,
+      "paper_0emb_aiq": 72.18,
+      "recomp_base_auc_5sp": 58.02,
+      "paper_base_auc_7sp": 59.36,
+      "recomp_0emb_auc_hybrid7": 69.69,
+      "paper_0emb_auc": 69.69,
+      "recomp_base_sav95_7sp": 42.3,
+      "paper_base_sav95": 42.2,
+      "recomp_0emb_sav95_hybrid7": 61.0,
+      "paper_0emb_sav95": 61.0,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "EmbedLLM (ICLR'25)",
+      "recomp_base_aiq_7sp": 69.51,
+      "paper_base_aiq": 69.51,
+      "recomp_ctrl_aiq_hybrid7": 70.87,
+      "paper_ctrl_aiq": 70.87,
+      "recomp_0emb_aiq_hybrid7": 71.88,
+      "paper_0emb_aiq": 71.88,
+      "recomp_base_auc_5sp": 58.93,
+      "paper_base_auc_7sp": 60.0,
+      "recomp_0emb_auc_hybrid7": 69.21,
+      "paper_0emb_auc": 69.21,
+      "recomp_base_sav95_7sp": 42.5,
+      "paper_base_sav95": 42.5,
+      "recomp_0emb_sav95_hybrid7": 59.1,
+      "paper_0emb_sav95": 59.1,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "GraphRouter (ICLR'25)",
+      "recomp_base_aiq_7sp": 69.36,
+      "paper_base_aiq": 69.36,
+      "recomp_ctrl_aiq_hybrid7": 71.06,
+      "paper_ctrl_aiq": 71.08,
+      "recomp_0emb_aiq_hybrid7": 71.8,
+      "paper_0emb_aiq": 71.8,
+      "recomp_base_auc_5sp": 57.91,
+      "paper_base_auc_7sp": 58.99,
+      "recomp_0emb_auc_hybrid7": 65.72,
+      "paper_0emb_auc": 65.72,
+      "recomp_base_sav95_7sp": 34.7,
+      "paper_base_sav95": 34.7,
+      "recomp_0emb_sav95_hybrid7": 56.0,
+      "paper_0emb_sav95": 56.0,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "CARROT / HybridLLM",
+      "recomp_base_aiq_7sp": 69.47,
+      "paper_base_aiq": 69.48,
+      "recomp_ctrl_aiq_hybrid7": 70.72,
+      "paper_ctrl_aiq": 70.72,
+      "recomp_0emb_aiq_hybrid7": 72.25,
+      "paper_0emb_aiq": 72.26,
+      "recomp_base_auc_5sp": 60.02,
+      "paper_base_auc_7sp": 61.1,
+      "recomp_0emb_auc_hybrid7": 69.55,
+      "paper_0emb_auc": 69.55,
+      "recomp_base_sav95_7sp": 41.6,
+      "paper_base_sav95": 41.5,
+      "recomp_0emb_sav95_hybrid7": 61.6,
+      "paper_0emb_sav95": 61.8,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "RouterBench MLP",
+      "recomp_base_aiq_7sp": 68.84,
+      "paper_base_aiq": 68.83,
+      "recomp_ctrl_aiq_hybrid7": 70.07,
+      "paper_ctrl_aiq": 70.06,
+      "recomp_0emb_aiq_hybrid7": 70.72,
+      "paper_0emb_aiq": 70.77,
+      "recomp_base_auc_5sp": 60.05,
+      "paper_base_auc_7sp": 60.61,
+      "recomp_0emb_auc_hybrid7": 66.58,
+      "paper_0emb_auc": 66.63,
+      "recomp_base_sav95_7sp": 40.9,
+      "paper_base_sav95": 40.5,
+      "recomp_0emb_sav95_hybrid7": 54.7,
+      "paper_0emb_sav95": 55.8,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "UniRoute (ICLR'26)",
+      "recomp_base_aiq_7sp": 70.32,
+      "paper_base_aiq": 70.32,
+      "recomp_ctrl_aiq_hybrid7": 72.05,
+      "paper_ctrl_aiq": 72.03,
+      "recomp_0emb_aiq_hybrid7": 72.4,
+      "paper_0emb_aiq": 72.39,
+      "recomp_base_auc_5sp": 62.82,
+      "paper_base_auc_7sp": 62.26,
+      "recomp_0emb_auc_hybrid7": 69.58,
+      "paper_0emb_auc": 69.53,
+      "recomp_base_sav95_7sp": 46.7,
+      "paper_base_sav95": 45.9,
+      "recomp_0emb_sav95_hybrid7": 63.3,
+      "paper_0emb_sav95": 62.1,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    },
+    {
+      "router": "EquiRouter (NeurIPS'26)",
+      "recomp_base_aiq_7sp": 71.38,
+      "paper_base_aiq": 71.38,
+      "recomp_ctrl_aiq_hybrid7": 72.56,
+      "paper_ctrl_aiq": 72.55,
+      "recomp_0emb_aiq_hybrid7": 72.5,
+      "paper_0emb_aiq": 72.51,
+      "recomp_base_auc_5sp": 63.84,
+      "paper_base_auc_7sp": 63.4,
+      "recomp_0emb_auc_hybrid7": 71.64,
+      "paper_0emb_auc": 71.64,
+      "recomp_base_sav95_7sp": 54.4,
+      "paper_base_sav95": 54.4,
+      "recomp_0emb_sav95_hybrid7": 64.5,
+      "paper_0emb_sav95": 64.5,
+      "n_base_recomp_or_retained": 7,
+      "n_ctrl_0emb_recomp": 5,
+      "n_ctrl_0emb_summary_only": 2
+    }
+  ],
+  "right_prefix4": [
+    {
+      "router": "Avengers-Pro (minmax)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.61,
+      "paper_emb4_delta_pp": 0.61,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.98,
+      "paper_dense7b_delta_pp": 1.98,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.31,
+      "paper_moe4_delta_pp": 2.31,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "Avengers-Pro (raw)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.42,
+      "paper_emb4_delta_pp": 0.42,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.78,
+      "paper_dense7b_delta_pp": 1.78,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.55,
+      "paper_moe4_delta_pp": 2.55,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "JiSi-Retrieval (kNN)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.3,
+      "paper_emb4_delta_pp": 0.3,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.82,
+      "paper_dense7b_delta_pp": 1.82,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.69,
+      "paper_moe4_delta_pp": 2.69,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "RouteLLM (Pairwise)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.4,
+      "paper_emb4_delta_pp": 0.4,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.6,
+      "paper_dense7b_delta_pp": 1.6,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 1.89,
+      "paper_moe4_delta_pp": 1.89,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "RouterDC (Contrast.)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.19,
+      "paper_emb4_delta_pp": 0.19,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 0.91,
+      "paper_dense7b_delta_pp": 0.91,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 1.88,
+      "paper_moe4_delta_pp": 1.88,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "IRT-Router (ACL'25)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.57,
+      "paper_emb4_delta_pp": 0.57,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.94,
+      "paper_dense7b_delta_pp": 1.94,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.41,
+      "paper_moe4_delta_pp": 2.41,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "EmbedLLM (ICLR'25)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.54,
+      "paper_emb4_delta_pp": 0.54,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 2.06,
+      "paper_dense7b_delta_pp": 2.06,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.44,
+      "paper_moe4_delta_pp": 2.44,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "GraphRouter (ICLR'25)",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.25,
+      "paper_emb4_delta_pp": 0.25,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.94,
+      "paper_dense7b_delta_pp": 1.94,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.69,
+      "paper_moe4_delta_pp": 2.69,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "CARROT / HybridLLM",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.35,
+      "paper_emb4_delta_pp": 0.35,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.88,
+      "paper_dense7b_delta_pp": 1.88,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.3,
+      "paper_moe4_delta_pp": 2.3,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "RouterBench MLP",
+      "provenance": "summary_only (openspec 20/60 separately verified in table07_right_prefix4_openspec_recomp_diff.csv)",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 6,
+      "ref_emb4_delta_pp": 0.86,
+      "paper_emb4_delta_pp": 0.86,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 2.03,
+      "paper_dense7b_delta_pp": 2.03,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.83,
+      "paper_moe4_delta_pp": 2.83,
+      "diff_moe4": 0.0
+    },
+    {
+      "router": "10-Router Macro Mean",
+      "provenance": "summary_only",
+      "source_file": "results/v2_grand_slam/grand_slam_results.json",
+      "n_configs": 60,
+      "ref_emb4_delta_pp": 0.45,
+      "paper_emb4_delta_pp": 0.45,
+      "diff_emb4": 0.0,
+      "ref_dense7b_delta_pp": 1.79,
+      "paper_dense7b_delta_pp": 1.79,
+      "diff_dense7b": 0.0,
+      "ref_moe4_delta_pp": 2.4,
+      "paper_moe4_delta_pp": 2.4,
+      "diff_moe4": 0.0
+    }
+  ]
+}

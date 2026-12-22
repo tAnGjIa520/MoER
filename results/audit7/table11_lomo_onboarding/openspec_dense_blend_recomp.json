@@ -1,0 +1,12 @@
+{
+  "openspec_ID": {
+    "dense_blend": 70.74,
+    "ref_dense_blend": 70.74,
+    "cal_au": 96.1
+  },
+  "openspec_OOD": {
+    "dense_blend": 68.19,
+    "ref_dense_blend": 68.19,
+    "cal_au": 96.08
+  }
+}

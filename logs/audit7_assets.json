@@ -1,0 +1,42 @@
+{
+  "audit7_occam_per_query_traces.tar.gz": {
+    "bytes": 24249027,
+    "sha256": "37edf201b4ec3e39607a0dd34a928fe37dc573819750a4112656d0baf8497351",
+    "members": 88,
+    "uncompressed_bytes": 33949129,
+    "extracts_to": "tables02_08_09_10_occam/per_query_traces",
+    "url": "https://github.com/tAnGjIa520/MoER/releases/download/v1.2.0/audit7_occam_per_query_traces.tar.gz",
+    "tables": [2, 8, 9, 10],
+    "provenance": "recomputed_from_archived_features"
+  },
+  "audit7_table07_per_query_12router.tar.gz": {
+    "bytes": 9403482,
+    "sha256": "229c0da431cfecefba94ae9216f87227a9d9ffe9768779d3482d3a1ab210b632",
+    "members": 5,
+    "uncompressed_bytes": 9419183,
+    "extracts_to": "table07_plugin_12router_prefix4/per_query_12router",
+    "url": "https://github.com/tAnGjIa520/MoER/releases/download/v1.2.0/audit7_table07_per_query_12router.tar.gz",
+    "tables": [7],
+    "provenance": "recomputed_from_archived_features"
+  },
+  "audit7_table07_retained_plain_swap_base.tar.gz": {
+    "bytes": 15849954,
+    "sha256": "0a5ea0244f37c9e5a4f0e5d177555e791611a905f28b8f721eff5bf5f5c8e045",
+    "members": 84,
+    "uncompressed_bytes": 15850887,
+    "extracts_to": "table07_plugin_12router_prefix4/retained_plain_swap_base",
+    "url": "https://github.com/tAnGjIa520/MoER/releases/download/v1.2.0/audit7_table07_retained_plain_swap_base.tar.gz",
+    "tables": [7],
+    "provenance": "original_log"
+  },
+  "audit7_table11_per_query.tar.gz": {
+    "bytes": 999950,
+    "sha256": "49a5fa129cb59348ff19e722848fa9b0135e5ab28c325383e7536d21b33d1cd5",
+    "members": 6,
+    "uncompressed_bytes": 1007736,
+    "extracts_to": "table11_lomo_onboarding/per_query",
+    "url": "https://github.com/tAnGjIa520/MoER/releases/download/v1.2.0/audit7_table11_per_query.tar.gz",
+    "tables": [11],
+    "provenance": "recomputed_from_archived_features"
+  }
+}

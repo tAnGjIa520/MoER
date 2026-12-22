@@ -1,0 +1,11 @@
+panel,variant,cascade_key,policy,provenance,recomp_ver_auc,occam_ver_auc,paper_ver_auc,diff_ver_vs_occam,recomp_aiq,occam_aiq,paper_aiq,diff_aiq_vs_occam,recomp_sbs,occam_sbs,paper_sbs,diff_sbs_vs_occam,recomp_sav95,occam_sav95,paper_sav95,diff_sav95_vs_occam,sav95_n
+B_Controls,Step1_Only,Step1_MoER_0Train,T1,recomputed_from_archived_features,67.94,67.94,67.94,0.0,73.22,73.22,73.22,0.0,75.75,75.75,75.75,0.0,71.6,71.6,71.6,0.0,7/7
+B_Controls,Emb4B_64tok_Diff,Ctrl64_Emb4B_Diff,ProgConf_T3,recomputed_from_archived_features,70.37,70.36,70.36,0.01,73.33,73.33,73.33,0.0,75.9,75.9,75.9,0.0,74.1,74.1,74.1,0.0,7/7
+B_Controls,Emb4B_64tok_Resp,Ctrl64_Emb4B_Resp,ProgConf_T3,recomputed_from_archived_features,68.98,68.98,70.36,0.0,73.33,73.33,73.33,0.0,76.02,76.02,75.9,0.0,74.0,74.0,74.1,0.0,7/7
+B_Controls,MoE_64tok_4L,Ctrl64_MoE_4L,ProgConf_T3,recomputed_from_archived_features,79.45,79.45,79.45,0.0,74.04,74.04,74.04,0.0,76.65,76.65,76.65,0.0,78.0,78.0,78.0,0.0,7/7
+B_Controls,MoE_64tok_3L,Ctrl64_MoE_3L_Deep,ProgConf_T3,recomputed_from_archived_features,79.4,79.4,79.4,0.0,73.96,73.96,73.96,0.0,76.58,76.58,76.58,0.0,77.8,77.8,77.8,0.0,7/7
+B_Controls,MoE_Full1024_1S,MoER_SingleMoE_O2,ProgConf_T3,recomputed_from_archived_features,83.7,83.7,83.7,0.0,74.87,74.87,74.87,0.0,77.93,77.94,77.94,-0.01,79.7,79.7,79.7,0.0,7/7
+B_Controls,Step1_Emb4B_0Train,Step1_Emb4B_0Train,T1,recomputed_from_archived_features,64.46,64.46,64.5,0.0,71.93,71.93,71.93,0.0,74.79,74.79,74.79,0.0,59.3,59.3,59.3,0.0,7/7
+B_Controls,Emb4B_v2_QueryOnly,Emb4B_v2_QueryOnly,T1,recomputed_from_archived_features,66.61,66.61,66.6,0.0,72.32,72.32,72.32,0.0,75.07,75.07,75.07,0.0,62.3,62.3,62.3,0.0,7/7
+B_Controls,Step1_MoER_PlainQ,Step1_MoER_PlainQ,T1,recomputed_from_archived_features,67.12,67.12,67.1,0.0,73.06,73.06,73.06,0.0,75.59,75.59,75.59,0.0,69.1,69.1,69.1,0.0,7/7
+B_Controls,Step1_MoER_0Train,Step1_MoER_0Train,T1,recomputed_from_archived_features,67.94,67.94,67.9,0.0,73.22,73.22,73.22,0.0,75.75,75.75,75.75,0.0,71.6,71.6,71.6,0.0,7/7

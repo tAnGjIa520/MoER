@@ -8,7 +8,8 @@ Start with the [first 20 original router decisions](sample/first_20.jsonl), the 
 | [sample](sample/) | OpenSpec ID data used for the offline check. Test indices are zero-based after removing the 60 pilot probes. |
 | [replay](replay/) | Later verification runs. These files record the replay and refits, separately from the original run excerpts. |
 | [Split tables](../results/eight_split/) | Archived experiment summaries and a per-router comparison consolidated from the corresponding fold reports. |
-| [GitHub Release](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) | Eight NPZ files, eight compressed router logs, one OpenSpec expert archive and one out-of-fold base archive. |
+| [GitHub Release `v1.1.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) | Eight NPZ files, eight compressed router logs, one OpenSpec expert archive and one out-of-fold base archive. |
+| [GitHub Release `v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0) | Four deterministic `.tar.gz` trace archives (`48.16 MB`) for Tables 2, 7, 8, 9, 10, and 11; see [audit7_assets.json](audit7_assets.json), [audit7_SHA256SUMS](audit7_SHA256SUMS), and [audit7_report.md](audit7_report.md). |
 
 [assets.json](assets.json) covers public downloads. [source_sha256.json](source_sha256.json) records the hashes of upstream input files, including full logs before filtering. Keys under `refit/` refer to intermediate reconstructions. Only the public downloads can be compared to the public asset hashes.
 

@@ -1,0 +1,10 @@
+arm,diff_cost_vs_paper,diff_score_vs_paper,mean_delta_adap_vs_rand,mean_delta_vs_bs,mean_delta_vs_emb,method,n_attains_95bs,n_attains_bs,n_le_100bs,n_le_50bs,occam_cost_pct,occam_score,paper_cost_pct,paper_score,recomp_cost_pct,recomp_e2,recomp_e3,recomp_score,recomp_ver,regime,sig_pos_adap_vs_rand,sig_pos_vs_bs,sig_pos_vs_emb
+1M,-0.1,0.0,3.3,1.13,2.41,MoER_SingleMoE_O2_T3,7,4,7,3,57.4,76.37,57.4,76.37,57.3,56.7,22.9,76.37,95.5,50bs,7,3,6
+MM,0.0,0.0,3.75,0.38,1.66,MoER_MultiMoE_O2_T3,7,3,7,4,58.0,75.62,58.0,75.62,58.0,50.0,16.3,75.62,96.2,50bs,7,2,4
+Emb_RBF,,,,,,QueryOnly_Emb4B_RBF,5,2,7,3,58.3,73.96,,,58.3,0.0,0.0,73.96,0.0,50bs,,,
+1M,0.0,0.0,1.85,2.28,2.55,MoER_SingleMoE_O2_T3,7,6,4,0,98.9,77.52,98.9,77.52,98.9,64.8,18.2,77.52,96.6,100bs,6,6,5
+MM,0.0,0.0,2.21,2.75,3.01,MoER_MultiMoE_O2_T3,7,6,4,0,101.8,77.98,101.8,77.98,101.8,60.6,25.3,77.98,98.8,100bs,5,5,5
+Emb_RBF,,,,,,QueryOnly_Emb4B_RBF,7,3,7,1,78.7,74.97,,,78.7,0.0,0.0,74.97,0.0,100bs,,,
+1M,,,1.75,-6.7,-0.19,MoER_SingleMoE_O2_T3,3,0,7,7,11.4,68.54,,,11.4,14.7,0.5,68.54,42.6,t95,4,0,0
+MM,,,1.88,-6.77,-0.26,MoER_MultiMoE_O2_T3,2,0,7,7,11.5,68.46,,,11.5,16.2,3.0,68.46,38.3,t95,3,0,0
+Emb_RBF,,,,,,QueryOnly_Emb4B_RBF,3,0,7,7,15.9,68.73,,,15.9,0.0,0.0,68.73,0.0,t95,,,
