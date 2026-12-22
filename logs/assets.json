@@ -1,0 +1,74 @@
+{
+  "openspec_ID.jsonl.gz": {
+    "bytes": 23512,
+    "sha256": "2b3c395d37aad78a2a144aea888aa214e284ead42a3c2e0115e09524965606b9"
+  },
+  "openspec_ID.npz": {
+    "bytes": 1170079,
+    "sha256": "f61efbf10348addb9ca37eef957f5df0e490ffc7b4061bdfef0c09b280f3ac2c"
+  },
+  "openspec_OOD.jsonl.gz": {
+    "bytes": 21218,
+    "sha256": "907e188d8f80530fa57f01fe746ef17342cd80737cfb8e3fc9bf17bbd6f3e34f"
+  },
+  "openspec_OOD.npz": {
+    "bytes": 1164795,
+    "sha256": "0cc307fed76189831c6ed4ca0500d803e5d9fef7675c57ccbac1f5a734567ed1"
+  },
+  "openspec_base_oof.npz": {
+    "bytes": 2930184,
+    "sha256": "443c2021bab8c9005c0b43e34ca6ffc60e44fa81fc87b786fa239927669e79c8"
+  },
+  "openspec_gates.npz": {
+    "bytes": 180046973,
+    "sha256": "120568246ed9e040137ba05f69a54d0d68a5f1c609fc44e36ddae4c3f6973b59"
+  },
+  "rb36k_ID.jsonl.gz": {
+    "bytes": 830305,
+    "sha256": "a9a1506c8442b4062aed393015ec1f389d732a1e0ff2a5cd3e767c8b2498f621"
+  },
+  "rb36k_ID.npz": {
+    "bytes": 30970571,
+    "sha256": "fa0db3e593480febc73107c95cb57a3ce6466239f0cd8e02992fc05bef151420"
+  },
+  "rb36k_OOD.jsonl.gz": {
+    "bytes": 784335,
+    "sha256": "80b4aed0773947babb9c911dcdad921af16eb1c63ece9ff6dcf5ee37e776b00f"
+  },
+  "rb36k_OOD.npz": {
+    "bytes": 30962806,
+    "sha256": "3c72ba17e848bd3452cd67de8f58006d6985d4018a423375a1fd693952ed3400"
+  },
+  "sprout_full_ID.jsonl.gz": {
+    "bytes": 144487,
+    "sha256": "f9c4518638c32aa11515300caa9df15e8fa21fe1350c028b183d9005e732d4d0"
+  },
+  "sprout_full_ID.npz": {
+    "bytes": 6286034,
+    "sha256": "97ff240e39e0c6b4d0cda1ac1d05f9f179a750e55885ccdd1a3b7e954d475854"
+  },
+  "sprout_full_OOD.jsonl.gz": {
+    "bytes": 158259,
+    "sha256": "6a1164256bcaf6c17c92bfa960b35c3896951d4d9bfedc0c747192b057211b25"
+  },
+  "sprout_full_OOD.npz": {
+    "bytes": 6173637,
+    "sha256": "3b55749bf6d7896571fea0e0e06e4a9bdef9871d1a5c06933099cd152a4cac31"
+  },
+  "xrb_ID.jsonl.gz": {
+    "bytes": 78243,
+    "sha256": "e42d7772bee4b6199f6de63b7566ece635653049b33f82f9712fff88b386cf52"
+  },
+  "xrb_ID.npz": {
+    "bytes": 5260534,
+    "sha256": "364547420f284f93c147d3b28a184ce062deea3492f1fbd7da44577f1de54432"
+  },
+  "xrb_OOD.jsonl.gz": {
+    "bytes": 195158,
+    "sha256": "3ea94c7ba3f6ff5005ad31f3a09995d219fd916acbb4f7bd0799c50a5072ee95"
+  },
+  "xrb_OOD.npz": {
+    "bytes": 11849892,
+    "sha256": "eb547674fc7585c650918105cf48fd192493f79a25b18626a1739b17277ee892"
+  }
+}

@@ -1,0 +1,17 @@
+[LOADED] gemma4_26b_a4b {'transformers': '5.14.1', 'torch': '2.9.1+cu128', 'revision': '47b6801b24d15ff9bcd8c96dfaea0be9ed3a0301'}
+[START] job=sprout_unseen7_gemma4_p3 mode=full_moe model=gemma4_26b_a4b rows=[248000:307755]/307755 shard=4000 max_batch=96 budget=32768
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 4000/59755 (6.7%) shard_gpu=47.4 r/s wall_avg=46.1 r/s ETA=20.2m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 8000/59755 (13.4%) shard_gpu=44.9 r/s wall_avg=45.5 r/s ETA=19.0m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 12000/59755 (20.1%) shard_gpu=45.8 r/s wall_avg=45.6 r/s ETA=17.5m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 16000/59755 (26.8%) shard_gpu=44.8 r/s wall_avg=45.4 r/s ETA=16.1m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 20000/59755 (33.5%) shard_gpu=44.5 r/s wall_avg=45.2 r/s ETA=14.7m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 24000/59755 (40.2%) shard_gpu=44.5 r/s wall_avg=45.1 r/s ETA=13.2m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 28000/59755 (46.9%) shard_gpu=47.9 r/s wall_avg=45.5 r/s ETA=11.6m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 32000/59755 (53.6%) shard_gpu=44.4 r/s wall_avg=45.3 r/s ETA=10.2m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 36000/59755 (60.2%) shard_gpu=45.1 r/s wall_avg=45.3 r/s ETA=8.7m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 40000/59755 (66.9%) shard_gpu=45.0 r/s wall_avg=45.3 r/s ETA=7.3m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 44000/59755 (73.6%) shard_gpu=48.2 r/s wall_avg=45.5 r/s ETA=5.8m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 48000/59755 (80.3%) shard_gpu=45.7 r/s wall_avg=45.5 r/s ETA=4.3m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 52000/59755 (87.0%) shard_gpu=45.8 r/s wall_avg=45.6 r/s ETA=2.8m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 56000/59755 (93.7%) shard_gpu=45.2 r/s wall_avg=45.5 r/s ETA=1.4m
+[PROGRESS] sprout_unseen7_gemma4_p3 (gemma4_26b_a4b): 59755/59755 (100.0%) shard_gpu=45.8 r/s wall_avg=45.6 r/s ETA=0.0m

@@ -1,0 +1,84 @@
+[GROUP] OpenSpec_940_ID | N=940 M=5 folds=5 workers=5
+  [FOLD] OpenSpec_940_ID/ID_04: tr=752 val=0 te=188 in 1.9s (train_oof)
+  [FOLD] OpenSpec_940_ID/ID_01: tr=752 val=0 te=188 in 1.9s (train_oof)
+  [FOLD] OpenSpec_940_ID/ID_03: tr=752 val=0 te=188 in 1.9s (train_oof)
+  [FOLD] OpenSpec_940_ID/ID_02: tr=752 val=0 te=188 in 2.9s (train_oof)
+  [FOLD] OpenSpec_940_ID/ID_00: tr=752 val=0 te=188 in 3.0s (train_oof)
+[GROUP] OpenSpec_940_OOD | N=940 M=5 folds=5 workers=5
+  [FOLD] OpenSpec_940_OOD/OOD_science: tr=752 val=0 te=188 in 1.8s (train_oof)
+  [FOLD] OpenSpec_940_OOD/OOD_code: tr=752 val=0 te=188 in 1.8s (train_oof)
+  [FOLD] OpenSpec_940_OOD/OOD_chinese: tr=752 val=0 te=188 in 1.8s (train_oof)
+  [FOLD] OpenSpec_940_OOD/OOD_math: tr=752 val=0 te=188 in 1.8s (train_oof)
+  [FOLD] OpenSpec_940_OOD/OOD_logic_constraint: tr=752 val=0 te=188 in 1.8s (train_oof)
+[GROUP] xRB_8217_ID | N=8217 M=6 folds=1 workers=1
+  [FOLD] xRB_8217_ID/ID: tr=4488 val=0 te=3729 in 13.5s (train_oof)
+[GROUP] xRB_8217_OOD | N=8217 M=6 folds=13 workers=13
+  [FOLD] xRB_8217_OOD/OOD_openbook_qa: tr=7267 val=0 te=950 in 18.6s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_arc_challenge: tr=7268 val=0 te=949 in 18.7s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_mbpp: tr=7380 val=0 te=837 in 18.8s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_commonsense_qa: tr=7767 val=0 te=450 in 19.0s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_hellaswag: tr=7767 val=0 te=450 in 19.0s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_squad: tr=7767 val=0 te=450 in 19.0s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_boolq: tr=7767 val=0 te=450 in 19.0s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_mmlu_pro: tr=7654 val=0 te=563 in 19.3s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_gsm8k: tr=7267 val=0 te=950 in 19.5s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_aime_2020_2024: tr=8097 val=0 te=120 in 20.1s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_human_eval: tr=8069 val=0 te=148 in 20.5s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_math: tr=7267 val=0 te=950 in 20.7s (train_oof)
+  [FOLD] xRB_8217_OOD/OOD_mmlu: tr=7267 val=0 te=950 in 20.8s (train_oof)
+[GROUP] audit_rb2k_ID_legacy | N=2000 M=6 folds=5 workers=5
+  [FOLD] audit_rb2k_ID_legacy/ID_02: tr=1600 val=0 te=400 in 4.3s (train_oof)
+  [FOLD] audit_rb2k_ID_legacy/ID_01: tr=1600 val=0 te=400 in 4.3s (train_oof)
+  [FOLD] audit_rb2k_ID_legacy/ID_04: tr=1600 val=0 te=400 in 4.4s (train_oof)
+  [FOLD] audit_rb2k_ID_legacy/ID_03: tr=1600 val=0 te=400 in 4.4s (train_oof)
+  [FOLD] audit_rb2k_ID_legacy/ID_00: tr=1600 val=0 te=400 in 4.4s (train_oof)
+[GROUP] audit_rb2k_OOD_legacy | N=2000 M=6 folds=8 workers=8
+  [FOLD] audit_rb2k_OOD_legacy/OOD_HellaSwag: tr=1726 val=0 te=274 in 4.5s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_GSM8K: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_MBPP: tr=1725 val=0 te=275 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_ARC-Challenge: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_MMLU: tr=1725 val=0 te=275 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_OpenAI Evals: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_WinoGrande: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_legacy/OOD_MT-Bench: tr=1920 val=0 te=80 in 4.7s (train_oof)
+[GROUP] audit_rb2k_ID_canon | N=2000 M=6 folds=5 workers=5
+  [FOLD] audit_rb2k_ID_canon/ID_00: tr=1600 val=0 te=400 in 4.3s (train_oof)
+  [FOLD] audit_rb2k_ID_canon/ID_04: tr=1600 val=0 te=400 in 4.4s (train_oof)
+  [FOLD] audit_rb2k_ID_canon/ID_01: tr=1600 val=0 te=400 in 4.4s (train_oof)
+  [FOLD] audit_rb2k_ID_canon/ID_02: tr=1600 val=0 te=400 in 4.4s (train_oof)
+  [FOLD] audit_rb2k_ID_canon/ID_03: tr=1600 val=0 te=400 in 4.4s (train_oof)
+[GROUP] audit_rb2k_OOD_canon | N=2000 M=6 folds=8 workers=8
+  [FOLD] audit_rb2k_OOD_canon/OOD_MMLU: tr=1725 val=0 te=275 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_ARC-Challenge: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_MT-Bench: tr=1920 val=0 te=80 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_HellaSwag: tr=1726 val=0 te=274 in 4.6s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_WinoGrande: tr=1726 val=0 te=274 in 4.8s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_OpenAI Evals: tr=1726 val=0 te=274 in 4.9s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_MBPP: tr=1725 val=0 te=275 in 5.7s (train_oof)
+  [FOLD] audit_rb2k_OOD_canon/OOD_GSM8K: tr=1726 val=0 te=274 in 5.7s (train_oof)
+[GROUP] audit_sprout_hard_ID_orig | N=3451 M=6 folds=5 workers=5
+  [FOLD] audit_sprout_hard_ID_orig/ID_02: tr=2761 val=0 te=690 in 6.8s (train_oof)
+  [FOLD] audit_sprout_hard_ID_orig/ID_01: tr=2761 val=0 te=690 in 6.9s (train_oof)
+  [FOLD] audit_sprout_hard_ID_orig/ID_04: tr=2761 val=0 te=690 in 6.9s (train_oof)
+  [FOLD] audit_sprout_hard_ID_orig/ID_03: tr=2761 val=0 te=690 in 7.4s (train_oof)
+  [FOLD] audit_sprout_hard_ID_orig/ID_00: tr=2760 val=0 te=691 in 7.4s (train_oof)
+=== STEP 0: EXACT v3 PARITY CHECK ===
+  OpenSpec_940_ID: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  OpenSpec_940_OOD: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  xRB_8217_ID: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  xRB_8217_OOD: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+[GROUP] RB_36481_ID | N=36481 M=6 folds=5 workers=5
+  [FOLD] RB_36481_ID/ID_00: tr=29184 val=0 te=7297 in 63.8s (train_oof)
+  [FOLD] RB_36481_ID/ID_02: tr=29185 val=0 te=7296 in 64.5s (train_oof)
+  [FOLD] RB_36481_ID/ID_04: tr=29185 val=0 te=7296 in 64.7s (train_oof)
+  [FOLD] RB_36481_ID/ID_03: tr=29185 val=0 te=7296 in 64.9s (train_oof)
+  [FOLD] RB_36481_ID/ID_01: tr=29185 val=0 te=7296 in 64.9s (train_oof)
+[GROUP] RB_36481_OOD | N=36481 M=6 folds=8 workers=8
+  [FOLD] RB_36481_OOD/OOD_MMLU: tr=22444 val=0 te=14037 in 62.6s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_HellaSwag: tr=26439 val=0 te=10042 in 64.5s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_GSM8K: tr=29031 val=0 te=7450 in 66.0s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_OpenAI Evals: tr=34771 val=0 te=1710 in 68.1s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_ARC-Challenge: tr=35011 val=0 te=1470 in 68.2s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_MBPP: tr=36056 val=0 te=425 in 68.5s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_WinoGrande: tr=35214 val=0 te=1267 in 68.8s (train_oof)
+  [FOLD] RB_36481_OOD/OOD_MT-Bench: tr=36401 val=0 te=80 in 69.6s (train_oof)

@@ -1,0 +1,31 @@
+section,mode,setting,mean_esc_pct,NoPlugin,Rand_RandSel,Rand_Replace,Rand_MoERSel,MoER_EscRepl,MoER_Full,Emb4B_EscRepl,Emb4B_Full,backup_effect_pp,esc_targeting_gain_pp,select_gain_on_rand_pp,select_gain_on_targeted_pp,total_moer_intel_vs_randrepl_pp,moer_vs_emb4b_pp
+original_fixed_rate,llm_original,esc=0%,0.0,70.35,70.35,70.35,70.35,70.35,70.35,70.35,70.35,0.0,0.0,0.0,0.0,0.0,0.0
+original_fixed_rate,llm_original,esc=10%,10.0,70.35,70.55,70.76,71.24,74.2,74.21,72.15,72.22,0.41,3.44,0.48,0.01,3.45,1.99
+original_fixed_rate,llm_original,esc=20%,20.0,70.35,70.73,71.13,72.1,76.28,76.64,73.36,73.68,0.78,5.15,0.97,0.36,5.5,2.96
+original_fixed_rate,llm_original,esc=30%,30.0,70.35,70.94,71.52,72.99,76.91,77.75,74.24,74.88,1.17,5.38,1.46,0.84,6.22,2.87
+original_fixed_rate,llm_original,esc=50%,50.0,70.35,71.32,72.34,74.75,76.87,78.75,75.05,76.25,1.99,4.54,2.42,1.88,6.41,2.5
+original_fixed_rate,llm_original,esc=75%,75.0,70.35,71.87,73.47,77.06,75.66,79.14,75.25,77.3,3.12,2.19,3.6,3.49,5.68,1.85
+original_fixed_rate,llm_original,esc=100%,100.0,70.35,72.42,74.51,79.27,74.51,79.27,74.51,77.46,4.16,0.0,4.76,4.76,4.76,1.81
+original_fixed_rate,arch_original,esc=0%,0.0,75.67,75.67,75.67,75.67,75.67,75.67,75.67,75.67,0.0,0.0,0.0,0.0,0.0,0.0
+original_fixed_rate,arch_original,esc=10%,10.0,75.67,75.52,75.34,76.07,76.59,76.99,75.53,76.11,-0.33,1.25,0.73,0.4,1.65,0.89
+original_fixed_rate,arch_original,esc=20%,20.0,75.67,75.33,75.0,76.45,77.06,78.08,75.52,76.49,-0.68,2.06,1.45,1.02,3.09,1.59
+original_fixed_rate,arch_original,esc=30%,30.0,75.67,75.16,74.65,76.83,76.9,78.58,75.19,76.76,-1.03,2.25,2.18,1.68,3.94,1.82
+original_fixed_rate,arch_original,esc=50%,50.0,75.67,74.82,73.97,77.62,76.21,79.15,74.36,77.15,-1.71,2.24,3.65,2.94,5.18,2.0
+original_fixed_rate,arch_original,esc=75%,75.0,75.67,74.35,73.07,78.59,74.28,79.51,73.1,77.48,-2.6,1.21,5.52,5.23,6.44,2.03
+original_fixed_rate,arch_original,esc=100%,100.0,75.67,73.94,72.28,79.57,72.28,79.57,72.28,77.6,-3.39,0.0,7.29,7.29,7.29,1.97
+frozen_matched_rate,llm_original,budget_50bs (C_ext+ver),3.0,70.35,70.45,70.59,70.73,71.88,71.9,71.12,71.13,0.24,1.29,0.14,0.02,1.31,0.77
+frozen_matched_rate,llm_original,budget_100bs (C_ext+ver),41.4,70.35,71.57,72.83,74.59,76.94,78.18,75.56,76.14,2.48,4.11,1.76,1.24,5.35,2.04
+frozen_matched_rate,llm_original,budget_50bs (C_end),0.7,70.35,70.36,70.37,70.41,70.68,70.69,70.55,70.56,0.02,0.31,0.05,0.01,0.32,0.13
+frozen_matched_rate,llm_original,budget_100bs (C_end),28.3,70.35,71.06,71.78,73.01,76.09,76.68,74.52,74.89,1.43,4.31,1.23,0.59,4.9,1.79
+frozen_matched_rate,llm_cost_aware,budget_50bs (C_ext+ver),29.6,60.98,63.55,66.17,66.32,73.34,73.44,68.39,68.3,5.19,7.17,0.15,0.09,7.26,5.13
+frozen_matched_rate,llm_cost_aware,budget_100bs (C_ext+ver),65.6,62.69,67.57,72.58,73.37,77.85,78.21,75.51,75.36,9.89,5.27,0.79,0.36,5.63,2.85
+frozen_matched_rate,llm_cost_aware,budget_50bs (C_end),21.8,61.67,63.49,65.31,65.44,70.51,70.59,67.27,67.22,3.64,5.2,0.13,0.08,5.28,3.37
+frozen_matched_rate,llm_cost_aware,budget_100bs (C_end),58.4,63.05,67.24,71.54,72.22,76.94,77.18,74.2,74.06,8.49,5.4,0.68,0.24,5.64,3.11
+frozen_matched_rate,arch_original,budget_50bs (C_ext+ver),0.1,75.67,75.67,75.67,75.68,75.7,75.7,75.67,75.67,0.0,0.03,0.0,0.0,0.03,0.03
+frozen_matched_rate,arch_original,budget_100bs (C_ext+ver),19.7,75.67,75.69,75.68,76.45,76.86,77.54,76.13,76.51,0.01,1.18,0.77,0.68,1.86,1.03
+frozen_matched_rate,arch_original,budget_50bs (C_end),0.1,75.67,75.67,75.67,75.68,75.7,75.7,75.67,75.67,0.0,0.03,0.0,0.0,0.03,0.03
+frozen_matched_rate,arch_original,budget_100bs (C_end),18.7,75.67,75.71,75.72,76.41,76.81,77.46,76.06,76.45,0.04,1.1,0.69,0.64,1.74,1.01
+frozen_matched_rate,arch_cost_aware,budget_50bs (C_ext+ver),21.8,70.97,71.44,71.94,72.71,75.65,76.09,73.56,73.74,0.97,3.71,0.77,0.45,4.15,2.36
+frozen_matched_rate,arch_cost_aware,budget_100bs (C_ext+ver),45.4,72.5,73.27,74.14,75.8,76.49,77.8,75.12,75.78,1.63,2.35,1.67,1.31,3.67,2.03
+frozen_matched_rate,arch_cost_aware,budget_50bs (C_end),20.7,70.89,71.36,71.84,72.52,75.16,75.49,73.27,73.34,0.94,3.32,0.69,0.33,3.65,2.15
+frozen_matched_rate,arch_cost_aware,budget_100bs (C_end),44.5,72.5,73.23,74.05,75.68,76.54,77.77,75.05,75.68,1.55,2.49,1.64,1.23,3.72,2.09

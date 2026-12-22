@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render clean, visual-first Concrete-Example Architecture Figure (Figure 2 for Page 2) for MoER:
   - Canvas: 860 x 342 px (print-legible, generous whitespace, zero crossings)
-  - Walkthrough uses a 100% real out-of-fold OpenSpec-940 query (`os-faffccb4e3899c7e8e3f`):
+  - Historical illustration. The 0.66 and 0.91 labels are unverified (see reproduce.md).
+  - OpenSpec-940 query (`os-faffccb4e3899c7e8e3f`):
       * Query x: "2 sons (ages 12 & 8); 5 candles/pack cost $3. Total spent?" (Gold: $12)
       * Step 1 (0-Train NW, Eq. 4b & Eq. 3): LFM2-24B (p^(0)=0.90, 1.0x) beats GLM-4.7 (0.82, 1.4x)
         and Gemma-27B (0.96, 18x) -> calls m1 = LFM2-24B -> real wrong output "$3" (0.90 < tau_skip).

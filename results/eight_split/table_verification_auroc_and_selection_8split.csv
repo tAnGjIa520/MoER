@@ -1,0 +1,17 @@
+split,mode,fallback_pct,all_model_moe_verauc,all_model_emb_verauc,first_ans_moe_verauc,first_ans_moe_within_model_verauc,first_ans_emb_verauc,first_ans_emb_within_model_verauc,backup_moe_verauc,backup_emb_verauc,discordant_pairs_pct,discordant_best_of_2_moe_acc,discordant_best_of_2_emb_acc
+openspec_ID,llm_original,1.2766,90.31,78.0,91.43,90.58,81.51,80.32,92.79,79.8,25.53,87.08,77.5
+openspec_ID,arch_original,14.0426,90.31,78.0,93.24,93.26,81.6,81.61,90.44,78.84,25.53,84.17,72.92
+openspec_OOD,llm_original,1.7021,76.62,46.48,76.58,76.35,51.05,48.82,76.84,46.8,26.6,78.8,70.8
+openspec_OOD,arch_original,42.5532,76.62,46.48,76.44,76.44,45.8,45.91,76.96,53.5,25.53,75.0,65.83
+rb36k_ID,llm_original,0.1179,90.92,75.51,88.31,88.18,73.5,71.19,89.77,76.95,26.24,84.91,80.05
+rb36k_ID,arch_original,1.4775,90.92,75.51,83.86,86.61,67.93,71.5,92.01,78.57,22.14,82.07,76.74
+rb36k_OOD,llm_original,0.1919,82.1,50.75,80.24,80.68,59.05,51.29,83.49,56.96,27.94,83.08,79.0
+rb36k_OOD,arch_original,2.2642,82.1,50.75,75.85,74.76,51.89,50.38,84.36,58.9,29.12,83.83,79.91
+xrb_ID,llm_original,0.0268,89.85,77.58,89.46,88.87,78.8,77.55,87.19,76.88,17.97,82.24,65.22
+xrb_ID,arch_original,0.0536,89.85,77.58,86.92,85.44,75.54,73.6,88.85,77.85,16.57,81.55,63.59
+xrb_OOD,llm_original,0.146,74.56,66.37,74.52,70.65,68.15,63.48,69.71,64.17,18.56,81.51,70.89
+xrb_OOD,arch_original,6.6691,74.56,66.37,68.9,69.91,61.44,60.91,70.07,67.21,14.12,75.69,62.93
+sprout_full_ID,llm_original,0.0,89.08,82.58,89.61,88.83,83.62,82.64,88.67,82.37,14.72,75.13,68.68
+sprout_full_ID,arch_original,12.2495,89.08,82.58,87.65,86.82,81.07,79.86,89.01,82.72,13.33,71.53,60.79
+sprout_full_OOD,llm_original,0.0301,77.1,57.78,80.95,78.9,69.57,63.57,80.08,64.06,17.19,77.39,71.52
+sprout_full_OOD,arch_original,24.9661,77.1,57.78,78.68,78.26,64.78,64.08,80.01,65.13,14.03,66.17,57.04

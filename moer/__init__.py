@@ -27,18 +27,20 @@ from moer.metrics import (
     within_model_auroc,
 )
 from moer.plugin import JensenCostHead, MoEPlugInEncoder
+from moer.retrieval import RetrievalPlugin, verification_plugin
 
 __all__ = [
     "CascadePolicy",
     "JensenCostHead",
     "LinearVerifier",
-    "MoERCascade",
     "MoEPlugInEncoder",
+    "MoERCascade",
     "NadarayaWatsonVerifier",
     "OfflineRoutingBank",
     "QueryEncoder",
     "QueryRetriever",
     "ResponseDebiaser",
+    "RetrievalPlugin",
     "SingleKernelVerifier",
     "ZeroLabelLOMO",
     "aiq",
@@ -50,6 +52,7 @@ __all__ = [
     "paired_bootstrap_ci",
     "sav95",
     "score_at_budget",
+    "verification_plugin",
     "within_model_auroc",
 ]
-__version__ = "1.0.0"
+__version__ = "1.1.0"

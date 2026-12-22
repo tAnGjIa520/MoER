@@ -7,6 +7,10 @@ authors:
     given-names: Jia
     email: tangjia@pjlab.org.cn
     affiliation: Shanghai Artificial Intelligence Laboratory
+  - family-names: Lv
+    given-names: Xinda
+    affiliation: Shanghai Artificial Intelligence Laboratory and Harbin Institute of Technology
+version: 1.1.0
 repository-code: "https://github.com/tAnGjIa520/MoER"
 url: "https://arxiv.org/abs/2612.18311"
 license: MIT

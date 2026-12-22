@@ -1,0 +1,33 @@
+[ARCH] Loading UNQUANTIZED FP16 katanemo/Arch-Router-1.5B on GPU 2 (pending=20/20, max_num_seqs=1024, gpu_mem_util=0.8)...
+[ARCH] Loaded in 32.47s
+[ARCH  1/20] rb36k       ID  f00 (te= 7297, val=2000) | score=78.07% pok=100.0% oth= 1.9% | 22.23s ( 418.3 q/s, cum  280.0 q/s, elapsed  33.2s)
+[ARCH  2/20] rb36k       ID  f01 (te= 7296, val=2000) | score=77.55% pok= 99.9% oth= 1.4% | 20.56s ( 452.2 q/s, cum  287.9 q/s, elapsed  64.6s)
+[ARCH  3/20] rb36k       ID  f02 (te= 7296, val=2000) | score=78.41% pok=100.0% oth= 1.6% | 19.35s ( 480.4 q/s, cum  296.6 q/s, elapsed  94.0s)
+[ARCH  4/20] rb36k       ID  f03 (te= 7296, val=2000) | score=77.59% pok=100.0% oth= 1.4% | 19.96s ( 465.7 q/s, cum  301.4 q/s, elapsed 123.4s)
+[ARCH  5/20] rb36k       ID  f04 (te= 7296, val=2000) | score=78.36% pok=100.0% oth= 1.1% | 20.62s ( 450.8 q/s, cum  302.5 q/s, elapsed 153.6s)
+[ARCH  6/20] rb36k       OOD f00 (te= 1470, val=2000) | score=95.51% pok=100.0% oth= 0.0% |  7.31s ( 474.9 q/s, cum  304.3 q/s, elapsed 164.2s)
+[ARCH  7/20] rb36k       OOD f01 (te= 7450, val=2000) | score=65.88% pok= 99.9% oth= 0.1% | 19.93s ( 474.2 q/s, cum  305.5 q/s, elapsed 194.4s)
+[ARCH  8/20] rb36k       OOD f02 (te=10042, val=2000) | score=80.85% pok= 99.9% oth= 3.3% | 31.79s ( 378.8 q/s, cum  300.0 q/s, elapsed 238.2s)
+[ARCH  9/20] rb36k       OOD f03 (te=  425, val=2000) | score=68.71% pok=100.0% oth= 0.2% |  5.54s ( 437.7 q/s, cum  300.3 q/s, elapsed 246.0s)
+[ARCH 10/20] rb36k       OOD f04 (te=14037, val=2000) | score=80.97% pok=100.0% oth= 0.0% | 34.26s ( 468.2 q/s, cum  305.8 q/s, elapsed 294.0s)
+[ARCH 11/20] rb36k       OOD f05 (te=   80, val=2000) | score=79.75% pok=100.0% oth=41.2% |  4.43s ( 469.1 q/s, cum  306.2 q/s, elapsed 300.4s)
+[ARCH 12/20] rb36k       OOD f06 (te= 1710, val=2000) | score=56.42% pok=100.0% oth=25.3% |  7.78s ( 477.0 q/s, cum  307.1 q/s, elapsed 311.6s)
+[ARCH 13/20] rb36k       OOD f07 (te= 1267, val=2000) | score=81.93% pok=100.0% oth= 0.0% |  6.85s ( 476.7 q/s, cum  308.0 q/s, elapsed 321.3s)
+[ARCH 14/20] sprout_full ID  f00 (te= 6637, val=6611) | score=82.93% pok= 99.8% oth=12.0% | 26.84s ( 493.5 q/s, cum  311.6 q/s, elapsed 360.1s)
+[ARCH 15/20] sprout_full OOD f00 (te=   94, val=6548) | score=50.00% pok=100.0% oth= 0.0% | 13.13s ( 505.9 q/s, cum  313.7 q/s, elapsed 378.8s)
+[ARCH 16/20] sprout_full OOD f01 (te= 1462, val=5046) | score=84.84% pok=100.0% oth=48.6% | 13.58s ( 479.4 q/s, cum  315.1 q/s, elapsed 397.9s)
+[ARCH 17/20] sprout_full OOD f02 (te= 1772, val=4861) | score=71.71% pok=100.0% oth= 0.0% | 12.99s ( 510.5 q/s, cum  316.8 q/s, elapsed 416.7s)
+[ARCH 18/20] sprout_full OOD f03 (te=  123, val=6510) | score=57.48% pok=100.0% oth= 0.0% | 13.52s ( 490.7 q/s, cum  318.2 q/s, elapsed 435.7s)
+[ARCH 19/20] sprout_full OOD f04 (te= 2912, val=3749) | score=85.54% pok=100.0% oth=32.2% | 13.35s ( 499.1 q/s, cum  319.7 q/s, elapsed 454.5s)
+[ARCH 20/20] sprout_full OOD f05 (te=  274, val=6341) | score=91.79% pok=100.0% oth= 2.6% | 13.60s ( 486.5 q/s, cum  320.7 q/s, elapsed 473.6s)
+=== [ARCH] ALL 20/20 FOLDS COMPLETE in 476.3s (avg 318.9 q/s) ===
+[LLM GPU2] Loading UNQUANTIZED BF16 Qwen/Qwen2.5-7B-Instruct (max_num_seqs=512, max_num_batched_tokens=32768, gpu_mem_util=0.9)...
+[LLM GPU2] Loaded in 31.98s
+[LLM GPU2 |  5/20] rb36k       OOD f02 (te=10042, val=2000, 6op= 72252) | ORIG= 64.2% pok=100.0% | CA=60.3%->78.3% | 537.6s (134.4 q/s, worker_cum=134.4 q/s)
+[LLM GPU2 |  8/20] rb36k       ID  f03 (te= 7296, val=2000, 6op= 55776) | ORIG= 72.0% pok= 99.8% | CA=59.2%->76.6% | 350.8s (159.0 q/s, worker_cum=144.1 q/s)
+[LLM GPU2 | 11/20] sprout_full OOD f00 (te=   94, val=6548, 6op= 39852) | ORIG= 53.6% pok=100.0% | CA=38.4%->50.1% | 250.7s (158.9 q/s, worker_cum=147.4 q/s)
+[LLM GPU2 | 14/20] sprout_full OOD f05 (te=  274, val=6341, 6op= 39690) | ORIG= 92.0% pok= 99.3% | CA=90.5%->92.9% | 247.9s (160.1 q/s, worker_cum=149.6 q/s)
+[LLM GPU2 | 17/20] rb36k       OOD f00 (te= 1470, val=2000, 6op= 20820) | ORIG= 93.7% pok=100.0% | CA=84.5%->95.3% | 123.3s (168.9 q/s, worker_cum=151.2 q/s)
+[LLM GPU2 | 19/20] rb36k       OOD f05 (te=   80, val=2000, 6op= 12480) | ORIG= 68.4% pok=100.0% | CA=65.1%->79.5% |  78.0s (160.1 q/s, worker_cum=151.6 q/s)
+=== [LLM GPU2] Worker done: 6 folds (240,870 gens) in 1590.4s | global 19/20 done ===
+=== [WORKER GPU2] ALL STAGES SUCCEEDED 2026-12-21T14:45:40Z ===

@@ -1,6 +1,6 @@
-# Paper Experiment & Figure Reproduction Map
+# Historical seven-split scripts
 
-This directory contains the sanitized experiment and plotting scripts corresponding to every table and figure in **"Routers Route Routers: Your MoE's Internal Router Is Secretly an External LLM Router"** ([arXiv:2612.18311](https://arxiv.org/abs/2612.18311)).
+For MoER 1.1 use the [eight-split reproduction guide](../reproduce.md). The older training scripts in this directory reference research utilities and caches outside this repository. The bundled JSON readers cover archived results.
 
 | Paper Artifact | Verified Result JSON (`results/`) | Script (`experiments/`) |
 |---|---|---|
@@ -22,7 +22,7 @@ This directory contains the sanitized experiment and plotting scripts correspond
 
 ## Reproducing Tables & Figures Without Raw Feature Caches
 
-Every table and JSON-backed figure can be reproduced immediately from the bundled verified JSONs:
+Read historical summaries and render selected figures from the archived JSON files. See the [Figure 2 caveat](../reproduce.md#evidence-and-limits) before using the illustration.
 
 ```bash
 python scripts/reproduce_tables.py

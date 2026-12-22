@@ -1,0 +1,11 @@
+[LOADED] gemma4_26b_a4b {'transformers': '5.14.1', 'torch': '2.9.1+cu128', 'revision': '47b6801b24d15ff9bcd8c96dfaea0be9ed3a0301'}
+[START] job=sprout_unseen7_gemma4_p4 mode=full_moe model=gemma4_26b_a4b rows=[212000:248000]/307755 shard=4000 max_batch=96 budget=32768
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 4000/36000 (11.1%) shard_gpu=45.8 r/s wall_avg=44.5 r/s ETA=12.0m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 8000/36000 (22.2%) shard_gpu=45.9 r/s wall_avg=45.2 r/s ETA=10.3m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 12000/36000 (33.3%) shard_gpu=46.0 r/s wall_avg=45.4 r/s ETA=8.8m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 16000/36000 (44.4%) shard_gpu=44.7 r/s wall_avg=45.3 r/s ETA=7.4m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 20000/36000 (55.6%) shard_gpu=46.3 r/s wall_avg=45.5 r/s ETA=5.9m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 24000/36000 (66.7%) shard_gpu=46.9 r/s wall_avg=45.7 r/s ETA=4.4m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 28000/36000 (77.8%) shard_gpu=45.2 r/s wall_avg=45.6 r/s ETA=2.9m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 32000/36000 (88.9%) shard_gpu=45.2 r/s wall_avg=45.6 r/s ETA=1.5m
+[PROGRESS] sprout_unseen7_gemma4_p4 (gemma4_26b_a4b): 36000/36000 (100.0%) shard_gpu=45.4 r/s wall_avg=45.6 r/s ETA=0.0m

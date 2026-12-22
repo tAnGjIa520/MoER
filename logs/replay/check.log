@@ -1,0 +1,47 @@
+openspec_ID.jsonl.gz 6580 selections matched, 101 raw strings withheld
+openspec_OOD.jsonl.gz 6580 selections matched, 115 raw strings withheld
+rb36k_ID.jsonl.gz 255367 selections matched, 122 raw strings withheld
+rb36k_OOD.jsonl.gz 255367 selections matched, 171 raw strings withheld
+xrb_ID.jsonl.gz 26103 selections matched, 3 raw strings withheld
+xrb_OOD.jsonl.gz 57519 selections matched, 41 raw strings withheld
+sprout_full_ID.jsonl.gz 46459 selections matched, 1 raw strings withheld
+sprout_full_OOD.jsonl.gz 46459 selections matched, 2 raw strings withheld
+100062 evaluation rows across 44 folds
+Best-Single 78.11
+Method                                   AIQ     S@BS    Sav95   VerAUC
+Draft-4 Dense                              75.64   77.58   69.21
+Step 1                                     75.77   78.38   71.81
+Query only                                 74.26   77.56   52.98
+base/Avengers-Pro (minmax)                 71.63   76.61   36.32
+base/Avengers-Pro (raw)                    72.15   77.21   33.99
+base/JiSi-Retrieval (kNN)                  72.04   77.02   35.06
+base/RouteLLM (Pairwise)                   72.10   76.89   41.44
+base/RouterDC (Contrast.)                  72.14   77.29   39.09
+base/IRT-Router (ACL'25)                   72.69   77.42   39.98
+base/EmbedLLM (ICLR'25)                    70.98   76.09   44.91
+base/GraphRouter (ICLR'25)                 71.61   76.91   31.83
+base/CARROT / HybridLLM                    72.13   77.09   39.26
+base/RouterBench MLP                       71.26   74.88   51.70
+base/UniRoute (ICLR'26)                    72.97   77.67   48.57
+base/EquiRouter (NeurIPS'26)               73.65   77.63   48.68
+plugin/Avengers-Pro (minmax)               75.59   78.13   70.15
+plugin/Avengers-Pro (raw)                  75.57   78.13   69.07
+plugin/JiSi-Retrieval (kNN)                75.48   78.03   68.22
+plugin/RouteLLM (Pairwise)                 75.59   78.11   70.11
+plugin/RouterDC (Contrast.)                75.61   78.10   70.30
+plugin/IRT-Router (ACL'25)                 75.46   78.10   69.34
+plugin/EmbedLLM (ICLR'25)                  75.43   77.99   68.40
+plugin/GraphRouter (ICLR'25)               75.51   78.07   68.80
+plugin/CARROT / HybridLLM                  75.44   78.13   67.88
+plugin/RouterBench MLP                     75.46   78.19   67.09
+plugin/UniRoute (ICLR'26)                  75.55   78.09   68.50
+plugin/EquiRouter (NeurIPS'26)             75.41   78.00   67.94
+llm_cost_aware/NoPlugin                    66.60   72.05    7.08
+llm_cost_aware/MoER-Full                   72.51   78.95   48.70
+arch_cost_aware/NoPlugin                   72.67   75.67   63.72
+arch_cost_aware/MoER-Full                  75.56   80.00   70.64
+Single                                     77.50   80.30   80.70   83.82
+Multi                                      77.71   80.75   81.68   85.59
+Retrieval AIQ wins 12/12 routers, 90/96 cells. Range 1.76 to 4.46 pp.
+Multi vs BS 8/8, mean gain 2.64 pp
+PASS. Replayed metrics agree with saved split tables within 0.01 pp.

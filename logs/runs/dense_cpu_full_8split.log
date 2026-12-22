@@ -1,0 +1,31 @@
+[GROUP] OpenSpec_940_ID | N=940 M=5 folds=5 workers=5
+[GROUP] OpenSpec_940_OOD | N=940 M=5 folds=5 workers=5
+[GROUP] xRB_8217_ID | N=8217 M=6 folds=1 workers=1
+[GROUP] xRB_8217_OOD | N=8217 M=6 folds=13 workers=13
+[GROUP] audit_rb2k_ID_legacy | N=2000 M=6 folds=5 workers=5
+[GROUP] audit_rb2k_OOD_legacy | N=2000 M=6 folds=8 workers=8
+[GROUP] audit_rb2k_ID_canon | N=2000 M=6 folds=5 workers=5
+[GROUP] audit_rb2k_OOD_canon | N=2000 M=6 folds=8 workers=8
+[GROUP] audit_sprout_hard_ID_orig | N=3451 M=6 folds=5 workers=5
+[GROUP] audit_sprout_hard_ID_new_grouped_mm | N=3451 M=6 folds=5 workers=5
+  [FOLD] audit_sprout_hard_ID_new_grouped_mm/ID_03: tr=2761 val=0 te=690 in 6.0s (train_oof)
+  [FOLD] audit_sprout_hard_ID_new_grouped_mm/ID_04: tr=2761 val=0 te=690 in 6.0s (train_oof)
+  [FOLD] audit_sprout_hard_ID_new_grouped_mm/ID_02: tr=2761 val=0 te=690 in 6.0s (train_oof)
+  [FOLD] audit_sprout_hard_ID_new_grouped_mm/ID_01: tr=2761 val=0 te=690 in 6.0s (train_oof)
+  [FOLD] audit_sprout_hard_ID_new_grouped_mm/ID_00: tr=2760 val=0 te=691 in 6.0s (train_oof)
+=== STEP 0: EXACT v3 PARITY CHECK ===
+  OpenSpec_940_ID: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  OpenSpec_940_OOD: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  xRB_8217_ID: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+  xRB_8217_OOD: AIQ diff=0.0 MaxAcc diff=0.0 Sav95 diff=0.0 AUROC diff=0.0
+[GROUP] RB_36481_ID | N=36481 M=6 folds=5 workers=5
+[GROUP] RB_36481_OOD | N=36481 M=6 folds=8 workers=8
+[GROUP] SPROUT_Full_ID | N=44241 M=6 folds=1 workers=1
+  [FOLD] SPROUT_Full_ID/ID: tr=30717 val=6611 te=6637 in 65.4s (official_val)
+[GROUP] SPROUT_Full_OOD | N=44241 M=6 folds=6 workers=6
+  [FOLD] SPROUT_Full_OOD/OOD_OpenHermes: tr=17148 val=3749 te=2912 in 38.3s (official_val)
+  [FOLD] SPROUT_Full_OOD/OOD_MMLU-Pro: tr=22453 val=4861 te=1772 in 47.7s (official_val)
+  [FOLD] SPROUT_Full_OOD/OOD_MATH: tr=23860 val=5046 te=1462 in 49.8s (official_val)
+  [FOLD] SPROUT_Full_OOD/OOD_RAGBench: tr=29598 val=6341 te=274 in 59.4s (official_val)
+  [FOLD] SPROUT_Full_OOD/OOD_MuSR: tr=30193 val=6510 te=123 in 59.9s (official_val)
+  [FOLD] SPROUT_Full_OOD/OOD_GPQA: tr=30333 val=6548 te=94 in 60.7s (official_val)

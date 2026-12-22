@@ -1,0 +1,11 @@
+[LLM GPU0] Loading UNQUANTIZED BF16 Qwen/Qwen2.5-7B-Instruct (max_num_seqs=512, max_num_batched_tokens=32768, gpu_mem_util=0.9)...
+[LLM GPU0] Loaded in 39.21s
+[LLM GPU0 |  2/20] rb36k       OOD f04 (te=14037, val=2000, 6op= 96222) | ORIG= 74.4% pok= 99.8% | CA=64.2%->65.7% | 585.6s (164.3 q/s, worker_cum=164.3 q/s)
+[LLM GPU0 |  4/20] rb36k       ID  f00 (te= 7297, val=2000, 6op= 55782) | ORIG= 67.7% pok=100.0% | CA=55.8%->76.2% | 354.8s (157.2 q/s, worker_cum=161.6 q/s)
+[LLM GPU0 |  7/20] rb36k       ID  f02 (te= 7296, val=2000, 6op= 55776) | ORIG= 71.5% pok= 99.9% | CA=55.1%->75.9% | 351.0s (158.9 q/s, worker_cum=160.9 q/s)
+[LLM GPU0 | 10/20] sprout_full OOD f04 (te= 2912, val=3749, 6op= 39966) | ORIG= 85.5% pok=100.0% | CA=81.7%->90.1% | 252.4s (158.3 q/s, worker_cum=160.5 q/s)
+[LLM GPU0 | 13/20] sprout_full OOD f03 (te=  123, val=6510, 6op= 39798) | ORIG= 59.1% pok=100.0% | CA=46.6%->60.7% | 253.5s (157.0 q/s, worker_cum=160.0 q/s)
+[LLM GPU0 | 15/20] rb36k       OOD f06 (te= 1710, val=2000, 6op= 22260) | ORIG= 49.2% pok= 98.0% | CA=32.3%->43.3% | 129.0s (172.5 q/s, worker_cum=160.8 q/s)
+[LLM GPU0 | 18/20] rb36k       OOD f07 (te= 1267, val=2000, 6op= 19602) | ORIG= 66.5% pok=100.0% | CA=55.2%->80.4% | 110.1s (178.0 q/s, worker_cum=161.7 q/s)
+=== [LLM GPU0] Worker done: 7 folds (329,406 gens) in 2038.5s | global 18/20 done ===
+=== [WORKER GPU0] ALL STAGES SUCCEEDED 2026-12-21T14:45:00Z ===

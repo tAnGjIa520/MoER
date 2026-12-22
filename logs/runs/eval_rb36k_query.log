@@ -1,0 +1,14 @@
+[query:rb36k_pool6] finished ID_04 (N_tr=29185, N_te=7296) in 469.21s
+[query:rb36k_pool6] finished ID_03 (N_tr=29185, N_te=7296) in 469.71s
+[query:rb36k_pool6] finished OOD_GSM8K (N_tr=29031, N_te=7450) in 470.02s
+[query:rb36k_pool6] finished ID_01 (N_tr=29185, N_te=7296) in 473.62s
+[query:rb36k_pool6] finished ID_02 (N_tr=29185, N_te=7296) in 474.03s
+[query:rb36k_pool6] finished ID_00 (N_tr=29184, N_te=7297) in 474.92s
+[query:rb36k_pool6] finished OOD_ARC-Challenge (N_tr=35011, N_te=1470) in 552.07s
+[query:rb36k_pool6] finished OOD_MMLU (N_tr=22444, N_te=14037) in 367.95s
+[query:rb36k_pool6] finished OOD_HellaSwag (N_tr=26439, N_te=10042) in 415.57s
+[query:rb36k_pool6] finished OOD_OpenAI Evals (N_tr=34771, N_te=1710) in 536.64s
+[query:rb36k_pool6] finished OOD_MBPP (N_tr=36056, N_te=425) in 554.32s
+[query:rb36k_pool6] finished OOD_WinoGrande (N_tr=35214, N_te=1267) in 549.22s
+[query:rb36k_pool6] finished OOD_MT-Bench (N_tr=36401, N_te=80) in 560.8s
+[query:rb36k] Completed 13 fold(s) in 1036.7s

@@ -1,0 +1,8 @@
+[cascade:sprout_full_pool6] finished OOD_OpenHermes VerAUC(1M=76.37, 2M=77.94, Emb=59.29) in 108.26s
+[cascade:sprout_full_pool6] finished OOD_MMLU-Pro VerAUC(1M=75.7, 2M=77.03, Emb=61.92) in 128.05s
+[cascade:sprout_full_pool6] finished OOD_MATH VerAUC(1M=90.31, 2M=90.9, Emb=74.14) in 129.81s
+[cascade:sprout_full_pool6] finished OOD_RAGBench VerAUC(1M=84.77, 2M=86.3, Emb=67.34) in 154.88s
+[cascade:sprout_full_pool6] finished OOD_GPQA VerAUC(1M=60.96, 2M=62.26, Emb=58.76) in 157.31s
+[cascade:sprout_full_pool6] finished OOD_MuSR VerAUC(1M=52.35, 2M=54.38, Emb=50.92) in 157.92s
+[cascade:sprout_full_pool6] finished ID VerAUC(1M=89.08, 2M=89.96, Emb=82.58) in 171.57s
+[cascade:sprout_full] Completed 7 fold(s) in 172.1s

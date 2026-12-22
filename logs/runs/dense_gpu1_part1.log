@@ -1,0 +1,7 @@
+[EXTRACT] gpu=1 rows=[12000:24000]/37328 pending_shards=6 layers=[12, 21, 26, 31, 40] max_batch=128 budget=65536
+[SHARD] gpu=1 12000:14000 (2000 rows) in 16.6s (120.3 r/s) parity={'ref_shard': 'shard_0012000_0014000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999993, 'raw_4_cos_mean': 0.997763}
+[SHARD] gpu=1 14000:16000 (2000 rows) in 15.4s (129.9 r/s) parity={'ref_shard': 'shard_0014000_0016000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999994, 'raw_4_cos_mean': 0.998231}
+[SHARD] gpu=1 16000:18000 (2000 rows) in 15.3s (131.1 r/s) parity={'ref_shard': 'shard_0016000_0018000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999994, 'raw_4_cos_mean': 0.998067}
+[SHARD] gpu=1 18000:20000 (2000 rows) in 15.8s (126.9 r/s) parity={'ref_shard': 'shard_0018000_0020000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999994, 'raw_4_cos_mean': 0.997722}
+[SHARD] gpu=1 20000:22000 (2000 rows) in 15.0s (133.5 r/s) parity={'ref_shard': 'shard_0020000_0022000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999993, 'raw_4_cos_mean': 0.998025}
+[SHARD] gpu=1 22000:24000 (2000 rows) in 14.8s (134.8 r/s) parity={'ref_shard': 'shard_0022000_0024000.npz', 'row_idx_exact': True, 'eos_exact_match_rate': 1.0, 'raw_0_cos_mean': 0.999994, 'raw_4_cos_mean': 0.998349}

@@ -1,0 +1,7 @@
+method,source,best_single_acc,ver_or_micro_auroc,macro_auroc,aiq_bs_cext,aiq_bs_cend,acc_at_bs_cost,sav95_cext,sav95_cend,ge_bs
+Best-Single (ref),unified_scale_up_report.json,78.11,,,,,78.11,,,8/8
+"Draft-4 Dense (SameFwd_Dense_k4, T=1)",this_run (new 8-split),78.11,77.33,74.12,75.64,75.14,77.58,69.21 (8/8),66.95 (8/8),3/8
+QueryOnly_Emb4B_0Train_T1 (ref),unified_scale_up_report.json,78.11,62.81,,74.26,,77.56,52.98 (8/8),51.67 (8/8),3/8
+Step1_TF_MoE_IDF80_T1 (ref),unified_scale_up_report.json,78.11,68.25,,75.77,,78.38,71.81 (8/8),69.55 (8/8),4/8
+MoER Single-MoE T=3 (ref),unified_scale_up_report.json,78.11,83.82,,77.5,,80.3,80.7 (8/8),78.45 (8/8),7/8
+MoER Multi-MoE T=3 (ref),unified_scale_up_report.json,78.11,85.59,,77.71,,80.75,81.68 (8/8),79.42 (8/8),8/8

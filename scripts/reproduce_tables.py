@@ -154,6 +154,7 @@ def print_internals_summary() -> None:
 
 
 def main() -> None:
+    print("Historical seven-split summaries. For eight-split replay use scripts/reproduce.py.")
     print_table1()
     print_table2_and_table3()
     print_internals_summary()

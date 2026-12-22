@@ -1,0 +1,9 @@
+[cache:sprout_full] Assembled Q_plain + Emb4B (43965/43965 active rows) in 14.0s
+[query:sprout_full_pool6] finished OOD_OpenHermes (N_tr=17148, N_te=2912) in 254.79s
+[query:sprout_full_pool6] finished OOD_MMLU-Pro (N_tr=22453, N_te=1772) in 331.65s
+[query:sprout_full_pool6] finished OOD_MATH (N_tr=23860, N_te=1462) in 356.91s
+[query:sprout_full_pool6] finished OOD_RAGBench (N_tr=29598, N_te=274) in 447.87s
+[query:sprout_full_pool6] finished OOD_GPQA (N_tr=30333, N_te=94) in 456.14s
+[query:sprout_full_pool6] finished OOD_MuSR (N_tr=30193, N_te=123) in 458.31s
+[query:sprout_full_pool6] finished ID (N_tr=30717, N_te=6637) in 487.67s
+[query:sprout_full] Completed 7 fold(s) in 489.4s

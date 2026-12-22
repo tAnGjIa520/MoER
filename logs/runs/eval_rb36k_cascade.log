@@ -1,0 +1,14 @@
+[cascade:rb36k_pool6] finished OOD_MMLU VerAUC(1M=88.64, 2M=91.51, Emb=67.18) in 226.25s
+[cascade:rb36k_pool6] finished OOD_HellaSwag VerAUC(1M=86.85, 2M=91.39, Emb=62.07) in 240.49s
+[cascade:rb36k_pool6] finished ID_01 VerAUC(1M=90.75, 2M=92.51, Emb=75.47) in 252.8s
+[cascade:rb36k_pool6] finished ID_02 VerAUC(1M=91.15, 2M=92.92, Emb=75.41) in 253.08s
+[cascade:rb36k_pool6] finished ID_03 VerAUC(1M=90.72, 2M=92.58, Emb=75.61) in 253.79s
+[cascade:rb36k_pool6] finished ID_00 VerAUC(1M=90.81, 2M=92.52, Emb=75.5) in 255.86s
+[cascade:rb36k_pool6] finished ID_04 VerAUC(1M=91.18, 2M=92.96, Emb=75.58) in 258.96s
+[cascade:rb36k_pool6] finished OOD_GSM8K VerAUC(1M=72.19, 2M=80.34, Emb=48.6) in 259.6s
+[cascade:rb36k_pool6] finished OOD_WinoGrande VerAUC(1M=75.71, 2M=78.54, Emb=54.34) in 274.64s
+[cascade:rb36k_pool6] finished OOD_OpenAI Evals VerAUC(1M=72.23, 2M=72.15, Emb=44.48) in 275.6s
+[cascade:rb36k_pool6] finished OOD_ARC-Challenge VerAUC(1M=95.76, 2M=96.42, Emb=69.05) in 277.52s
+[cascade:rb36k_pool6] finished OOD_MBPP VerAUC(1M=63.88, 2M=62.67, Emb=56.48) in 282.56s
+[cascade:rb36k_pool6] finished OOD_MT-Bench VerAUC(1M=73.12, 2M=69.58, Emb=61.36) in 282.57s
+[cascade:rb36k] Completed 13 fold(s) in 282.8s
