@@ -1,10 +1,10 @@
-# Reproducing MoER 1.1 by figure and table
+# Reproducing MoER by figure and table
 
 [Main paper](#main-paper) · [Appendix](#appendix) · [Evidence and limits](#evidence-and-limits) · [Tables 2/5/7–11 audit report](logs/audit7_report.md) · [Original run excerpts](logs/runs/) · [First 20 decisions](logs/sample/first_20.jsonl) · [v1.1.0 traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) · [v1.2.0 audit traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0)
 
-This guide follows the **revision with eight splits in Table 1**, in PDF reading order. The [arXiv v1](https://arxiv.org/abs/2612.18311v1) paper has different numbering and evaluation sets. For a first check, go to [Table 1](#table-1) and run the offline example.
+This guide uses the figure and table numbers of the extended revision. For **Table 1**, pass `--cost external` with the current code and the v1.1.0 traces. **Legacy** entries preserve the earlier protocols and their audit records. The [arXiv v1](https://arxiv.org/abs/2612.18311v1) paper has different numbering and evaluation sets. For a first check, go to [Table 1](#table-1) and run the offline example.
 
-中文导航按修订稿中图表出现的顺序排列。先看[正文](#main-paper)，再看[附录](#appendix)。[表 1](#table-1) 可从逐题记录复算主要结果，[表 2](#table-2) 沿用原七划分消融，[表 14](#table-14) 单列验证集选参后的实际开销。每项都注明了公开材料能支持的核验范围。
+中文导航按修订稿中图表出现的顺序排列。先看[正文](#main-paper)，再看[附录](#appendix)。[表 1](#table-1) 可从逐题记录复算主要结果，[表 2](#table-2) 和[表 8](#table-8) 提供八划分消融汇总，另保留历史七划分审计，[表 14](#table-14) 单列验证集选参后的实际开销。每项都注明了公开材料能支持的核验范围。
 
 | Section | In reading order |
 |---|---|
@@ -24,7 +24,7 @@ python -m pytest -q
 
 **Replay** computes metrics from saved predictions. **Refit** estimates parameters again from archived features and training grades. **Summary** reads or aggregates saved results. **Redraw** renders a plot from those results. **Partial** identifies missing inputs or unresolved discrepancies.
 
-For **Tables 2, 5, 7, 8, 9, 10, and 11**, the `v1.2.0` audit supplement adds compact sanitized records under [`results/audit7/`](results/audit7/), a SHA-256 manifest ([`logs/audit7_assets.json`](logs/audit7_assets.json), [`logs/audit7_SHA256SUMS`](logs/audit7_SHA256SUMS)), an [audit report](logs/audit7_report.md), and [`scripts/verify_audit7_tables.py`](scripts/verify_audit7_tables.py). Every cell uses one of four provenance labels: `original_log`, `recomputed_from_archived_features`, `summary_only`, or `billing_assumption`. Release `v1.1.0` is untouched; optional full trace recomputation downloads four `.tar.gz` archives (`48.16 MB` compressed) from **`v1.2.0`**.
+For **historical Tables 2, 5, 7, 8, 9, 10, and 11**, the `v1.2.0` audit supplement adds compact sanitized records under [`results/audit7/`](results/audit7/), a SHA-256 manifest ([`logs/audit7_assets.json`](logs/audit7_assets.json), [`logs/audit7_SHA256SUMS`](logs/audit7_SHA256SUMS)), an [audit report](logs/audit7_report.md), and [`scripts/verify_audit7_tables.py`](scripts/verify_audit7_tables.py). Every cell uses one of four provenance labels: `original_log`, `recomputed_from_archived_features`, `summary_only`, or `billing_assumption`. Release `v1.1.0` is untouched; optional full trace recomputation downloads four `.tar.gz` archives (`48.16 MB` compressed) from **`v1.2.0`**.
 
 ## Main paper
 
@@ -88,30 +88,37 @@ Open `figures_out/fig_exp2_pareto.pdf`. The same command writes Figure 6 and an 
 **Main results · Eight splits · Replay and OpenSpec refit.** First check the bundled OpenSpec ID sample offline. It covers 940 held-out predictions across five folds.
 
 ```bash
-python scripts/reproduce.py --logs --output out/openspec.json
+python scripts/reproduce.py --cost external --logs --output out/openspec.json
 ```
 
-Expect **74.42 AIQ, 77.98 S@BS, 92.82 Sav95 and 91.27 VerAUC** for Multi-MoE. The command checks file size and SHA-256, validates 6,580 selections and computes metrics before reading the reference tables. Missing inputs, digest mismatches or metric discrepancies above 0.01 percentage points cause an error.
+Expect **75.80 AIQ, 78.09 S@BS, 92.82 Sav95 and 91.27 VerAUC** for Multi-MoE. The command checks file size and SHA-256, validates 6,580 selections and computes metrics before reading the reference tables. Missing inputs, digest mismatches or metric discrepancies above 0.01 percentage points cause an error.
 
 #### Replay all eight splits
 
 ```bash
-python scripts/reproduce.py --split all --download --logs --jobs 4 --output out/all.json
-python scripts/reproduce.py --split rb36k_OOD --section predictive --output out/routers.json
+python scripts/reproduce.py --cost external --split all --download --logs --jobs 4 --output out/all.json
+python scripts/reproduce.py --cost external --split rb36k_OOD --section predictive --output out/routers.json
 ```
 
-The first command caches about 96 MB in `out/data/`. Reduce `--jobs` on smaller machines. The second reuses that cache. For offline use, put the [release files](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) in a directory and pass `--data DIR` without `--download`. The loader falls back to bundled sample files. See [Table 4](#table-4) for split names and [the recorded console output](logs/replay/check.log) for a complete check.
+The first command caches about 96 MB in `out/data/`. Reduce `--jobs` on smaller machines. The second reuses that cache. For offline use, put the [release files](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) in a directory and pass `--data DIR` without `--download`. The loader falls back to bundled sample files. See [Table 4](#table-4) for split names and [the recorded console output](logs/replay/external.log) for a complete check.
 
 | Table block | Replay section and expected result | Source |
 |---|---|---|
 | Best-Single and query-only | `query` gives Best-Single **78.11** and Draft-4 Dense **75.64 AIQ**. The replay's `Query only` is `QueryOnly_Emb4B_0Train_T1` at **74.26**. The printed Emb-4B row uses `QueryOnly_Emb4B_RBF_T1` at **74.64**, available as a summary. | [Draft-4](results/eight_split/per_split_8split.csv) · [Both Emb-4B variants](results/eight_split/main_scale_up_cascade.csv) |
-| Predictive routers | `predictive` replays all 12 base routers and retrieval variants. Mean AIQ goes from **72.11 to 75.51**. All 12 router means and 90 of 96 cells improve. Seven routers appear individually. The Jensen control is outside this replay. | [192 rows](results/eight_split/predictive.csv) · [Controls](results/eight_split/main_scale_up_12router_plugin.csv) |
-| Generative routers | `generative` sweeps backup thresholds. AIQ goes from **66.60 to 72.51** for LLM Router and **72.67 to 75.56** for Arch-Router. | [Per split](results/eight_split/table_retrospective_per_split_8split.csv) · [Coverage](results/eight_split/table_retrospective_macro_8split.csv) |
-| Cascades | `cascade` recomputes generation and verification charges and mean within-model VerAUC. Multi-MoE T=3 gives **77.71 AIQ, 80.75 S@BS, 81.68 Sav95 and 85.59 VerAUC**. Other cascade baselines are available as summaries. | [Cascade rows](results/eight_split/main_scale_up_cascade.csv) |
+| Predictive routers | `predictive` replays all 12 base routers and retrieval variants. Mean AIQ goes from **72.11 to 75.51**. All 12 router means and 90 of 96 cells improve. The Jensen control is outside this replay. | [192 rows](results/eight_split/predictive.csv) · [Controls](results/eight_split/main_scale_up_12router_plugin.csv) |
+| Generative routers | `generative` replays the fixed first choices and sweeps backup thresholds. AIQ rises from **66.60 to 72.87** for LLM Router and **72.67 to 75.80** for Arch-Router. | [Verified arms](results/eight_split/external_only.csv) · [Unverified baselines](results/eight_split/table_retrospective_per_split_8split.csv) |
+| Cascades | `cascade` replays the two standalone cascades. Multi-MoE T=3 gives **78.32 AIQ, 80.79 S@BS, 85.34 Sav95 and 85.59 VerAUC**. The other cascading baselines are summaries. | [External-only results](results/eight_split/external_only.csv) |
 
 In `out/all.json`, `per_split` and `mean` store each setting and the aggregate. The `methods` vectors contain AIQ, S@BS, Sav95 and, for the two cascades, VerAUC. AIQ integrates the interpolated score from the cheapest fixed model to Best-Single. S@BS evaluates the frontier at Best-Single cost. Sav95 averages savings where 95% of Best-Single quality is reachable. Check coverage alongside the mean.
 
-LLM Router uses five cost preferences. Arch-Router maps the same intent to 61 cost policies. These study-specific extensions use flat endpoint extrapolation for uncovered budgets. The coverage CSV also reports zero-left estimates. The generative summary rounds savings to one decimal before display. For example, LLM Router gives 7.08 in the replay and 7.10 in the table. Compare **81.68% retrospective savings** with the validation-selected operating points in [Table 14](#table-14).
+LLM Router uses five cost preferences. Arch-Router maps the same intent to 61 cost policies. These study-specific extensions use flat endpoint extrapolation for uncovered budgets. The [historical coverage CSV](results/eight_split/table_retrospective_macro_8split.csv) also reports zero-left estimates for the earlier billing protocol. In [external_only.csv](results/eight_split/external_only.csv), `llm` and `arch` include the verification plug-in. The `Single` and `Multi` rows use up to three calls.
+
+#### Cost and averaging conventions
+
+- `--cost external` counts every external candidate call, even if its answer is discarded. It excludes local query processing and verification, and sets the estimated verification fee to zero when ranking backups. The verifier still selects answers. Each split uses either the OpenSpec active-FLOPs proxy or USD. Normalize within a split before averaging across splits.
+- The retrospective frontiers use test outcomes to score policies and interpolate between evaluated budgets. The 85.34% figure averages savings across all eight splits. Use `mean.methods` for full precision and `mean.display_sav95` for the printed savings, which round each split to two decimals before averaging reachable splits. For Arch-Router without the plug-in this gives 63.71 over six splits, compared with 63.72 when rounding only at the end.
+- `--cost legacy` (the backward-compatible default) uses the original assumed verification rates. It reproduces **77.71 / 80.75 / 81.68** for Multi-MoE and includes archived frozen decisions. The external mode leaves `frozen` empty because the stored policies used different fees.
+- The revised [verification overhead](results/eight_split/verification_costs.csv) and [frozen policies](results/eight_split/frozen_costs.csv) use measured H200 fees on the USD benchmarks. See [Table 10](#table-10) and [Table 14](#table-14) for those separate analyses.
 
 #### Check the Jensen control from archived summaries
 
@@ -157,7 +164,23 @@ The first script reconstructs the query vector from prefill and draft distributi
 
 ### Table 2
 
-**Key ablations · Seven-split (`tab:exp-ablation`) · `recomputed_from_archived_features`.** This table retains RouterBench-2K and SPROUT-Hard ID only (`42/42` folds: `openspec` 5+5, `rb2k_full6` 5+8, `sprout_hard` 5 ID, `xrb` 1+13; `Qwen3.6-35B-A3B` is not shown in Tables 2, 8, 9, or 10). Check the compact diff table offline or pass `--download` to fetch `audit7_occam_per_query_traces.tar.gz` (`23.13 MB`) from [`v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0) and recompute VerAUC directly from `per_query_traces/*.npz`.
+**Current eight-split ablations · Summary.** [Split metrics](results/eight_split/ablation_by_split.json) use the external-call protocol. The following snippet aggregates the seven rows of Table 2 in order. The same file contains the extended ablations in Table 8. Full refitting requires additional feature caches.
+
+```bash
+python - <<'PYTHON'
+import json
+from decimal import Decimal, ROUND_HALF_UP
+rows = json.load(open("results/eight_split/ablation_by_split.json"), parse_float=Decimal)
+assert len(rows) == 8
+for name in ("CheapFirst", "BodyOnly3", "NoZCA3", "Single2", "Multi2", "Single3", "Multi3"):
+    values = [r[name] for r in rows.values()]
+    cols = ("ver_auc", "aiq_bs", "acc_at_bs_cost", "sav95")
+    print(name, *[(sum(v[k] for v in values) / len(values)).quantize(
+        Decimal(".01"), rounding=ROUND_HALF_UP) for k in cols])
+PYTHON
+```
+
+**Legacy key ablations · Seven-split (`tab:exp-ablation`) · `recomputed_from_archived_features`.** This table retains RouterBench-2K and SPROUT-Hard ID only (`42/42` folds: `openspec` 5+5, `rb2k_full6` 5+8, `sprout_hard` 5 ID, `xrb` 1+13; `Qwen3.6-35B-A3B` is not shown in Tables 2, 8, 9, or 10). Check the compact diff table offline or pass `--download` to fetch `audit7_occam_per_query_traces.tar.gz` (`23.13 MB`) from [`v1.2.0`](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0) and recompute VerAUC directly from `per_query_traces/*.npz`.
 
 ```bash
 python scripts/verify_audit7_tables.py --table 2
@@ -220,7 +243,9 @@ The **100,062 evaluation rows across 44 folds** include repeated questions acros
 
 ### Table 5
 
-**Measured workloads (`tab:app-workloads`) · `original_log` (8 rows) + `billing_assumption` (3 rows).** Sanitized raw timing excerpts and the full provenance ledger live under [`results/audit7/table05_workloads_latency/`](results/audit7/table05_workloads_latency/) (`phase3_latency_excerpt.json`, `sprint11a_latency_excerpt.json`, `layer2_2prefix_reference.json`, and `table05_provenance_and_diff.csv`).
+**Revised verification charges.** The [H200 measurements](results/eight_split/h200_timing.csv) use random-arrival batches of 16. Read `end_to_end_no_cpu_ms_per_ans_mean` for the three USD benchmarks averaged equally. The Emb-4B, Qwen3 and co-resident dual verifier take 12.55, 30.50 and 65.29 ms per answer. Convert milliseconds to USD by multiplying by 3.50 / 3,600,000. Table 1 excludes these fees.
+
+**Legacy measured workloads (`tab:app-workloads`) · `original_log` (8 rows) + `billing_assumption` (3 rows).** Sanitized raw timing excerpts and the full provenance ledger live under [`results/audit7/table05_workloads_latency/`](results/audit7/table05_workloads_latency/) (`phase3_latency_excerpt.json`, `sprint11a_latency_excerpt.json`, `layer2_2prefix_reference.json`, and `table05_provenance_and_diff.csv`).
 
 ```bash
 python scripts/verify_audit7_tables.py --table 5
@@ -231,7 +256,9 @@ python scripts/verify_audit7_tables.py --table 5
 
 ### Figure 7
 
-**Hop depth and verifier comparisons · Redraw.** Render `figures_out/fig_app_multihop_occam.pdf` from the [seven-split suite](results/occam_final_paper_results.json). Compare T=1 through T=4 in a–b and the verifier families from [Table 8](#table-8) in c.
+**Current depth results · Summary.** Use the [split metrics](results/eight_split/ablation_by_split.json) with keys Single1–4 and Multi1–4.
+
+**Legacy hop depth and verifier comparisons · Redraw.** Render `figures_out/fig_app_multihop_occam.pdf` from the [seven-split suite](results/occam_final_paper_results.json). Compare T=1 through T=4 in a–b and the verifier families from [Table 8](#table-8) in c.
 
 ```bash
 python experiments/plotting/plot_fig_app_occam_multihop.py
@@ -271,7 +298,9 @@ python scripts/verify_audit7_tables.py --table 7 --download --data out/audit7_da
 
 ### Table 8
 
-**Full ablations (`tab:app-ablation`) · Seven-split · `recomputed_from_archived_features`.** Rebuilt from the same 42/42 per-query traces as [Table 2](#table-2). See [`table08_app_ablation_diff.csv`](results/audit7/tables02_08_09_10_occam/table08_app_ablation_diff.csv).
+**Current eight-split ablations · Summary.** Use the [Table 2 snippet](#table-2) with additional keys `Emb3`, `Single1`, `NoQuery`, `NoModelCenter`, `UnitBW`, `NW`, `NCA` and `Linear`. For OOD AIQ, average the four splits containing `_OOD`.
+
+**Legacy full ablations (`tab:app-ablation`) · Seven-split · `recomputed_from_archived_features`.** Rebuilt from the same 42/42 per-query traces as [Table 2](#table-2). See [`table08_app_ablation_diff.csv`](results/audit7/tables02_08_09_10_occam/table08_app_ablation_diff.csv).
 
 ```bash
 python scripts/verify_audit7_tables.py --table 8
@@ -294,7 +323,9 @@ python scripts/verify_audit7_tables.py --table 9 --download --data out/audit7_da
 
 ### Table 10
 
-**End-to-end costs and attribution (`tab:app-cend`) · Seven-split · `recomputed_from_archived_features`.** Compact tables live in [`table10_panelA_cend_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelA_cend_diff.csv) and [`table10_panelB_controls_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelB_controls_diff.csv).
+**Revised eight-split comparison.** For Multi-MoE the [measured-cost summary](results/eight_split/verification_costs.csv) gives 77.99% savings with verification and 75.73% with both verification and query processing. Panel B uses [the eight-split summaries](results/eight_split/ablation_by_split.json) including `Emb64` and `MoE64`.
+
+**Legacy end-to-end costs and attribution (`tab:app-cend`) · Seven-split · `recomputed_from_archived_features`.** Compact tables live in [`table10_panelA_cend_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelA_cend_diff.csv) and [`table10_panelB_controls_diff.csv`](results/audit7/tables02_08_09_10_occam/table10_panelB_controls_diff.csv).
 
 ```bash
 python scripts/verify_audit7_tables.py --table 10
@@ -354,7 +385,9 @@ The archived audit does not expose all judge and one-token `lm_head` accuracy re
 
 ### Table 14
 
-**Original operating points and frozen deployment · Eight splits · Replay and summaries.** The [original operating points](results/eight_split/table1_4rows_ready.csv) use `separate_original_single_point` with `NoPlugin`. For the two budget targets, compare the [frozen generative rows](results/eight_split/table_frozen_macro_8split.csv) with [standalone deployment](results/eight_split/main_scale_up_prospective.csv).
+**Revised standalone deployment · Summary.** In the [frozen policy results](results/eight_split/frozen_costs.csv), filter to `MoER_MultiMoE_T3` and `100bs`. With the updated verifier costs the realized score is **80.31% at 103.88%** of Best-Single cost. The separate `t95` policy reaches the quality threshold on 2/8 splits. These policies were selected before testing.
+
+**Legacy operating points and frozen deployment · Eight splits · Replay and summaries.** The [original operating points](results/eight_split/table1_4rows_ready.csv) use `separate_original_single_point` with `NoPlugin`. For the two budget targets, compare the [frozen generative rows](results/eight_split/table_frozen_macro_8split.csv) with [standalone deployment](results/eight_split/main_scale_up_prospective.csv).
 
 ```bash
 python scripts/reproduce.py --split all --section generative --download --output out/generative.json

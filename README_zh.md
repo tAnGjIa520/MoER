@@ -21,7 +21,7 @@
   <a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong>
 </p>
 
-## MoER 1.1 · 八划分实验
+## MoER · 八划分实验
 
 **[复现指南](reproduce.md) · [正文图表](reproduce.md#main-paper) · [附录图表](reproduce.md#appendix) · [表 2/5/7–11 审计与复算报告](logs/audit7_report.md) · [原始运行日志节选](logs/runs/) · [查看逐题输出](logs/sample/first_20.jsonl) · [v1.1.0 实验记录](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) · [v1.2.0 审计轨迹包](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0)**
 
@@ -35,43 +35,47 @@ MoER 读取冻结 MoE 的专家路由分布，预测各个候选模型在当前�
 git clone https://github.com/tAnGjIa520/MoER.git
 cd MoER
 python -m pip install -e ".[dev]"
-python scripts/reproduce.py --logs --output out/openspec.json
+python scripts/reproduce.py --cost external --logs --output out/openspec.json
 ```
 
 全量回放覆盖四个基准的 4 个 ID 和 4 个 OOD 划分，共 44 折。按需下载并校验文件，结果包含逐划分指标及等权均值。
 
 ```bash
-python scripts/reproduce.py --split all --download --logs --jobs 4 --output out/all.json
+python scripts/reproduce.py --cost external --split all --download --logs --jobs 4 --output out/all.json
 ```
 
-### 八划分主结果
+### 修订稿表 1 · 外部模型调用成本
 
 | Method | AIQ ↑ | S@BS ↑ | Sav95 ↑ | Reach |
 |---|---:|---:|---:|---:|
 | Best-Single | — | 78.11 | — | — |
-| Query only · Emb-4B | 74.26 | 77.56 | 52.98 | 8/8 |
+| Query only · Emb-4B (RBF) | 74.64 | 77.48 | 59.68 | 8/8 |
 | Draft-4 Dense | 75.64 | 77.58 | 69.21 | 8/8 |
 | 12 predictive routers · Base | 72.11 | 76.89 | 39.92 | 93/96 |
 | ↳ + MoER retrieval | 75.51 | 78.09 | 68.82 | 96/96 |
-| LLM Router | 66.60 | 72.05 | 7.1 | 5/8 |
-| ↳ + MoER verification | 72.51 | 78.95 | 48.7 | 8/8 |
-| Arch-Router-1.5B | 72.67 | 75.67 | 63.7 | 6/8 |
-| ↳ + MoER verification | 75.56 | 80.00 | 70.6 | 8/8 |
+| LLM Router | 66.60 | 72.05 | 7.08 | 5/8 |
+| ↳ + MoER verification | 72.87 | 79.11 | 51.02 | 8/8 |
+| Arch-Router-1.5B | 72.67 | 75.67 | 63.71 | 6/8 |
+| ↳ + MoER verification | 75.80 | 80.03 | 72.02 | 8/8 |
 | MoER Step 1 | 75.77 | 78.38 | 71.81 | 8/8 |
-| MoER Single-MoE · T=3 | 77.50 | 80.30 | 80.70 | 8/8 |
-| **MoER Multi-MoE · T=3** | **77.71** | **80.75** | **81.68** | **8/8** |
+| MoER Single-MoE · T=3 | 77.77 | 80.31 | 82.53 | 8/8 |
+| **MoER Multi-MoE · T=3** | **78.32** | **80.79** | **85.34** | **8/8** |
 
-表中是计入生成和验证成本的回顾性前沿。AIQ 衡量预算区间内的平均质量，S@BS 衡量与最佳单模型同成本时的得分，Sav95 仅对能达到其 95% 质量的情况计算节省。Reach 给出可达数。生成式基线采用成本感知扩展。验证集选定 100% 预算策略后，Multi-MoE 的实际平均成本为最佳单模型的 104.47%。
+**85.34%** 是 Multi-MoE 在八个测试划分上达到最佳单模型 95% 得分时，分别计算外部调用成本节省率后的等权平均。首答、备用调用和最终舍弃的回答全部计费。OpenSpec 用活跃计算量估算成本，另外三个基准用美元计价。该指标来自回顾性前沿，不能直接预测上线账单。
+
+AIQ 衡量预算区间内的平均得分，S@BS 衡量同预算得分。Sav95 仅在能达到目标的划分上取平均，Reach 给出可达数。两种生成式路由器采用成本感知扩展。表中 Query only 是 RBF 版本，逐题回放还提供无需训练的检索对照。
+
+[计入本地验证](results/eight_split/verification_costs.csv)后，Multi-MoE 的节省率为 77.99%，再计查询处理为 75.73%。[预先选择策略](results/eight_split/frozen_costs.csv)并计入验证成本时，只有 2/8 个划分达到 95% 得分目标。历史命令默认使用旧版验证费率，复现新版主表请显式指定 `--cost external`。
 
 - [检索插件](moer/retrieval.py)将冻结路由器的预测与相似历史查询的表现融合。12 个配置的平均 AIQ 各提高 1.76–4.46 pp，逐划分 90/96 个单元提升。
 - [验证插件](moer/retrieval.py)保留首选模型，低置信度时调用训练折中最好的其他模型，平局保留首答。
-- [独立级联](moer/cascade.py)最多调用三个模型。Multi-MoE 在八个划分上均超过同成本的最佳单模型，平均提高 2.64 pp。
+- [独立级联](moer/cascade.py)最多调用三个模型。Multi-MoE 在八个划分上均超过同成本的最佳单模型，平均提高 2.68 pp。
 
-[逐划分结果](results/eight_split/) · [复算输出](logs/replay/) · [OpenSpec 原始回答](benchmarks/openspec940/openspec_worker_answers.jsonl)
+[新版逐划分结果](results/eight_split/external_only.csv) · [新版回放记录](logs/replay/external.log) · [历史回放](logs/replay/) · [OpenSpec 原始回答](benchmarks/openspec940/openspec_worker_answers.jsonl)
 
 ### 版本和复现范围
 
-新版采用 RouterBench-36,481 和 SPROUT-Full。旧版 [arXiv v1](https://arxiv.org/abs/2612.18311v1) 的七划分结果和消融由 `python scripts/reproduce_tables.py` 从归档 JSON 读取。针对表 2、5、7、8、9、10、11 的来源标注与可选 `v1.2.0` 逐题轨迹复算，可运行 `python scripts/verify_audit7_tables.py --table all`（或附加 `--download --data out/audit7_data`），详见 [`logs/audit7_report.md`](logs/audit7_report.md) 与 [`results/audit7/`](results/audit7/)。新版 [reproduce.md](reproduce.md) 介绍逐题复算、OpenSpec 特征重拟合和未覆盖的实验。
+新版采用 RouterBench-36,481 和 SPROUT-Full。旧版 [arXiv v1](https://arxiv.org/abs/2612.18311v1) 的七划分结果和消融由 `python scripts/reproduce_tables.py` 从归档 JSON 读取。针对历史版表 2、5、7、8、9、10、11 的来源标注与可选 `v1.2.0` 逐题轨迹复算，可运行 `python scripts/verify_audit7_tables.py --table all`（或附加 `--download --data out/audit7_data`），详见 [`logs/audit7_report.md`](logs/audit7_report.md) 与 [`results/audit7/`](results/audit7/)。新版 [reproduce.md](reproduce.md) 介绍逐题复算、OpenSpec 特征重拟合和未覆盖的实验。
 
 ### 使用自己的数据和回调接入插件
 

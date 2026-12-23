@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Render clean, visual-first Concrete-Example Architecture Figure (Figure 2 for Page 2) for MoER:
   - Canvas: 860 x 342 px (print-legible, generous whitespace, zero crossings)
-  - Historical illustration. The 0.66 and 0.91 labels are unverified (see reproduce.md).
-  - OpenSpec-940 query (`os-faffccb4e3899c7e8e3f`):
+  - The scores and escalation path are illustrative. OpenSpec-940 query (`os-faffccb4e3899c7e8e3f`):
       * Query x: "2 sons (ages 12 & 8); 5 candles/pack cost $3. Total spent?" (Gold: $12)
       * Step 1 (0-Train NW, Eq. 4b & Eq. 3): LFM2-24B (p^(0)=0.90, 1.0x) beats GLM-4.7 (0.82, 1.4x)
         and Gemma-27B (0.96, 18x) -> calls m1 = LFM2-24B -> real wrong output "$3" (0.90 < tau_skip).
-      * Step 2 (Decode-Free Prefill, Eqs. 5-6): Single-MoE kernel scores LFM2 at P_m1 = 0.66 (< theta_1).
+      * Step 2 (Decode-Free Prefill, Eqs. 5-6): The example assigns LFM2 the illustrative score P_m1 = 0.66 (< theta_1).
       * Step 3 (Eq. 7 Escalation): Calls m2* = GLM-4.7 -> real correct output "4 packs -> $12" ->
         loops to Step 2 -> P_m2* = 0.91 (>= theta_2) -> Stop & Return $12 (avoids 18x Gemma-27B!).
 """
@@ -405,7 +404,8 @@ def main() -> None:
       <div class="phdr">
         <div class="phdr-l">
           <span class="pbadge" style="background:#1D4E89;">(b)</span>
-          <div class="ptitle">Steps 2 &amp; 3: Decode-Free Verification &amp; Cascade</div>
+          <div class="ptitle">Steps 2 &amp; 3: Verification &amp; Cascade</div>
+          <span style="white-space:nowrap;color:#1D4E89;font-size:11px;font-weight:750;border:1px solid #93B8DE;background:white;border-radius:4px;padding:2px 5px;">Illustrative scores</span>
         </div>
         <img src="{ic_pool}" style="height:22px;width:auto;flex-shrink:0;" alt="External Pool"/>
       </div>

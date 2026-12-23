@@ -1,5 +1,7 @@
 # Experimental records
 
+For revised Table 1, see the [external-call replay](replay/external.log) and [split metrics](../results/eight_split/external_only.csv). The earlier [check](replay/check.log) includes legacy verification fees. Both runs use the same public v1.1.0 inputs.
+
 Start with the [first 20 original router decisions](sample/first_20.jsonl), the [five-fold numeric archive](sample/openspec_ID.npz), or the [OpenSpec model answers](../benchmarks/openspec940/openspec_worker_answers.jsonl). See [reproduce.md](../reproduce.md) for the field definitions, matching code and full download.
 
 | Directory | What it contains |

@@ -1,0 +1,7 @@
+regime,mode,prosp_budget,method,score,d_score_vs_legacy,cost_pct_bs_ext_ver,d_cost_pct_bs_vs_legacy,sav_pct_ext_ver,cost_cend_pct_bs,d_cost_cend_pct_bs_vs_legacy,sav_cend_pct,avg_calls,avg_n_ver,attains_95bs_n,attains_bs_n
+main_random_B16,reselected_policy,50bs,MoER_MultiMoE_T3,77.96,-0.54,57.37,1.63,42.63,59.63,1.63,40.37,1.5,1.3124,7/8,4/8
+main_random_B16,reselected_policy,50bs,MoER_SingleMoE_T3,78.44,-0.27,56.03,-0.99,43.97,58.29,-0.99,41.71,1.58,1.4153,8/8,4/8
+main_random_B16,reselected_policy,100bs,MoER_MultiMoE_T3,80.31,-0.14,103.88,-0.6,-3.87,106.14,-0.6,-6.14,1.86,1.8194,8/8,7/8
+main_random_B16,reselected_policy,100bs,MoER_SingleMoE_T3,79.92,-0.06,101.53,0.12,-1.53,103.79,0.12,-3.79,1.76,1.6719,8/8,6/8
+main_random_B16,reselected_policy,t95,MoER_MultiMoE_T3,71.17,-0.07,10.76,0.21,89.24,13.03,0.22,86.97,1.09,0.3363,2/8,0/8
+main_random_B16,reselected_policy,t95,MoER_SingleMoE_T3,70.94,-0.07,10.75,0.27,89.25,13.01,0.27,86.99,1.1,0.4134,2/8,0/8

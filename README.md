@@ -21,7 +21,7 @@
   <strong>English</strong> &nbsp;|&nbsp; <a href="README_zh.md">简体中文</a>
 </p>
 
-## MoER 1.1 · Eight-split experiments
+## MoER · Eight-split experiments
 
 **[Reproduction guide](reproduce.md) · [Main paper](reproduce.md#main-paper) · [Appendix](reproduce.md#appendix) · [Tables 2/5/7–11 audit report](logs/audit7_report.md) · [Original run excerpts](logs/runs/) · [Inspect individual outputs](logs/sample/first_20.jsonl) · [v1.1.0 traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.1.0) · [v1.2.0 audit traces](https://github.com/tAnGjIa520/MoER/releases/tag/v1.2.0)**
 
@@ -35,43 +35,47 @@ The repository bundles five folds of held-out OpenSpec ID predictions and router
 git clone https://github.com/tAnGjIa520/MoER.git
 cd MoER
 python -m pip install -e ".[dev]"
-python scripts/reproduce.py --logs --output out/openspec.json
+python scripts/reproduce.py --cost external --logs --output out/openspec.json
 ```
 
 Replay all 44 folds across four benchmarks, each with ID and OOD splits. This command fetches the required archives, checks their hashes and produces per-split metrics and equal-weight means.
 
 ```bash
-python scripts/reproduce.py --split all --download --logs --jobs 4 --output out/all.json
+python scripts/reproduce.py --cost external --split all --download --logs --jobs 4 --output out/all.json
 ```
 
-### Eight-split results
+### Revised Table 1 · External inference costs
 
 | Method | AIQ ↑ | S@BS ↑ | Sav95 ↑ | Reach |
 |---|---:|---:|---:|---:|
 | Best-Single | — | 78.11 | — | — |
-| Query only · Emb-4B | 74.26 | 77.56 | 52.98 | 8/8 |
+| Query only · Emb-4B (RBF) | 74.64 | 77.48 | 59.68 | 8/8 |
 | Draft-4 Dense | 75.64 | 77.58 | 69.21 | 8/8 |
 | 12 predictive routers · Base | 72.11 | 76.89 | 39.92 | 93/96 |
 | ↳ + MoER retrieval | 75.51 | 78.09 | 68.82 | 96/96 |
-| LLM Router | 66.60 | 72.05 | 7.1 | 5/8 |
-| ↳ + MoER verification | 72.51 | 78.95 | 48.7 | 8/8 |
-| Arch-Router-1.5B | 72.67 | 75.67 | 63.7 | 6/8 |
-| ↳ + MoER verification | 75.56 | 80.00 | 70.6 | 8/8 |
+| LLM Router | 66.60 | 72.05 | 7.08 | 5/8 |
+| ↳ + MoER verification | 72.87 | 79.11 | 51.02 | 8/8 |
+| Arch-Router-1.5B | 72.67 | 75.67 | 63.71 | 6/8 |
+| ↳ + MoER verification | 75.80 | 80.03 | 72.02 | 8/8 |
 | MoER Step 1 | 75.77 | 78.38 | 71.81 | 8/8 |
-| MoER Single-MoE · T=3 | 77.50 | 80.30 | 80.70 | 8/8 |
-| **MoER Multi-MoE · T=3** | **77.71** | **80.75** | **81.68** | **8/8** |
+| MoER Single-MoE · T=3 | 77.77 | 80.31 | 82.53 | 8/8 |
+| **MoER Multi-MoE · T=3** | **78.32** | **80.79** | **85.34** | **8/8** |
 
-All scores are percentages on retrospective frontiers charging generation and verification. AIQ averages quality across budgets. S@BS measures quality at Best-Single cost. Sav95 averages savings where 95% of Best-Single quality is reachable. Reach counts those cases. Generative rows use cost-aware extensions. With a validation-selected 100% budget target, Multi-MoE spent 104.47% of Best-Single cost on average.
+**85.34%** is the mean reduction in external inference cost at 95% of the best single model's score. We count every candidate call, including backups and discarded answers. OpenSpec uses an active-FLOPs proxy. The other three benchmarks use USD. We compute the saving on each retrospective test frontier and weight the eight splits equally. Deployment savings can differ.
+
+AIQ averages quality across budgets. S@BS measures quality at Best-Single cost. Sav95 averages savings over reachable cases. Reach counts those cases. Generative rows use cost-aware extensions. The Query only row uses RBF. The replay also includes a training-free retrieval control.
+
+[Including verification](results/eight_split/verification_costs.csv) reduces Multi-MoE savings to 77.99%. Including query processing as well gives 75.73%. When we [select policies before testing](results/eight_split/frozen_costs.csv) with verification costs included, only 2/8 splits reach the 95% score target. Use `--cost external` for the revised table. The default preserves the legacy verification rates.
 
 - [Retrieval](moer/retrieval.py) blends frozen router scores with outcomes of neighboring queries. Mean AIQ improves by 1.76–4.46 pp for all 12 configurations, with gains in 90 of 96 individual cells.
 - [Verification](moer/retrieval.py) preserves the first choice. At low confidence it asks the highest-scoring alternative on the training fold. Ties retain the first answer.
-- [Standalone routing](moer/cascade.py) makes up to three calls. Multi-MoE beats Best-Single at matched cost on eight splits by 2.64 pp on average.
+- [Standalone routing](moer/cascade.py) makes up to three calls. Multi-MoE beats Best-Single at matched cost on eight splits by 2.68 pp on average.
 
-[Split tables](results/eight_split/) · [Replay outputs](logs/replay/) · [Original OpenSpec answers](benchmarks/openspec940/openspec_worker_answers.jsonl)
+[Revised split metrics](results/eight_split/external_only.csv) · [Revised replay](logs/replay/external.log) · [Archived replays](logs/replay/) · [Original OpenSpec answers](benchmarks/openspec940/openspec_worker_answers.jsonl)
 
 ### Versions and reproduction scope
 
-This release uses RouterBench-36,481 and SPROUT-Full. For the seven-split [arXiv v1](https://arxiv.org/abs/2612.18311v1) results and ablations, `python scripts/reproduce_tables.py` reads historical JSON summaries. For Tables 2, 5, 7, 8, 9, 10, and 11 provenance and optional `v1.2.0` per-query trace recomputation, run `python scripts/verify_audit7_tables.py --table all` (or add `--download --data out/audit7_data`) and see [`logs/audit7_report.md`](logs/audit7_report.md) and [`results/audit7/`](results/audit7/). See [reproduce.md](reproduce.md) for per-query replay, refitting from OpenSpec expert traces, and coverage limits.
+This release uses RouterBench-36,481 and SPROUT-Full. For the seven-split [arXiv v1](https://arxiv.org/abs/2612.18311v1) results and ablations, `python scripts/reproduce_tables.py` reads historical JSON summaries. For historical Tables 2, 5, 7, 8, 9, 10, and 11 provenance and optional `v1.2.0` per-query trace recomputation, run `python scripts/verify_audit7_tables.py --table all` (or add `--download --data out/audit7_data`) and see [`logs/audit7_report.md`](logs/audit7_report.md) and [`results/audit7/`](results/audit7/). See [reproduce.md](reproduce.md) for per-query replay, refitting from OpenSpec expert traces, and coverage limits.
 
 ### Plug-in API with your own arrays and callbacks
 

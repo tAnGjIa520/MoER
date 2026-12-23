@@ -12,6 +12,7 @@ import sys
 import tempfile
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from statistics import mean
 
@@ -105,7 +106,7 @@ def rows(name):
         return list(csv.DictReader(f))
 
 
-def reference(split):
+def reference(split, cost="legacy"):
     t, g = split.rsplit("_", 1)
     dk = (
         TAGS[t]
@@ -152,11 +153,26 @@ def reference(split):
         ref[name] = [r[k] for k in ["aiq_bs", "acc_at_bs_cost", "sav95"]]
         if name in ["Single", "Multi"]:
             ref[name].append(r["ver_auc"])
+    if cost == "external":
+        mapping = {
+            "llm": "llm_cost_aware/MoER-Full",
+            "arch": "arch_cost_aware/MoER-Full",
+            "Single": "Single",
+            "Multi": "Multi",
+        }
+        records = {
+            row["method"]: row
+            for row in rows("external_only.csv")
+            if row["split"] == dk
+        }
+        for key, name in mapping.items():
+            # Verification AUROC is unchanged by billing.
+            ref[name][:3] = [records[key][k] for k in ("AIQ", "S@BS", "Sav95")]
     return ref
 
 
-def compare(result):
-    ref = reference(result["split"])
+def compare(result, cost="legacy"):
+    ref = reference(result["split"], cost)
     errors = []
     for name, values in {
         "BS": [result["bs"]],
@@ -214,6 +230,18 @@ def aggregate(results):
     return out
 
 
+def displayed_savings(results, method):
+    """Match Table 1's two-stage rounding. Keep raw values in mean.methods."""
+    values = [
+        Decimal(str(round(r["methods"][method][2], 2)))
+        for r in results
+        if r["methods"][method][2] is not None
+    ]
+    if not values:
+        return None
+    return float(mean(values).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--split", choices=SPLITS + ["all"], default="openspec_ID")
@@ -221,6 +249,13 @@ def main():
         "--section",
         choices=["all", "query", "cascade", "predictive", "generative"],
         default="all",
+    )
+    ap.add_argument(
+        "--cost",
+        choices=["external", "legacy"],
+        default="legacy",
+        help="external: revised Table 1, all candidate calls only. "
+        "legacy (default): v1.1 generation plus verification.",
     )
     ap.add_argument("--data", type=Path, default=ROOT / "out" / "data")
     ap.add_argument("--download", action="store_true")
@@ -240,7 +275,12 @@ def main():
         if args.logs:
             inspect_log(asset(key + ".jsonl.gz", args.data, args.download), p)
     with ProcessPoolExecutor(max_workers=min(len(keys), args.jobs)) as pool:
-        results = list(pool.map(replay, paths, keys, [args.section] * len(keys)))
+        results = list(
+            pool.map(
+                replay, paths, keys, [args.section] * len(keys), [args.cost] * len(keys)
+            )
+        )
+    print("Cost protocol:", args.cost)
     avg = aggregate(results)
     print(
         sum(r["rows"] for r in results),
@@ -250,7 +290,13 @@ def main():
     )
     print(f"Best-Single {avg['bs']:.2f}")
     print(f"{'Method':<40} AIQ     S@BS    Sav95   VerAUC")
+    if args.cost == "external":
+        avg["display_sav95"] = {
+            name: displayed_savings(results, name) for name in avg["methods"]
+        }
     for name, metrics in avg["methods"].items():
+        if args.cost == "external":
+            metrics = [*metrics[:2], avg["display_sav95"][name], *metrics[3:]]
         print(
             f"{name:<40}",
             " ".join(f"{x:7.2f}" if x is not None else "     NA" for x in metrics),
@@ -264,12 +310,17 @@ def main():
         print(
             f"Multi vs BS {avg['multi_wins']}/{len(keys)}, mean gain {avg['methods']['Multi'][1] - avg['bs']:.2f} pp"
         )
-    errors = [e for r in results for e in compare(r)]
+    errors = [e for r in results for e in compare(r, args.cost)]
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(
             json.dumps(
-                {"per_split": results, "mean": avg, "errors": errors},
+                {
+                    "cost": args.cost,
+                    "per_split": results,
+                    "mean": avg,
+                    "errors": errors,
+                },
                 indent=2,
                 allow_nan=False,
             )

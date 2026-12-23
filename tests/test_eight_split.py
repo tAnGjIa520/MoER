@@ -55,3 +55,20 @@ def test_sample():
     np.testing.assert_allclose(
         r["methods"]["Multi"], [74.42, 77.98, 92.82, 91.27], atol=0.01
     )
+
+
+def test_external_replay():
+    path = Path(__file__).resolve().parents[1] / "logs/sample/openspec_ID.npz"
+    r = replay(path, "openspec_ID", "cascade", cost="external")
+    np.testing.assert_allclose(
+        r["methods"]["Multi"], [75.80, 78.09, 92.82, 91.27], atol=0.01
+    )
+    g = replay(path, "openspec_ID", "generative", cost="external")
+    assert not g["frozen"]
+    for method, expected in [
+        ("llm_cost_aware/MoER-Full", [67.32, 74.40, 50.73]),
+        ("arch_cost_aware/MoER-Full", [72.43, 77.34, 79.98]),
+    ]:
+        np.testing.assert_allclose(g["methods"][method], expected, atol=0.01)
+    with pytest.raises(ValueError, match="Unknown cost"):
+        replay(path, "openspec_ID", cost="typo")

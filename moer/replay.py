@@ -130,8 +130,11 @@ def generative(g, y, c, mode, fee):
     return [frontier(y, c, pts, ordered=True) for pts in (plain, plain + full)]
 
 
-def replay(path, split, section="all"):
+def replay(path, split, section="all", cost="legacy"):
     """Compute metrics from one public NPZ, without consulting reported scores."""
+    if cost not in {"external", "legacy"}:
+        raise ValueError(f"Unknown cost protocol: {cost}")
+    external = cost == "external"
     with np.load(path, allow_pickle=False) as g:
         y = g["Y_te"].astype(float)
         c = g["C_te"].astype(float)
@@ -192,11 +195,16 @@ def replay(path, split, section="all"):
                 if split.startswith("openspec_")
                 else np.full_like(y, 0.0103 * 3.5 / 3600)
             )
+            if external:
+                fee = np.zeros_like(y)
             for mode in ["llm_cost_aware", "arch_cost_aware"]:
                 for arm, values in zip(
                     ["NoPlugin", "MoER-Full"], generative(g, y, c, mode, fee)
                 ):
                     methods[mode + "/" + arm] = values
+                    # The archived frozen policies were selected with verifier fees.
+                    if external:
+                        continue
                     for budget in [50, 100]:
                         prefix = f"{mode}__c_ext_ver__budget_{budget}bs__{arm}__"
                         result["frozen"][mode + "/" + arm + "/" + str(budget)] = [
@@ -215,14 +223,19 @@ def replay(path, split, section="all"):
                     np.mean([roc_auc_score(t >= 0.5, w) for t, w in zip(labels.T, z.T)])
                     * 100
                 )
+                # Fees affect both backup selection and the realized bill.
+                estimate = (
+                    np.zeros_like(c) if external else g[name + "_v"].astype(float)
+                )
+                fee = np.zeros_like(c) if external else g[name + "_fee"].astype(float)
                 pts = cascade(
                     labels,
                     c,
                     g["p"].astype(float),
                     g["h"].astype(float),
                     z,
-                    g[name + "_v"].astype(float),
-                    g[name + "_fee"].astype(float),
+                    estimate,
+                    fee,
                     70 if old else 180,
                 )
                 methods[name] = frontier(labels, c, pts, 500) + [auc]
